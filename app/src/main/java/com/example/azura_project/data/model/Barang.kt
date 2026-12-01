@@ -1,0 +1,13 @@
+package com.example.azura_project.data.model
+
+import com.google.gson.annotations.SerializedName
+
+data class Barang(
+    val id: Long? = null,
+    @SerializedName("nama_barang") val namaBarang: String? = null,
+    val kategori: String? = null,
+    val harga: Double? = null,
+    val kondisi: String? = null,
+    val deskripsi: String? = null,
+    val status: String? = null
+)

@@ -95,14 +95,29 @@
                 android:textColor="@color/black"
                 android:textSize="14sp" />
         </com.google.android.material.textfield.TextInputLayout>
-        <!--  Login Button  -->
         <!--  Forgot Password  -->
+        <TextView
+            android:id="@+id/imgforgot"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="35dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/poppins_regular"
+            android:text="Forgot Password?"
+            android:textColor="@color/copper_brown"
+            android:textSize="13sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/containerPassword" />
+
+        <!--  Login Button  -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnLogin"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="35dp"
-            android:layout_marginTop="48dp"
+            android:layout_marginTop="16dp"
             android:backgroundTint="#285C2B"
             android:text="Login"
             android:textAllCaps="false"
@@ -111,19 +126,7 @@
             app:iconGravity="textStart"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/containerPassword" />
-
-        <TextView
-            android:id="@+id/imgforgot"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:fontFamily="@font/poppins_regular"
-            android:text="Forgot Password?"
-            android:textColor="@color/copper_brown"
-            android:textSize="13sp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/containerPassword" />
+            app:layout_constraintTop_toBottomOf="@id/imgforgot" />
         <!--  OR Divider Text  -->
         <TextView
             android:id="@+id/txtOrContinue"

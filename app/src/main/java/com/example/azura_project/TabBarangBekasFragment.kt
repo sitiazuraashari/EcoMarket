@@ -1,0 +1,202 @@
+package com.example.azura_project
+
+import android.content.Intent
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.GridLayoutManager
+import com.example.azura_project.data.api.RetrofitClient
+import com.example.azura_project.data.model.Barang
+import com.example.azura_project.databinding.DialogFormBarangBinding
+import com.example.azura_project.databinding.FragmentTabBarangBekasBinding
+import kotlinx.coroutines.launch
+
+class TabBarangBekasFragment : Fragment() {
+    private var _binding: FragmentTabBarangBekasBinding? = null
+    private val binding get() = _binding!!
+    private lateinit var adapter: SupabaseBarangAdapter
+
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
+        _binding = FragmentTabBarangBekasBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        adapter = SupabaseBarangAdapter(
+            onItemClick = { item ->
+                startActivity(Intent(requireContext(), DetailActivity::class.java).apply {
+                    putExtra(DetailActivity.EXTRA_TITLE, item.namaBarang)
+                    putExtra(DetailActivity.EXTRA_PRICE, "Rp${item.harga?.toLong() ?: 0}")
+                    putExtra(DetailActivity.EXTRA_IMAGE_RES, R.drawable.tas)
+                    putExtra(DetailActivity.EXTRA_RATING, "4.8 (1.200 ulasan)")
+                    putExtra(DetailActivity.EXTRA_DESC, item.deskripsi ?: "-")
+                })
+            },
+            onEditClick = { showForm(it) },
+            onDeleteClick = { confirmDelete(it) }
+        )
+        binding.rvProducts.layoutManager = GridLayoutManager(requireContext(), 2)
+        binding.rvProducts.adapter = adapter
+
+
+        binding.fabAddBarang.setOnClickListener {
+            android.util.Log.e("TES_TOMBOL", "MEMBUKA FORM TAMBAH")
+
+            try {
+                showForm(null)
+                android.util.Log.e("TES_TOMBOL", "FORM BERHASIL DIPANGGIL")
+            } catch (e: Exception) {
+                android.util.Log.e("TES_TOMBOL", "ERROR FORM", e)
+
+                Toast.makeText(
+                    requireContext(),
+                    "Gagal membuka form: ${e.message}",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+        }
+
+
+        binding.btnRetryBarang.setOnClickListener { loadData() }
+        loadData()
+    }
+
+    private fun loadData() {
+        val b = _binding ?: return
+        b.progressBarBarang.visibility = View.VISIBLE
+        b.layoutErrorBarang.visibility = View.GONE
+        b.layoutEmptyBarang.visibility = View.GONE
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                val response = RetrofitClient.instance.getAllBarang()
+                if (response.isSuccessful) {
+                    val list = response.body().orEmpty()
+                    adapter.updateData(list)
+                    b.rvProducts.visibility = if (list.isEmpty()) View.GONE else View.VISIBLE
+                    b.layoutEmptyBarang.visibility = if (list.isEmpty()) View.VISIBLE else View.GONE
+                } else {
+                    showError("GET ${response.code()}: ${response.errorBody()?.string() ?: response.message()}")
+                }
+            } catch (e: Exception) {
+                showError("Koneksi gagal: ${e.message}")
+            } finally {
+                _binding?.progressBarBarang?.visibility = View.GONE
+            }
+        }
+    }
+
+    private fun showForm(item: Barang?) {
+        val f = DialogFormBarangBinding.inflate(layoutInflater)
+        f.txtDialogTitle.text = if (item == null) "Tambah Barang" else "Edit Barang"
+        f.editNamaBarang.setText(item?.namaBarang.orEmpty())
+        f.editKategori.setText(item?.kategori.orEmpty())
+        f.editHarga.setText(item?.harga?.toString().orEmpty())
+        f.editKondisi.setText(item?.kondisi ?: "Bekas Baik")
+        f.editDeskripsi.setText(item?.deskripsi.orEmpty())
+        f.editStatus.setText(item?.status ?: "Tersedia")
+
+        val dialog = AlertDialog.Builder(requireContext())
+            .setView(f.root)
+            .setPositiveButton(if (item == null) "Tambah" else "Simpan", null)
+            .setNegativeButton("Batal", null)
+            .create()
+        dialog.setOnShowListener {
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+                val nama = f.editNamaBarang.text.toString().trim()
+                val harga = f.editHarga.text.toString().trim().toDoubleOrNull()
+                if (nama.isBlank() || harga == null || harga < 0) {
+                    toast("Nama dan harga valid wajib diisi")
+                    return@setOnClickListener
+                }
+                if (item != null && item.id == null) {
+                    toast("ID barang tidak tersedia")
+                    return@setOnClickListener
+                }
+                val data: Map<String, Any?> = mapOf(
+                    "nama_barang" to nama,
+                    "kategori" to f.editKategori.text.toString().trim(),
+                    "harga" to harga,
+                    "kondisi" to f.editKondisi.text.toString().trim(),
+                    "deskripsi" to f.editDeskripsi.text.toString().trim(),
+                    "status" to f.editStatus.text.toString().trim()
+                )
+                saveData(item?.id, data, dialog)
+            }
+        }
+        dialog.show()
+    }
+
+    private fun saveData(id: Long?, data: Map<String, Any?>, dialog: AlertDialog) {
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                val response = if (id == null) {
+                    RetrofitClient.instance.createBarang(barang = data)
+                } else {
+                    RetrofitClient.instance.updateBarang(idFilter = "eq.$id", barang = data)
+                }
+                if (response.isSuccessful && !response.body().isNullOrEmpty()) {
+                    toast(if (id == null) "Barang ditambahkan" else "Barang diperbarui")
+                    dialog.dismiss()
+                    loadData()
+                } else {
+                    toast("Gagal simpan (${response.code()}): ${response.errorBody()?.string() ?: "Tidak ada data berubah"}")
+                }
+            } catch (e: Exception) {
+                toast("Error simpan: ${e.message}")
+            }
+        }
+    }
+
+    private fun confirmDelete(item: Barang) {
+        val id = item.id
+        if (id == null) {
+            toast("ID barang tidak tersedia")
+            return
+        }
+        AlertDialog.Builder(requireContext())
+            .setTitle("Hapus Barang")
+            .setMessage("Hapus ${item.namaBarang}?")
+            .setPositiveButton("Hapus") { _, _ ->
+                viewLifecycleOwner.lifecycleScope.launch {
+                    try {
+                        val response = RetrofitClient.instance.deleteBarang(idFilter = "eq.$id")
+                        if (response.isSuccessful) {
+                            // DELETE may be 204 even when zero rows matched; reload to verify visually.
+                            toast("Permintaan hapus selesai; periksa daftar")
+                            loadData()
+                        } else {
+                            toast("Gagal hapus (${response.code()}): ${response.errorBody()?.string() ?: response.message()}")
+                        }
+                    } catch (e: Exception) {
+                        toast("Error hapus: ${e.message}")
+                    }
+                }
+            }
+            .setNegativeButton("Batal", null)
+            .show()
+    }
+
+    private fun showError(message: String) {
+        val b = _binding ?: return
+        b.rvProducts.visibility = View.GONE
+        b.layoutEmptyBarang.visibility = View.GONE
+        b.layoutErrorBarang.visibility = View.VISIBLE
+        b.txtErrorBarangMessage.text = message
+    }
+
+    private fun toast(message: String) {
+        if (isAdded) Toast.makeText(requireContext(), message, Toast.LENGTH_LONG).show()
+    }
+
+    override fun onDestroyView() {
+        binding.rvProducts.adapter = null
+        _binding = null
+        super.onDestroyView()
+    }
+}

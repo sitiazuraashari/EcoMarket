@@ -2,6 +2,7 @@ package com.example.azura_project
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -23,6 +24,15 @@ class LoginActivity : AppCompatActivity() {
         binding.btnLogin.setOnClickListener { loginDemo() }
         binding.txtSignUp.setOnClickListener { registerDialog() }
         binding.layoutSignUp.setOnClickListener { registerDialog() }
+        binding.imgforgot.setOnClickListener {
+            pesan("Silakan hubungi admin / registrasi ulang jika lupa password.")
+        }
+        val socialListener = View.OnClickListener {
+            pesan("Login sosial (Google/Apple/Facebook) belum tersedia untuk mode demo.")
+        }
+        binding.btnGoogle.setOnClickListener(socialListener)
+        binding.btnApple.setOnClickListener(socialListener)
+        binding.btnFacebook.setOnClickListener(socialListener)
     }
 
     // DEMO untuk tugas REST API, BUKAN autentikasi yang aman.
