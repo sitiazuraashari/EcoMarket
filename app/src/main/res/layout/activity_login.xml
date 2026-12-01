@@ -1,6 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
@@ -8,8 +6,7 @@
     android:layout_height="match_parent"
     android:background="@color/white"
     tools:context=".LoginActivity">
-
-    <!-- Top Wave Header Background (Full Bleed Edge-to-Edge) -->
+    <!--  Top Wave Header Background (Full Bleed Edge-to-Edge)  -->
     <ImageView
         android:id="@+id/imgHeaderWave"
         android:layout_width="0dp"
@@ -20,8 +17,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
-
-    <!-- Form Content Container with 28dp Horizontal Padding -->
+    <!--  Form Content Container with 28dp Horizontal Padding  -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/layoutFormContent"
         android:layout_width="0dp"
@@ -31,8 +27,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/imgHeaderWave">
-
-        <!-- Welcome Title -->
+        <!--  Welcome Title  -->
         <TextView
             android:id="@+id/txtWelcome"
             android:layout_width="wrap_content"
@@ -46,8 +41,7 @@
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
-
-        <!-- Container Email dengan bg_rounded_container -->
+        <!--  Container Email dengan bg_rounded_container  -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/containerEmail"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
@@ -55,13 +49,13 @@
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="35dp"
             android:layout_marginTop="24dp"
-            android:hint="Username or Email"
             android:background="@drawable/bg_rounded_container"
-            app:startIconDrawable="@drawable/ic_person"
-            app:startIconTint="#757575"
+            android:hint="Username or Email"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/txtWelcome">
+            app:layout_constraintTop_toBottomOf="@id/txtWelcome"
+            app:startIconDrawable="@drawable/ic_person"
+            app:startIconTint="#757575">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/editEmail"
@@ -72,10 +66,8 @@
                 android:singleLine="true"
                 android:textColor="@color/black"
                 android:textSize="14sp" />
-
         </com.google.android.material.textfield.TextInputLayout>
-
-        <!-- Password -->
+        <!--  Password  -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/containerPassword"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
@@ -83,15 +75,15 @@
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="35dp"
             android:layout_marginTop="14dp"
-            android:hint="Password"
             android:background="@drawable/bg_rounded_container"
-            app:startIconDrawable="@drawable/ic_lock"
-            app:startIconTint="#757575"
+            android:hint="Password"
             app:endIconMode="password_toggle"
             app:endIconTint="#757575"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/containerEmail">
+            app:layout_constraintTop_toBottomOf="@id/containerEmail"
+            app:startIconDrawable="@drawable/ic_lock"
+            app:startIconTint="#757575">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/editPassword"
@@ -102,22 +94,19 @@
                 android:singleLine="true"
                 android:textColor="@color/black"
                 android:textSize="14sp" />
-
         </com.google.android.material.textfield.TextInputLayout>
-
-        <!-- Login Button -->
-        <!-- Forgot Password -->
-
+        <!--  Login Button  -->
+        <!--  Forgot Password  -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnLogin"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="35dp"
             android:layout_marginTop="48dp"
+            android:backgroundTint="#285C2B"
             android:text="Login"
             android:textAllCaps="false"
             android:textSize="14sp"
-            android:backgroundTint="#285C2B"
             app:icon="@drawable/ic_login"
             app:iconGravity="textStart"
             app:layout_constraintEnd_toEndOf="parent"
@@ -135,8 +124,7 @@
             android:textSize="13sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toBottomOf="@id/containerPassword" />
-
-        <!-- OR Divider Text -->
+        <!--  OR Divider Text  -->
         <TextView
             android:id="@+id/txtOrContinue"
             android:layout_width="wrap_content"
@@ -149,8 +137,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/btnLogin" />
-
-        <!-- Social Login Buttons -->
+        <!--  Social Login Buttons  -->
         <LinearLayout
             android:id="@+id/layoutSocialButtons"
             android:layout_width="wrap_content"
@@ -160,8 +147,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/txtOrContinue">
-
-            <!-- Google -->
+            <!--  Google  -->
             <ImageView
                 android:id="@+id/btnGoogle"
                 android:layout_width="52dp"
@@ -173,8 +159,7 @@
                 android:padding="13dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/ic_google" />
-
-            <!-- Apple -->
+            <!--  Apple  -->
             <ImageView
                 android:id="@+id/btnApple"
                 android:layout_width="52dp"
@@ -187,8 +172,7 @@
                 android:padding="13dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/ic_apple" />
-
-            <!-- Facebook -->
+            <!--  Facebook  -->
             <ImageView
                 android:id="@+id/btnFacebook"
                 android:layout_width="52dp"
@@ -201,10 +185,8 @@
                 android:padding="13dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/ic_facebook" />
-
         </LinearLayout>
-
-        <!-- Footer Sign Up Text -->
+        <!--  Footer Sign Up Text  -->
         <LinearLayout
             android:id="@+id/layoutSignUp"
             android:layout_width="wrap_content"
@@ -231,9 +213,6 @@
                 android:text="Sign Up"
                 android:textColor="@color/copper_brown"
                 android:textSize="13sp" />
-
         </LinearLayout>
-
     </androidx.constraintlayout.widget.ConstraintLayout>
-
 </androidx.constraintlayout.widget.ConstraintLayout>

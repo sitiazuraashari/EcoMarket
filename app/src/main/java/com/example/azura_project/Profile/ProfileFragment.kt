@@ -8,8 +8,10 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
+import com.example.azura_project.HistoryActivity
 import com.example.azura_project.LoginActivity
 import com.example.azura_project.MainActivity
+import com.example.azura_project.PenggunaActivity
 import com.example.azura_project.databinding.FragmentProfileBinding
 
 class ProfileFragment : Fragment() {
@@ -32,6 +34,22 @@ class ProfileFragment : Fragment() {
         val sharedPref = requireContext().getSharedPreferences("user_pref", Context.MODE_PRIVATE)
         val userEmail = sharedPref.getString("email", "azura@ecomarket.com")
         binding.txtEmail.text = userEmail
+
+        val openHistory = View.OnClickListener {
+            val intent = Intent(requireContext(), HistoryActivity::class.java)
+            startActivity(intent)
+        }
+
+        binding.btnRiwayatPemesanan.setOnClickListener(openHistory)
+        binding.layoutRiwayatContent.setOnClickListener(openHistory)
+
+        val openPengguna = View.OnClickListener {
+            val intent = Intent(requireContext(), PenggunaActivity::class.java)
+            startActivity(intent)
+        }
+
+        binding.btnKelolaPengguna.setOnClickListener(openPengguna)
+        binding.layoutPenggunaContent.setOnClickListener(openPengguna)
 
         binding.btnLogout.setOnClickListener {
             AlertDialog.Builder(requireContext())

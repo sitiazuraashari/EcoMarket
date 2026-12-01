@@ -1,11 +1,19 @@
 package com.example.azura_project
 
+import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
+import com.example.azura_project.data.AppDatabase
+import com.example.azura_project.data.entity.CartEntity
 import com.example.azura_project.databinding.ActivityDetailBinding
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class DetailActivity : AppCompatActivity() {
 
@@ -37,18 +45,45 @@ class DetailActivity : AppCompatActivity() {
             insets
         }
 
-        // Populasikan tampilan dari Intent jika ada
-        val title = intent.getStringExtra(EXTRA_TITLE)
-        val price = intent.getStringExtra(EXTRA_PRICE)
+        val title = intent.getStringExtra(EXTRA_TITLE) ?: "Produk Azura"
+        val price = intent.getStringExtra(EXTRA_PRICE) ?: "Rp50.000"
         val imageRes = intent.getIntExtra(EXTRA_IMAGE_RES, 0)
 
-        if (!title.isNullOrEmpty()) binding.txtDetailTitle.text = title
-        if (!price.isNullOrEmpty()) binding.btnAddToCart.text = "Add to Cart | $price"
+        binding.txtDetailTitle.text = title
+        binding.btnDirectCheckout.text = "Checkout | $price"
         if (imageRes != 0) binding.imgProduct.setImageResource(imageRes)
 
-        // Tombol kembali ke halaman sebelumnya
         binding.btnBackDetail.setOnClickListener {
             finish()
+        }
+
+        // Tombol Add to Cart (Memasukkan ke Keranjang Toolbar)
+        binding.btnAddToCart.setOnClickListener {
+            val cartItem = CartEntity(
+                productName = title,
+                price = price,
+                imageRes = imageRes
+            )
+
+            lifecycleScope.launch(Dispatchers.IO) {
+                AppDatabase.getInstance(applicationContext).cartDao().insertCartItem(cartItem)
+                withContext(Dispatchers.Main) {
+                    Toast.makeText(
+                        this@DetailActivity,
+                        "'$title' berhasil ditambahkan ke Keranjang!",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
+        }
+
+        // Tombol Direct Checkout (Langsung ke Form Checkout)
+        binding.btnDirectCheckout.setOnClickListener {
+            val intent = Intent(this, CheckoutActivity::class.java).apply {
+                putExtra(CheckoutActivity.EXTRA_PRODUCT_NAME, title)
+                putExtra(CheckoutActivity.EXTRA_PRODUCT_PRICE, price)
+            }
+            startActivity(intent)
         }
     }
 }

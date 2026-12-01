@@ -304,25 +304,53 @@
 
         </LinearLayout>
 
-        <!-- Add to Cart Button -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnAddToCart"
+        <!-- Action Buttons Layout: Add to Cart & Checkout -->
+        <LinearLayout
+            android:id="@+id/layoutActionButtons"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
+            android:layout_height="wrap_content"
             android:layout_marginTop="28dp"
-            android:fontFamily="@font/poppins_bold"
-            android:text="Add to Cart | Rp50.000"
-            android:textAllCaps="false"
-            android:textColor="@color/white"
-            android:textSize="15sp"
-            app:backgroundTint="#234E1D"
-            app:cornerRadius="28dp"
-            app:icon="@drawable/ic_cart"
-            app:iconGravity="textStart"
-            app:iconPadding="10dp"
-            app:iconTint="@color/white"
+            android:orientation="horizontal"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/layoutSizeColor" />
+            app:layout_constraintTop_toBottomOf="@id/layoutSizeColor">
+
+            <!-- Add to Cart Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAddToCart"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:fontFamily="@font/poppins_bold"
+                android:text="+ Keranjang"
+                android:textAllCaps="false"
+                android:textColor="#234E1D"
+                android:textSize="14sp"
+                app:cornerRadius="28dp"
+                app:icon="@drawable/ic_cart"
+                app:iconGravity="textStart"
+                app:iconPadding="6dp"
+                app:iconTint="#234E1D"
+                app:strokeColor="#234E1D"
+                app:strokeWidth="2dp" />
+
+            <!-- Direct Checkout Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDirectCheckout"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1.2"
+                android:fontFamily="@font/poppins_bold"
+                android:text="Checkout | Rp50.000"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="14sp"
+                app:backgroundTint="#234E1D"
+                app:cornerRadius="28dp" />
+
+        </LinearLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

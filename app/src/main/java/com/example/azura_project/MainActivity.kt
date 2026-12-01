@@ -45,7 +45,8 @@ class MainActivity : AppCompatActivity() {
                     true
                 }
                 R.id.action_cart -> {
-                    Toast.makeText(this, "Membuka Keranjang Belanja", Toast.LENGTH_SHORT).show()
+                    val intent = Intent(this, CartActivity::class.java)
+                    startActivity(intent)
                     true
                 }
                 R.id.action_logout -> {
