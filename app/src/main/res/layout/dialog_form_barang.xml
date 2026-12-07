@@ -1,64 +1,110 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:padding="20dp">
+    android:background="#F7FAF6"
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:padding="24dp">
 
+        <!-- HEADER -->
         <TextView
             android:id="@+id/txtDialogTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Form Barang"
             android:textColor="#285C2B"
-            android:textSize="18sp"
+            android:textSize="23sp"
             android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Lengkapi informasi barang di bawah ini"
+            android:textColor="#7A897C"
+            android:textSize="13sp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="22dp"
+            android:background="#E0E8DF" />
+
+        <!-- NAMA BARANG -->
+        <TextView
+            style="@style/FormLabel"
+            android:text="Nama Barang" />
 
         <EditText
             android:id="@+id/editNamaBarang"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Nama barang"
-            android:inputType="text" />
+            style="@style/FormInput"
+            android:hint="Masukkan nama barang"
+            android:inputType="textCapSentences" />
+
+        <!-- KATEGORI -->
+        <TextView
+            style="@style/FormLabel"
+            android:text="Kategori" />
 
         <EditText
             android:id="@+id/editKategori"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Kategori"
-            android:inputType="text" />
+            style="@style/FormInput"
+            android:hint="Contoh: Elektronik, Fashion"
+            android:inputType="textCapWords" />
+
+        <!-- HARGA -->
+        <TextView
+            style="@style/FormLabel"
+            android:text="Harga (Rp)" />
 
         <EditText
             android:id="@+id/editHarga"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Harga"
+            style="@style/FormInput"
+            android:hint="Masukkan harga barang"
             android:inputType="numberDecimal" />
+
+        <!-- KONDISI -->
+        <TextView
+            style="@style/FormLabel"
+            android:text="Kondisi Barang" />
 
         <EditText
             android:id="@+id/editKondisi"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Kondisi"
-            android:inputType="text" />
+            style="@style/FormInput"
+            android:hint="Contoh: Baru / Bekas"
+            android:inputType="textCapWords" />
+
+        <!-- DESKRIPSI -->
+        <TextView
+            style="@style/FormLabel"
+            android:text="Deskripsi Barang" />
 
         <EditText
             android:id="@+id/editDeskripsi"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Deskripsi"
+            style="@style/FormInput"
+            android:layout_height="110dp"
+            android:gravity="top|start"
+            android:hint="Tuliskan detail barang..."
             android:inputType="textMultiLine"
             android:minLines="3" />
 
+        <!-- STATUS -->
+        <TextView
+            style="@style/FormLabel"
+            android:text="Status Barang" />
+
         <EditText
             android:id="@+id/editStatus"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Status"
-            android:inputType="text" />
+            style="@style/FormInput"
+            android:hint="Contoh: Tersedia"
+            android:inputType="textCapWords" />
+
     </LinearLayout>
 </ScrollView>

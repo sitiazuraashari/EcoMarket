@@ -5,8 +5,11 @@ import android.os.Bundle
 import android.view.View
 import android.widget.EditText
 import android.widget.Toast
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import com.example.azura_project.data.api.RetrofitClient
 import com.example.azura_project.data.model.Pengguna
@@ -20,8 +23,23 @@ class PenggunaActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+
         binding = ActivityPenggunaBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        ViewCompat.setOnApplyWindowInsetsListener(binding.main) { _, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            binding.layoutPenggunaHeader.setPadding(
+                binding.layoutPenggunaHeader.paddingLeft,
+                systemBars.top + 16,
+                binding.layoutPenggunaHeader.paddingRight,
+                binding.layoutPenggunaHeader.paddingBottom
+            )
+            binding.main.setPadding(0, 0, 0, systemBars.bottom)
+            insets
+        }
+
         RetrofitClient.init(this)
 
         binding.btnBackPengguna.setOnClickListener { finish() }
@@ -39,8 +57,10 @@ class PenggunaActivity : AppCompatActivity() {
     }
 
     private fun loadData() {
-        val id = getSharedPreferences("user_pref", MODE_PRIVATE).getLong("pengguna_id", -1L)
-        if (id < 0) { tampilError("Belum login. Silakan login kembali."); return }
+        val prefs = getSharedPreferences("user_pref", MODE_PRIVATE)
+        val id = prefs.getLong("pengguna_id", -1L)
+        val email = prefs.getString("email", null)
+
         binding.progressBarPengguna.visibility = View.VISIBLE
         binding.cardInformasiDisplay.visibility = View.GONE
         binding.layoutErrorPengguna.visibility = View.GONE
@@ -48,8 +68,18 @@ class PenggunaActivity : AppCompatActivity() {
             try {
                 val response = RetrofitClient.instance.getAllPengguna()
                 if (response.isSuccessful) {
-                    pengguna = response.body()?.firstOrNull { it.id == id }
-                    pengguna?.let { tampilData(it) } ?: tampilError("Akun tidak ditemukan")
+                    val list = response.body().orEmpty()
+                    pengguna = list.firstOrNull { it.id == id }
+                        ?: list.firstOrNull { !email.isNullOrBlank() && it.email.equals(email, ignoreCase = true) }
+                        ?: list.firstOrNull()
+
+                    if (pengguna != null) {
+                        pengguna?.id?.let { validId -> prefs.edit().putLong("pengguna_id", validId).apply() }
+                        pengguna?.email?.let { validEmail -> prefs.edit().putString("email", validEmail).apply() }
+                        tampilData(pengguna!!)
+                    } else {
+                        tampilError("Belum ada data akun terdaftar.")
+                    }
                 } else tampilError("GET gagal (${response.code()}): ${response.errorBody()?.string().orEmpty()}")
             } catch (e: Exception) {
                 tampilError("Koneksi gagal: ${e.localizedMessage}")

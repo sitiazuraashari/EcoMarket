@@ -20,6 +20,22 @@ class TabBarangBekasFragment : Fragment() {
     private var _binding: FragmentTabBarangBekasBinding? = null
     private val binding get() = _binding!!
     private lateinit var adapter: SupabaseBarangAdapter
+    private var allBarangList: List<Barang> = emptyList()
+    private var initialQuery: String? = null
+
+    companion object {
+        private const val ARG_QUERY = "arg_query"
+        fun newInstance(query: String? = null): TabBarangBekasFragment {
+            return TabBarangBekasFragment().apply {
+                arguments = Bundle().apply { putString(ARG_QUERY, query) }
+            }
+        }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        initialQuery = arguments?.getString(ARG_QUERY)
+    }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentTabBarangBekasBinding.inflate(inflater, container, false)
@@ -44,16 +60,18 @@ class TabBarangBekasFragment : Fragment() {
         binding.rvProducts.layoutManager = GridLayoutManager(requireContext(), 2)
         binding.rvProducts.adapter = adapter
 
+        // Setup Category Filter Chips Listener
+        binding.chipSemua.setOnClickListener { filterData("") }
+        binding.chipFashion.setOnClickListener { filterData("fashion") }
+        binding.chipBuku.setOnClickListener { filterData("buku") }
+        binding.chipRumah.setOnClickListener { filterData("rumah") }
+        binding.chipElektronik.setOnClickListener { filterData("elektronik") }
+        binding.chipDaurUlang.setOnClickListener { filterData("daur ulang") }
 
         binding.fabAddBarang.setOnClickListener {
-            android.util.Log.e("TES_TOMBOL", "MEMBUKA FORM TAMBAH")
-
             try {
                 showForm(null)
-                android.util.Log.e("TES_TOMBOL", "FORM BERHASIL DIPANGGIL")
             } catch (e: Exception) {
-                android.util.Log.e("TES_TOMBOL", "ERROR FORM", e)
-
                 Toast.makeText(
                     requireContext(),
                     "Gagal membuka form: ${e.message}",
@@ -61,7 +79,6 @@ class TabBarangBekasFragment : Fragment() {
                 ).show()
             }
         }
-
 
         binding.btnRetryBarang.setOnClickListener { loadData() }
         loadData()
@@ -76,10 +93,8 @@ class TabBarangBekasFragment : Fragment() {
             try {
                 val response = RetrofitClient.instance.getAllBarang()
                 if (response.isSuccessful) {
-                    val list = response.body().orEmpty()
-                    adapter.updateData(list)
-                    b.rvProducts.visibility = if (list.isEmpty()) View.GONE else View.VISIBLE
-                    b.layoutEmptyBarang.visibility = if (list.isEmpty()) View.VISIBLE else View.GONE
+                    allBarangList = response.body().orEmpty()
+                    filterData(initialQuery.orEmpty())
                 } else {
                     showError("GET ${response.code()}: ${response.errorBody()?.string() ?: response.message()}")
                 }
@@ -88,6 +103,24 @@ class TabBarangBekasFragment : Fragment() {
             } finally {
                 _binding?.progressBarBarang?.visibility = View.GONE
             }
+        }
+    }
+
+    fun filterData(query: String) {
+        val q = query.trim()
+        val list = if (q.isBlank()) {
+            allBarangList
+        } else {
+            allBarangList.filter { item ->
+                (item.namaBarang?.contains(q, ignoreCase = true) == true) ||
+                (item.kategori?.contains(q, ignoreCase = true) == true) ||
+                (item.deskripsi?.contains(q, ignoreCase = true) == true)
+            }
+        }
+        adapter.updateData(list)
+        _binding?.let { b ->
+            b.rvProducts.visibility = if (list.isEmpty()) View.GONE else View.VISIBLE
+            b.layoutEmptyBarang.visibility = if (list.isEmpty()) View.VISIBLE else View.GONE
         }
     }
 

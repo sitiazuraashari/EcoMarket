@@ -4,72 +4,199 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF"
+    android:background="#F8FAF7"
     android:fillViewport="true">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingBottom="32dp">
+        android:orientation="vertical"
+        android:paddingBottom="36dp">
 
-        <!-- Profile Greeting Header -->
-        <ImageView
-            android:id="@+id/imgProfile"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:layout_marginStart="20dp"
-            android:layout_marginTop="16dp"
-            android:contentDescription="Profile"
-            android:scaleType="centerCrop"
-            android:src="@drawable/profile"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
-
-        <TextView
-            android:id="@+id/txtWelcome"
-            android:layout_width="wrap_content"
+        <!-- Top Header Bar Container (Green `#285C2B`) -->
+        <LinearLayout
+            android:id="@+id/layoutHomeHeader"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:fontFamily="@font/poppins_regular"
-            android:text="Welcome Back"
-            android:textColor="@color/grey_text"
-            android:textSize="11sp"
-            app:layout_constraintStart_toEndOf="@id/imgProfile"
-            app:layout_constraintTop_toTopOf="@id/imgProfile" />
+            android:background="#285C2B"
+            android:orientation="vertical"
+            android:paddingHorizontal="18dp"
+            android:paddingTop="28dp"
+            android:paddingBottom="18dp">
 
-        <TextView
-            android:id="@+id/txtNama"
-            android:layout_width="wrap_content"
+            <!-- Top Row: Logo, Title & Action Buttons -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/imgHomeLogo"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:contentDescription="EcoMarket Logo"
+                    android:src="@drawable/logoecomarket_11" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/poppins_bold"
+                    android:text="EcoMarket"
+                    android:textColor="#FFFFFF"
+                    android:textSize="20sp" />
+
+                <!-- Message Icon -->
+                <ImageView
+                    android:id="@+id/btnHeaderMessage"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:contentDescription="Pesan"
+                    android:focusable="true"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_message"
+                    app:tint="#FFFFFF" />
+
+                <!-- Cart Icon -->
+                <ImageView
+                    android:id="@+id/btnHeaderCart"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:layout_marginStart="4dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:contentDescription="Keranjang"
+                    android:focusable="true"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_cart"
+                    app:tint="#FFFFFF" />
+
+                <!-- Logout Icon -->
+                <ImageView
+                    android:id="@+id/btnHeaderLogout"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:layout_marginStart="4dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:contentDescription="Logout"
+                    android:focusable="true"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_nav_logout"
+                    app:tint="#FFFFFF" />
+
+            </LinearLayout>
+
+            <!-- Search Bar in Header -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardHomeSearch"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:layout_marginTop="14dp"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="22dp"
+                app:cardElevation="2dp"
+                app:strokeWidth="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="14dp">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:contentDescription="Search Icon"
+                        android:src="@drawable/ic_search"
+                        app:tint="#757575" />
+
+                    <EditText
+                        android:id="@+id/editHomeSearch"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="10dp"
+                        android:background="@android:color/transparent"
+                        android:fontFamily="@font/poppins_regular"
+                        android:hint="Cari barang bekas atau daur ulang..."
+                        android:imeOptions="actionSearch"
+                        android:inputType="text"
+                        android:singleLine="true"
+                        android:textColor="#333333"
+                        android:textColorHint="#999999"
+                        android:textSize="13sp" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+
+        <!-- User Greeting Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:layout_marginTop="2dp"
-            android:fontFamily="@font/poppins_bold"
-            android:text="Azura"
-            android:textColor="@color/rich_soil"
-            android:textSize="14sp"
-            android:textStyle="bold"
-            app:layout_constraintStart_toEndOf="@id/imgProfile"
-            app:layout_constraintTop_toBottomOf="@id/txtWelcome" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="8dp">
 
-        <!-- Banner Promo Card with Illustration Background, Overlay Text & Action Button -->
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/imgProfile"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:scaleType="centerCrop"
+                android:src="@drawable/profile"
+                app:strokeColor="#285C2B"
+                app:strokeWidth="1.5dp" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/txtWelcome"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_regular"
+                    android:text="Selamat Datang Kembali 👋"
+                    android:textColor="#666666"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/txtNama"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_bold"
+                    android:text="Azura"
+                    android:textColor="#173B2A"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Banner Promo Card -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardBanner"
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="165dp"
-            android:layout_marginStart="20dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginEnd="20dp"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="8dp"
             app:cardCornerRadius="16dp"
-            app:cardElevation="3dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/imgProfile">
+            app:cardElevation="3dp">
 
             <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent">
 
-                <!-- Illustration Image Background -->
                 <ImageView
                     android:id="@+id/imgBanner"
                     android:layout_width="match_parent"
@@ -78,7 +205,6 @@
                     android:scaleType="centerCrop"
                     android:src="@drawable/banner" />
 
-                <!-- Text & Button Overlay on Left Side -->
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
@@ -132,22 +258,18 @@
 
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Tombol / Card Katalog Produk EcoMarket (TabLayout & RecyclerView) -->
+        <!-- Tombol Katalog Produk -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardCatalog"
-            android:layout_width="0dp"
-            android:layout_height="52dp"
-            android:layout_marginStart="20dp"
-            android:layout_marginTop="12dp"
-            android:layout_marginEnd="20dp"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="14dp"
             android:clickable="true"
             android:focusable="true"
             app:cardBackgroundColor="@color/golden_sunflower"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="3dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cardBanner">
+            app:cardCornerRadius="14dp"
+            app:cardElevation="3dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -185,22 +307,18 @@
 
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Tombol / Card Tips Belanja EcoMarket -->
+        <!-- Tombol Tips Belanja -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardTips"
-            android:layout_width="0dp"
-            android:layout_height="52dp"
-            android:layout_marginStart="20dp"
-            android:layout_marginTop="12dp"
-            android:layout_marginEnd="20dp"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="10dp"
             android:clickable="true"
             android:focusable="true"
             app:cardBackgroundColor="#285C2B"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="3dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cardCatalog">
+            app:cardCornerRadius="14dp"
+            app:cardElevation="3dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -244,85 +362,82 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="20dp"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="20dp"
             android:fontFamily="@font/poppins_bold"
             android:text="Kategori"
             android:textColor="@color/forest_leaf"
             android:textSize="18sp"
-            android:textStyle="bold"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cardTips" />
+            android:textStyle="bold" />
 
-        <!-- Category Menu Grid Layout (3 Columns) -->
-        <android.widget.GridLayout
-            android:id="@+id/gridMenu"
-            android:layout_width="0dp"
+        <!-- Category Menu Grid -->
+        <HorizontalScrollView
+            android:id="@+id/scrollHomeCategories"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="16dp"
-            android:layout_marginTop="8dp"
-            android:layout_marginEnd="16dp"
-            android:columnCount="3"
-            android:rowCount="1"
-            android:useDefaultMargins="true"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/txtKategori">
+            android:paddingHorizontal="20dp"
+            android:paddingTop="10dp"
+            android:scrollbars="none">
 
-            <!-- Fashion Button -->
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnFashion"
-                android:layout_width="0dp"
-                android:layout_height="42dp"
-                android:layout_columnWeight="1"
-                android:layout_gravity="fill_horizontal"
-                android:fontFamily="@font/poppins_semibold"
-                android:minWidth="0dp"
-                android:minHeight="0dp"
-                android:padding="0dp"
-                android:text="Fashion"
-                android:textAllCaps="false"
-                android:textColor="@color/white"
-                android:textSize="13sp"
-                app:backgroundTint="@color/forest_leaf"
-                app:cornerRadius="20dp" />
+            <LinearLayout
+                android:id="@+id/gridMenu"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
 
-            <!-- Buku Button -->
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnBuku"
-                android:layout_width="0dp"
-                android:layout_height="42dp"
-                android:layout_columnWeight="1"
-                android:layout_gravity="fill_horizontal"
-                android:fontFamily="@font/poppins_regular"
-                android:minWidth="0dp"
-                android:minHeight="0dp"
-                android:padding="0dp"
-                android:text="Buku"
-                android:textAllCaps="false"
-                android:textColor="@color/rich_soil"
-                android:textSize="13sp"
-                app:backgroundTint="@color/golden_sunflower"
-                app:cornerRadius="20dp" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSemua"
+                    android:layout_width="wrap_content"
+                    android:layout_height="42dp"
+                    android:layout_marginEnd="6dp"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:text="Semua"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="12sp"
+                    app:backgroundTint="@color/forest_leaf"
+                    app:cornerRadius="21dp" />
 
-            <!-- Rumah Button -->
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnRumah"
-                android:layout_width="0dp"
-                android:layout_height="42dp"
-                android:layout_columnWeight="1"
-                android:layout_gravity="fill_horizontal"
-                android:fontFamily="@font/poppins_regular"
-                android:minWidth="0dp"
-                android:minHeight="0dp"
-                android:padding="0dp"
-                android:text="Rumah"
-                android:textAllCaps="false"
-                android:textColor="@color/rich_soil"
-                android:textSize="13sp"
-                app:backgroundTint="@color/blossom_petal"
-                app:cornerRadius="20dp" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnFashion"
+                    android:layout_width="wrap_content"
+                    android:layout_height="42dp"
+                    android:layout_marginEnd="6dp"
+                    android:fontFamily="@font/poppins_regular"
+                    android:text="Fashion"
+                    android:textAllCaps="false"
+                    android:textColor="@color/rich_soil"
+                    android:textSize="12sp"
+                    app:backgroundTint="@color/blossom_petal"
+                    app:cornerRadius="21dp" />
 
-        </android.widget.GridLayout>
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnBuku"
+                    android:layout_width="wrap_content"
+                    android:layout_height="42dp"
+                    android:layout_marginEnd="6dp"
+                    android:fontFamily="@font/poppins_regular"
+                    android:text="Buku"
+                    android:textAllCaps="false"
+                    android:textColor="@color/rich_soil"
+                    android:textSize="12sp"
+                    app:backgroundTint="@color/golden_sunflower"
+                    app:cornerRadius="21dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnRumah"
+                    android:layout_width="wrap_content"
+                    android:layout_height="42dp"
+                    android:fontFamily="@font/poppins_regular"
+                    android:text="Rumah"
+                    android:textAllCaps="false"
+                    android:textColor="@color/rich_soil"
+                    android:textSize="12sp"
+                    app:backgroundTint="@color/fresh_meadow"
+                    app:cornerRadius="21dp" />
+
+            </LinearLayout>
+
+        </HorizontalScrollView>
 
         <!-- Produk Terbaru Title -->
         <TextView
@@ -330,251 +445,32 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="20dp"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="22dp"
             android:fontFamily="@font/poppins_bold"
             android:text="Produk Terbaru"
             android:textColor="@color/forest_leaf"
             android:textSize="18sp"
-            android:textStyle="bold"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/gridMenu" />
+            android:textStyle="bold" />
 
-        <!-- Row 1: Tas Bekas & Novel -->
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/cardTas"
-            android:layout_width="0dp"
-            android:layout_height="140dp"
-            android:layout_marginStart="20dp"
+        <!-- Loading Indicator -->
+        <ProgressBar
+            android:id="@+id/progressBarHomeProducts"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="20dp"
+            android:indeterminateTint="#285C2B"
+            android:visibility="gone" />
+
+        <!-- Dynamic Product List from Supabase Database -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvHomeProducts"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="14dp"
             android:layout_marginTop="10dp"
-            android:layout_marginEnd="6dp"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="4dp"
-            app:layout_constraintEnd_toStartOf="@id/cardNovel"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/txtProduk">
+            android:nestedScrollingEnabled="false" />
 
-            <ImageView
-                android:id="@+id/imgTas"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:contentDescription="Tas Bekas"
-                android:scaleType="centerCrop"
-                android:src="@drawable/tas" />
-
-        </com.google.android.material.card.MaterialCardView>
-
-        <TextView
-            android:id="@+id/txtTas"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:fontFamily="@font/poppins_regular"
-            android:text="Tas Bekas"
-            android:textColor="@color/rich_soil"
-            android:textSize="12sp"
-            android:textStyle="bold"
-            app:layout_constraintStart_toStartOf="@id/cardTas"
-            app:layout_constraintTop_toBottomOf="@id/cardTas" />
-
-        <TextView
-            android:id="@+id/txtHargaTas"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/poppins_regular"
-            android:text="Rp50.000"
-            android:textColor="@color/terracota_bloom"
-            android:textSize="12sp"
-            android:textStyle="bold"
-            app:layout_constraintStart_toStartOf="@id/txtTas"
-            app:layout_constraintTop_toBottomOf="@id/txtTas" />
-
-        <TextView
-            android:id="@+id/txtRatingTas"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/poppins_regular"
-            android:text="★ 4.8"
-            android:textColor="@color/rich_soil"
-            android:textSize="11sp"
-            app:layout_constraintStart_toStartOf="@id/txtHargaTas"
-            app:layout_constraintTop_toBottomOf="@id/txtHargaTas" />
-
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/cardNovel"
-            android:layout_width="0dp"
-            android:layout_height="140dp"
-            android:layout_marginStart="6dp"
-            android:layout_marginEnd="20dp"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="4dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@id/cardTas"
-            app:layout_constraintTop_toTopOf="@id/cardTas">
-
-            <ImageView
-                android:id="@+id/imgNovel"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:contentDescription="Novel"
-                android:scaleType="centerCrop"
-                android:src="@drawable/novel" />
-
-        </com.google.android.material.card.MaterialCardView>
-
-        <TextView
-            android:id="@+id/txtNovel"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:fontFamily="@font/poppins_regular"
-            android:text="Novel"
-            android:textColor="@color/rich_soil"
-            android:textSize="12sp"
-            android:textStyle="bold"
-            app:layout_constraintStart_toStartOf="@id/cardNovel"
-            app:layout_constraintTop_toBottomOf="@id/cardNovel" />
-
-        <TextView
-            android:id="@+id/txtHargaNovel"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/poppins_regular"
-            android:text="Rp25.000"
-            android:textColor="@color/terracota_bloom"
-            android:textSize="12sp"
-            android:textStyle="bold"
-            app:layout_constraintStart_toStartOf="@id/txtNovel"
-            app:layout_constraintTop_toBottomOf="@id/txtNovel" />
-
-        <TextView
-            android:id="@+id/txtRatingNovel"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/poppins_regular"
-            android:text="★ 4.7"
-            android:textColor="@color/rich_soil"
-            android:textSize="11sp"
-            app:layout_constraintStart_toStartOf="@id/txtHargaNovel"
-            app:layout_constraintTop_toBottomOf="@id/txtHargaNovel" />
-
-        <!-- Row 2: Kursi & Meja -->
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/cardKursi"
-            android:layout_width="0dp"
-            android:layout_height="140dp"
-            android:layout_marginStart="20dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginEnd="6dp"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="4dp"
-            app:layout_constraintEnd_toStartOf="@id/cardMeja"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/txtRatingTas">
-
-            <ImageView
-                android:id="@+id/imgKursi"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:contentDescription="Kursi Kayu"
-                android:scaleType="centerCrop"
-                android:src="@drawable/kursi" />
-
-        </com.google.android.material.card.MaterialCardView>
-
-        <TextView
-            android:id="@+id/txtKursi"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:fontFamily="@font/poppins_regular"
-            android:text="Kursi Kayu"
-            android:textColor="@color/rich_soil"
-            android:textSize="12sp"
-            android:textStyle="bold"
-            app:layout_constraintStart_toStartOf="@id/cardKursi"
-            app:layout_constraintTop_toBottomOf="@id/cardKursi" />
-
-        <TextView
-            android:id="@+id/txtHargaKursi"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/poppins_regular"
-            android:text="Rp80.000"
-            android:textColor="@color/terracota_bloom"
-            android:textSize="12sp"
-            android:textStyle="bold"
-            app:layout_constraintStart_toStartOf="@id/txtKursi"
-            app:layout_constraintTop_toBottomOf="@id/txtKursi" />
-
-        <TextView
-            android:id="@+id/txtRatingKursi"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/poppins_regular"
-            android:text="★ 4.6"
-            android:textColor="@color/rich_soil"
-            android:textSize="11sp"
-            app:layout_constraintStart_toStartOf="@id/txtHargaKursi"
-            app:layout_constraintTop_toBottomOf="@id/txtHargaKursi" />
-
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/cardMeja"
-            android:layout_width="0dp"
-            android:layout_height="140dp"
-            android:layout_marginStart="6dp"
-            android:layout_marginEnd="20dp"
-            app:cardCornerRadius="12dp"
-            app:cardElevation="4dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@id/cardKursi"
-            app:layout_constraintTop_toTopOf="@id/cardKursi">
-
-            <ImageView
-                android:id="@+id/imgMeja"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:contentDescription="Meja Belajar"
-                android:scaleType="centerCrop"
-                android:src="@drawable/meja" />
-
-        </com.google.android.material.card.MaterialCardView>
-
-        <TextView
-            android:id="@+id/txtMeja"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:fontFamily="@font/poppins_regular"
-            android:text="Meja Belajar"
-            android:textColor="@color/rich_soil"
-            android:textSize="12sp"
-            android:textStyle="bold"
-            app:layout_constraintStart_toStartOf="@id/cardMeja"
-            app:layout_constraintTop_toBottomOf="@id/cardMeja" />
-
-        <TextView
-            android:id="@+id/txtHargaMeja"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/poppins_regular"
-            android:text="Rp150.000"
-            android:textColor="@color/terracota_bloom"
-            android:textSize="12sp"
-            android:textStyle="bold"
-            app:layout_constraintStart_toStartOf="@id/txtMeja"
-            app:layout_constraintTop_toBottomOf="@id/txtMeja" />
-
-        <TextView
-            android:id="@+id/txtRatingMeja"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/poppins_regular"
-            android:text="★ 4.9"
-            android:textColor="@color/rich_soil"
-            android:textSize="11sp"
-            app:layout_constraintStart_toStartOf="@id/txtHargaMeja"
-            app:layout_constraintTop_toBottomOf="@id/txtHargaMeja" />
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
+    </LinearLayout>
 
 </ScrollView>

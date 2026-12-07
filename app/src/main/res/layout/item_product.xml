@@ -13,13 +13,32 @@
         android:orientation="vertical"
         android:padding="10dp">
 
-        <ImageView
-            android:id="@+id/imgProduct"
+        <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="130dp"
-            android:contentDescription="Gambar produk"
-            android:scaleType="centerCrop"
-            android:src="@drawable/tas" />
+            android:layout_height="130dp">
+
+            <ImageView
+                android:id="@+id/imgProduct"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Gambar produk"
+                android:scaleType="centerCrop"
+                android:src="@drawable/tas" />
+
+            <ImageButton
+                android:id="@+id/btnFavoriteProduct"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:layout_gravity="end|top"
+                android:layout_margin="6dp"
+                android:background="@drawable/bg_circle_white"
+                android:contentDescription="Simpan ke Favorit"
+                android:elevation="4dp"
+                android:padding="7dp"
+                android:src="@drawable/ic_heart_filled"
+                app:tint="#B0BEC5" />
+
+        </FrameLayout>
 
         <TextView
             android:id="@+id/tvProductName"
@@ -41,6 +60,7 @@
             android:textStyle="bold" />
 
         <LinearLayout
+            android:id="@+id/layoutActionButtons"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"

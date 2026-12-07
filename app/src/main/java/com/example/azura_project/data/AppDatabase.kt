@@ -6,18 +6,21 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import com.example.azura_project.data.dao.CartDao
 import com.example.azura_project.data.dao.CheckoutDao
+import com.example.azura_project.data.dao.FavoriteDao
 import com.example.azura_project.data.entity.CartEntity
 import com.example.azura_project.data.entity.CheckoutEntity
+import com.example.azura_project.data.entity.FavoriteEntity
 
 @Database(
-    entities = [CheckoutEntity::class, CartEntity::class],
-    version = 2,
+    entities = [CheckoutEntity::class, CartEntity::class, FavoriteEntity::class],
+    version = 3,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
 
     abstract fun checkoutDao(): CheckoutDao
     abstract fun cartDao(): CartDao
+    abstract fun favoriteDao(): FavoriteDao
 
     companion object {
         @Volatile

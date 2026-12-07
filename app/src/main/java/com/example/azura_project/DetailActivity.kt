@@ -1,6 +1,7 @@
 package com.example.azura_project
 
 import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
@@ -10,6 +11,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import com.example.azura_project.data.AppDatabase
 import com.example.azura_project.data.entity.CartEntity
+import com.example.azura_project.data.entity.FavoriteEntity
 import com.example.azura_project.databinding.ActivityDetailBinding
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -55,6 +57,45 @@ class DetailActivity : AppCompatActivity() {
 
         binding.btnBackDetail.setOnClickListener {
             finish()
+        }
+
+        val db = AppDatabase.getInstance(applicationContext)
+
+        // Check favorite status in Room Database
+        lifecycleScope.launch(Dispatchers.IO) {
+            val isFav = db.favoriteDao().isFavorite(title)
+            withContext(Dispatchers.Main) {
+                if (isFav) {
+                    binding.btnFavoriteDetail.setColorFilter(Color.parseColor("#E53935"))
+                } else {
+                    binding.btnFavoriteDetail.setColorFilter(Color.parseColor("#B0BEC5"))
+                }
+            }
+        }
+
+        // Toggle Favorite Button
+        binding.btnFavoriteDetail.setOnClickListener {
+            lifecycleScope.launch(Dispatchers.IO) {
+                val isFav = db.favoriteDao().isFavorite(title)
+                if (isFav) {
+                    db.favoriteDao().deleteFavoriteByName(title)
+                    withContext(Dispatchers.Main) {
+                        binding.btnFavoriteDetail.setColorFilter(Color.parseColor("#B0BEC5"))
+                        Toast.makeText(this@DetailActivity, "'$title' dihapus dari Favorit", Toast.LENGTH_SHORT).show()
+                    }
+                } else {
+                    val fav = FavoriteEntity(
+                        productName = title,
+                        price = price,
+                        imageRes = if (imageRes != 0) imageRes else R.drawable.tas
+                    )
+                    db.favoriteDao().insertFavorite(fav)
+                    withContext(Dispatchers.Main) {
+                        binding.btnFavoriteDetail.setColorFilter(Color.parseColor("#E53935"))
+                        Toast.makeText(this@DetailActivity, "'$title' disimpan ke Favorit ❤️", Toast.LENGTH_SHORT).show()
+                    }
+                }
+            }
         }
 
         // Tombol Add to Cart (Memasukkan ke Keranjang Toolbar)

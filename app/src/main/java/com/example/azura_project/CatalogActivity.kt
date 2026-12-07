@@ -12,10 +12,17 @@ import com.google.android.material.tabs.TabLayoutMediator
 class CatalogActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityCatalogBinding
+    private var searchQuery: String? = null
+
+    companion object {
+        const val EXTRA_SEARCH_QUERY = "extra_search_query"
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
+        searchQuery = intent.getStringExtra(EXTRA_SEARCH_QUERY)
 
         binding = ActivityCatalogBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -35,8 +42,8 @@ class CatalogActivity : AppCompatActivity() {
             finish()
         }
 
-        // 1. Inisialisasi adapter
-        val tabsAdapter = CatalogTabsAdapter(this)
+        // 1. Inisialisasi adapter dengan query pencarian jika ada
+        val tabsAdapter = CatalogTabsAdapter(this, searchQuery)
 
         // 2. Pasang adapter ke ViewPager2
         binding.viewPager.adapter = tabsAdapter
@@ -45,7 +52,7 @@ class CatalogActivity : AppCompatActivity() {
         TabLayoutMediator(binding.tabLayout, binding.viewPager) { tab, position ->
             when (position) {
                 0 -> {
-                    tab.text = "Barang Bekas"
+                    tab.text = if (searchQuery.isNullOrEmpty()) "Barang Bekas" else "Hasil Cari: $searchQuery"
                     tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_nav_home)
                     val badge = tab.getOrCreateBadge()
                     badge.isVisible = true

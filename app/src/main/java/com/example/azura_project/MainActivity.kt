@@ -2,7 +2,10 @@ package com.example.azura_project
 
 import android.content.Intent
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.View
+import android.view.inputmethod.EditorInfo
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AlertDialog
@@ -54,6 +57,35 @@ class MainActivity : AppCompatActivity() {
                     true
                 }
                 else -> false
+            }
+        }
+
+        // Setup Live Search & Action Search
+        binding.editToolbarSearch.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                val query = s?.toString()?.trim().orEmpty()
+                val currentFragment = supportFragmentManager.findFragmentById(R.id.fragment_container)
+                if (currentFragment is HomeFragment) {
+                    currentFragment.filterProducts(query)
+                }
+            }
+            override fun afterTextChanged(s: Editable?) {}
+        })
+
+        binding.editToolbarSearch.setOnEditorActionListener { v, actionId, _ ->
+            if (actionId == EditorInfo.IME_ACTION_SEARCH ||
+                actionId == EditorInfo.IME_ACTION_DONE) {
+                val query = v.text.toString().trim()
+                if (query.isNotEmpty()) {
+                    val intent = Intent(this, CatalogActivity::class.java).apply {
+                        putExtra(CatalogActivity.EXTRA_SEARCH_QUERY, query)
+                    }
+                    startActivity(intent)
+                }
+                true
+            } else {
+                false
             }
         }
 
