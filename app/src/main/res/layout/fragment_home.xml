@@ -427,12 +427,38 @@
                     android:id="@+id/btnRumah"
                     android:layout_width="wrap_content"
                     android:layout_height="42dp"
+                    android:layout_marginEnd="6dp"
                     android:fontFamily="@font/poppins_regular"
                     android:text="Rumah"
                     android:textAllCaps="false"
                     android:textColor="@color/rich_soil"
                     android:textSize="12sp"
                     app:backgroundTint="@color/fresh_meadow"
+                    app:cornerRadius="21dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnElektronik"
+                    android:layout_width="wrap_content"
+                    android:layout_height="42dp"
+                    android:layout_marginEnd="6dp"
+                    android:fontFamily="@font/poppins_regular"
+                    android:text="Elektronik"
+                    android:textAllCaps="false"
+                    android:textColor="@color/rich_soil"
+                    android:textSize="12sp"
+                    app:backgroundTint="@color/category_unselected"
+                    app:cornerRadius="21dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnDaurUlang"
+                    android:layout_width="wrap_content"
+                    android:layout_height="42dp"
+                    android:fontFamily="@font/poppins_regular"
+                    android:text="Daur Ulang"
+                    android:textAllCaps="false"
+                    android:textColor="@color/rich_soil"
+                    android:textSize="12sp"
+                    app:backgroundTint="@color/category_unselected"
                     app:cornerRadius="21dp" />
 
             </LinearLayout>
@@ -460,6 +486,18 @@
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="20dp"
             android:indeterminateTint="#285C2B"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/txtHomeProductsStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="20dp"
+            android:fontFamily="@font/poppins_regular"
+            android:gravity="center"
+            android:text="@string/no_matching_products"
+            android:textColor="@color/grey_text"
             android:visibility="gone" />
 
         <!-- Dynamic Product List from Supabase Database -->

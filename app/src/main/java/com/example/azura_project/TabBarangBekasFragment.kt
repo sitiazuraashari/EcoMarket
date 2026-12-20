@@ -12,8 +12,10 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.GridLayoutManager
 import com.example.azura_project.data.api.RetrofitClient
 import com.example.azura_project.data.model.Barang
+import com.example.azura_project.data.model.filterBarang
 import com.example.azura_project.databinding.DialogFormBarangBinding
 import com.example.azura_project.databinding.FragmentTabBarangBekasBinding
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 class TabBarangBekasFragment : Fragment() {
@@ -22,12 +24,20 @@ class TabBarangBekasFragment : Fragment() {
     private lateinit var adapter: SupabaseBarangAdapter
     private var allBarangList: List<Barang> = emptyList()
     private var initialQuery: String? = null
+    private var selectedCategory = ""
+    private var isLoading = false
+    private var hasLoadError = false
 
     companion object {
         private const val ARG_QUERY = "arg_query"
-        fun newInstance(query: String? = null): TabBarangBekasFragment {
+        private const val ARG_CATEGORY = "arg_category"
+        private const val STATE_CATEGORY = "selected_category"
+        fun newInstance(query: String? = null, category: String = ""): TabBarangBekasFragment {
             return TabBarangBekasFragment().apply {
-                arguments = Bundle().apply { putString(ARG_QUERY, query) }
+                arguments = Bundle().apply {
+                    putString(ARG_QUERY, query)
+                    putString(ARG_CATEGORY, category)
+                }
             }
         }
     }
@@ -35,6 +45,8 @@ class TabBarangBekasFragment : Fragment() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         initialQuery = arguments?.getString(ARG_QUERY)
+        selectedCategory = savedInstanceState?.getString(STATE_CATEGORY)
+            ?: arguments?.getString(ARG_CATEGORY).orEmpty()
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
@@ -60,13 +72,17 @@ class TabBarangBekasFragment : Fragment() {
         binding.rvProducts.layoutManager = GridLayoutManager(requireContext(), 2)
         binding.rvProducts.adapter = adapter
 
-        // Setup Category Filter Chips Listener
-        binding.chipSemua.setOnClickListener { filterData("") }
-        binding.chipFashion.setOnClickListener { filterData("fashion") }
-        binding.chipBuku.setOnClickListener { filterData("buku") }
-        binding.chipRumah.setOnClickListener { filterData("rumah") }
-        binding.chipElektronik.setOnClickListener { filterData("elektronik") }
-        binding.chipDaurUlang.setOnClickListener { filterData("daur ulang") }
+        binding.chipGroupCategory.setOnCheckedStateChangeListener { _, checkedIds ->
+            selectedCategory = when (checkedIds.firstOrNull()) {
+                R.id.chipFashion -> "Fashion"
+                R.id.chipBuku -> "Buku"
+                R.id.chipRumah -> "Rumah"
+                R.id.chipElektronik -> "Elektronik"
+                R.id.chipDaurUlang -> "Daur Ulang"
+                else -> ""
+            }
+            applyFilters()
+        }
 
         binding.fabAddBarang.setOnClickListener {
             try {
@@ -86,7 +102,10 @@ class TabBarangBekasFragment : Fragment() {
 
     private fun loadData() {
         val b = _binding ?: return
+        isLoading = true
+        hasLoadError = false
         b.progressBarBarang.visibility = View.VISIBLE
+        b.rvProducts.visibility = View.GONE
         b.layoutErrorBarang.visibility = View.GONE
         b.layoutEmptyBarang.visibility = View.GONE
         viewLifecycleOwner.lifecycleScope.launch {
@@ -94,29 +113,24 @@ class TabBarangBekasFragment : Fragment() {
                 val response = RetrofitClient.instance.getAllBarang()
                 if (response.isSuccessful) {
                     allBarangList = response.body().orEmpty()
-                    filterData(initialQuery.orEmpty())
                 } else {
                     showError("GET ${response.code()}: ${response.errorBody()?.string() ?: response.message()}")
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 showError("Koneksi gagal: ${e.message}")
             } finally {
+                isLoading = false
                 _binding?.progressBarBarang?.visibility = View.GONE
+                applyFilters()
             }
         }
     }
 
-    fun filterData(query: String) {
-        val q = query.trim()
-        val list = if (q.isBlank()) {
-            allBarangList
-        } else {
-            allBarangList.filter { item ->
-                (item.namaBarang?.contains(q, ignoreCase = true) == true) ||
-                (item.kategori?.contains(q, ignoreCase = true) == true) ||
-                (item.deskripsi?.contains(q, ignoreCase = true) == true)
-            }
-        }
+    private fun applyFilters() {
+        if (_binding == null || isLoading || hasLoadError) return
+        val list = allBarangList.filterBarang(initialQuery.orEmpty(), selectedCategory)
         adapter.updateData(list)
         _binding?.let { b ->
             b.rvProducts.visibility = if (list.isEmpty()) View.GONE else View.VISIBLE
@@ -216,6 +230,7 @@ class TabBarangBekasFragment : Fragment() {
     }
 
     private fun showError(message: String) {
+        hasLoadError = true
         val b = _binding ?: return
         b.rvProducts.visibility = View.GONE
         b.layoutEmptyBarang.visibility = View.GONE
@@ -225,6 +240,23 @@ class TabBarangBekasFragment : Fragment() {
 
     private fun toast(message: String) {
         if (isAdded) Toast.makeText(requireContext(), message, Toast.LENGTH_LONG).show()
+    }
+
+    override fun onViewStateRestored(savedInstanceState: Bundle?) {
+        super.onViewStateRestored(savedInstanceState)
+        binding.chipGroupCategory.check(when (selectedCategory) {
+            "Fashion" -> R.id.chipFashion
+            "Buku" -> R.id.chipBuku
+            "Rumah" -> R.id.chipRumah
+            "Elektronik" -> R.id.chipElektronik
+            "Daur Ulang" -> R.id.chipDaurUlang
+            else -> R.id.chipSemua
+        })
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString(STATE_CATEGORY, selectedCategory)
     }
 
     override fun onDestroyView() {

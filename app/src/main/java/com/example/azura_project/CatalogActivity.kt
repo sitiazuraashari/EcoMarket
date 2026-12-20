@@ -16,6 +16,7 @@ class CatalogActivity : AppCompatActivity() {
 
     companion object {
         const val EXTRA_SEARCH_QUERY = "extra_search_query"
+        const val EXTRA_CATEGORY = "extra_category"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -43,7 +44,7 @@ class CatalogActivity : AppCompatActivity() {
         }
 
         // 1. Inisialisasi adapter dengan query pencarian jika ada
-        val tabsAdapter = CatalogTabsAdapter(this, searchQuery)
+        val tabsAdapter = CatalogTabsAdapter(this, searchQuery, intent.getStringExtra(EXTRA_CATEGORY).orEmpty())
 
         // 2. Pasang adapter ke ViewPager2
         binding.viewPager.adapter = tabsAdapter

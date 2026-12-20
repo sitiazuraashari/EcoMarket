@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">Azura_Project</string>
+    <string name="no_matching_products">Tidak ada produk yang cocok. Coba kategori lain atau ubah pencarian.</string>
+    <string name="products_load_failed">Gagal memuat produk. Coba buka kembali halaman ini.</string>
 </resources>

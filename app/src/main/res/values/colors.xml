@@ -9,6 +9,7 @@
 
     <!-- Color Palette from Photo -->
     <color name="forest_leaf">#234E1D</color>
+    <color name="category_unselected">#E0E8DF</color>
     <color name="golden_sunflower">#FFBA36</color>
     <color name="fresh_meadow">#A2D35A</color>
     <color name="terracota_bloom">#D74B13</color>

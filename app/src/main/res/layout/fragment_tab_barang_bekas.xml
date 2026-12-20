@@ -19,7 +19,9 @@
             android:id="@+id/chipGroupCategory"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            app:singleSelection="true">
+            app:singleSelection="true"
+            app:selectionRequired="true"
+            app:singleLine="true">
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipSemua"
@@ -27,9 +29,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:checked="true"
-                android:text="Semua"
-                app:chipBackgroundColor="@color/forest_leaf"
-                android:textColor="@color/white" />
+                android:text="Semua" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipFashion"
@@ -97,7 +97,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:fontFamily="@font/poppins_regular"
-        android:text="Belum ada barang untuk kategori ini"
+        android:text="@string/no_matching_products"
         android:textColor="#757575"
         android:textSize="14sp"
         android:visibility="gone"
