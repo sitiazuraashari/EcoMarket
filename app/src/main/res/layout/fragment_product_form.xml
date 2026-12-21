@@ -2,7 +2,7 @@
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
+    android:layout_height="match_parent"
     android:background="#F7FAF6"
     android:fillViewport="true">
 
@@ -12,32 +12,6 @@
         android:orientation="vertical"
         android:padding="24dp">
 
-        <!-- HEADER -->
-        <TextView
-            android:id="@+id/txtDialogTitle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Form Barang"
-            android:textColor="#285C2B"
-            android:textSize="23sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:text="Lengkapi informasi barang di bawah ini"
-            android:textColor="#7A897C"
-            android:textSize="13sp" />
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginTop="20dp"
-            android:layout_marginBottom="22dp"
-            android:background="#E0E8DF" />
-
-        <!-- NAMA BARANG -->
         <TextView
             style="@style/FormLabel"
             android:text="Nama Barang" />
@@ -48,7 +22,6 @@
             android:hint="Masukkan nama barang"
             android:inputType="textCapSentences" />
 
-        <!-- KATEGORI -->
         <TextView
             style="@style/FormLabel"
             android:text="Kategori" />
@@ -59,7 +32,6 @@
             android:hint="Contoh: Elektronik, Fashion"
             android:inputType="textCapWords" />
 
-        <!-- HARGA -->
         <TextView
             style="@style/FormLabel"
             android:text="Harga (Rp)" />
@@ -70,7 +42,30 @@
             android:hint="Masukkan harga barang"
             android:inputType="numberDecimal" />
 
-        <!-- KONDISI -->
+        <TextView
+            style="@style/FormLabel"
+            android:text="Foto Produk" />
+
+        <ImageView
+            android:id="@+id/imgPreviewBarang"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:layout_marginBottom="10dp"
+            android:background="#EAF0E8"
+            android:scaleType="fitCenter"
+            android:src="@drawable/tas"
+            android:contentDescription="Preview foto produk" />
+
+        <Button
+            android:id="@+id/btnPilihGambar"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginBottom="12dp"
+            android:backgroundTint="#285C2B"
+            android:text="Pilih Foto dari Galeri"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF" />
+
         <TextView
             style="@style/FormLabel"
             android:text="Kondisi Barang" />
@@ -81,7 +76,6 @@
             android:hint="Contoh: Baru / Bekas"
             android:inputType="textCapWords" />
 
-        <!-- DESKRIPSI -->
         <TextView
             style="@style/FormLabel"
             android:text="Deskripsi Barang" />
@@ -89,22 +83,12 @@
         <EditText
             android:id="@+id/editDeskripsi"
             style="@style/FormInput"
-            android:layout_height="110dp"
+            android:layout_height="100dp"
             android:gravity="top|start"
             android:hint="Tuliskan detail barang..."
             android:inputType="textMultiLine"
             android:minLines="3" />
 
-        <TextView style="@style/FormLabel" android:text="Catatan cacat / kekurangan" />
-        <EditText android:id="@+id/editDefects" style="@style/FormInput"
-            android:hint="Contoh: goresan kecil di sisi kanan"
-            android:inputType="textMultiLine" android:minLines="2" />
-        <TextView style="@style/FormLabel" android:text="Foto barang (maks. 8 tautan HTTPS)" />
-        <EditText android:id="@+id/editPhotos" style="@style/FormInput"
-            android:hint="Satu tautan per baris: depan, belakang, sisi, detail cacat"
-            android:inputType="textMultiLine|textUri" android:minLines="3" />
-
-        <!-- STATUS -->
         <TextView
             style="@style/FormLabel"
             android:text="Status Barang" />
@@ -114,6 +98,17 @@
             style="@style/FormInput"
             android:hint="Contoh: Tersedia"
             android:inputType="textCapWords" />
+
+        <Button
+            android:id="@+id/btnSimpanBarang"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="24dp"
+            android:backgroundTint="#285C2B"
+            android:text="Simpan Barang"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold" />
 
     </LinearLayout>
 </ScrollView>

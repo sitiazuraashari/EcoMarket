@@ -7,19 +7,20 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#FFFFFF"
-    tools:context=".CatalogActivity">
+    tools:context=".ui.product.CatalogActivity">
 
-    <!-- Header Toolbar dengan Tombol Back & Warna EcoMarket (#285C2B) -->
     <LinearLayout
         android:id="@+id/toolbarCatalogLayout"
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="64dp"
         android:background="#285C2B"
         android:elevation="4dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingHorizontal="16dp"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
         <ImageView
             android:id="@+id/btnBackCatalog"
@@ -27,12 +28,13 @@
             android:layout_height="38dp"
             android:background="@drawable/bg_circle_white"
             android:clickable="true"
-            android:contentDescription="Kembali"
             android:focusable="true"
+            android:contentDescription="Kembali"
             android:padding="8dp"
             android:src="@drawable/ic_arrow_back" />
 
         <TextView
+            android:id="@+id/txtCatalogTitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="14dp"
@@ -44,34 +46,13 @@
 
     </LinearLayout>
 
-    <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/toolbar"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:visibility="gone"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <!-- TabLayout dengan 2 Menu (Barang Bekas & Daur Ulang) -->
-    <com.google.android.material.tabs.TabLayout
-        android:id="@+id/tab_layout"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:background="#FFFFFF"
-        app:tabIndicatorColor="#285C2B"
-        app:tabSelectedTextColor="#285C2B"
-        app:tabTextColor="#757575"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/toolbarCatalogLayout" />
-
-    <!-- ViewPager2 untuk Fragment Tab -->
-    <androidx.viewpager2.widget.ViewPager2
-        android:id="@+id/view_pager"
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/catalog_fragment_container"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        app:layout_constraintTop_toBottomOf="@id/toolbarCatalogLayout"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tab_layout" />
+        app:layout_constraintEnd_toEndOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

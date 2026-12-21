@@ -1,4 +1,4 @@
-package com.example.azura_project.tutorial
+package com.example.azura_project.ui.content
 
 import android.os.Bundle
 import android.view.LayoutInflater

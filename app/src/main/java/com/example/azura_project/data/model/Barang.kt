@@ -10,6 +10,9 @@ data class Barang(
     val kondisi: String? = null,
     val deskripsi: String? = null,
     val status: String? = null,
+    val gambar: String? = null,
+    @SerializedName("gambar_url") val gambarUrl: String? = null,
     @SerializedName("foto_urls") val fotoUrls: List<String>? = null,
-    @SerializedName("catatan_cacat") val catatanCacat: String? = null
+    @SerializedName("catatan_cacat") val catatanCacat: String? = null,
+    @SerializedName("penjual_id") val penjualId: String? = null
 )

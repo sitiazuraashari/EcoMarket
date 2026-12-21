@@ -14,7 +14,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Azura_Project">
         <activity
-            android:name=".SplashScreenActivity"
+            android:name=".ui.content.SplashScreenActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -23,38 +23,42 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".tutorial.TutorialMessageActivity"
+            android:name=".ui.content.TutorialMessageActivity"
             android:exported="false" />
         <activity
-            android:name=".LoginActivity"
+            android:name=".ui.user.LoginActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".MainActivity"
+            android:name=".ui.main.MainActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".CatalogActivity"
+            android:name=".ui.product.CatalogActivity"
             android:exported="false" />
         <activity
-            android:name=".DetailActivity"
+            android:name=".ui.product.DetailActivity"
             android:exported="false" />
         <activity
-            android:name=".CheckoutActivity"
+            android:name=".ui.shopping.CheckoutActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".CartActivity"
+            android:name=".ui.shopping.CartActivity"
             android:exported="false" />
         <activity
-            android:name=".HistoryActivity"
+            android:name=".ui.shopping.HistoryActivity"
             android:exported="false" />
         <activity
-            android:name=".PenggunaActivity"
+            android:name=".ui.user.PenggunaActivity"
             android:exported="false" />
         <activity
-            android:name=".WebActivity"
+            android:name=".ui.content.WebActivity"
             android:exported="false" />
+        <activity
+            android:name=".ui.content.ChatActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

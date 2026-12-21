@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
@@ -7,14 +8,14 @@
     android:layout_height="match_parent"
     android:background="#FFFFFF"
     android:fillViewport="true"
-    tools:context=".DetailActivity">
+    tools:context=".ui.product.DetailActivity">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:padding="20dp">
 
-        <!-- Product Image Container -->
+        <!-- FOTO PRODUK -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardProductImage"
             android:layout_width="0dp"
@@ -29,9 +30,12 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent">
 
-                <androidx.viewpager2.widget.ViewPager2 android:id="@+id/photoPager" android:layout_width="match_parent" android:layout_height="match_parent" />
+                <androidx.viewpager2.widget.ViewPager2
+                    android:id="@+id/photoPager"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
 
-                <!-- Circular Back Button -->
+                <!-- BACK -->
                 <ImageView
                     android:id="@+id/btnBackDetail"
                     android:layout_width="44dp"
@@ -40,15 +44,15 @@
                     android:layout_marginTop="16dp"
                     android:background="@drawable/bg_circle_white"
                     android:clickable="true"
-                    android:contentDescription="Back"
-                    android:elevation="6dp"
                     android:focusable="true"
+                    android:contentDescription="Kembali"
+                    android:elevation="6dp"
                     android:padding="10dp"
                     android:src="@drawable/ic_arrow_back"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
-                <!-- Circular Favorite Button -->
+                <!-- FAVORIT -->
                 <ImageView
                     android:id="@+id/btnFavoriteDetail"
                     android:layout_width="44dp"
@@ -57,9 +61,9 @@
                     android:layout_marginEnd="16dp"
                     android:background="@drawable/bg_circle_white"
                     android:clickable="true"
-                    android:contentDescription="Favorite"
-                    android:elevation="6dp"
                     android:focusable="true"
+                    android:contentDescription="Favorit"
+                    android:elevation="6dp"
                     android:padding="10dp"
                     android:src="@drawable/ic_heart_filled"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -69,11 +73,19 @@
 
         </com.google.android.material.card.MaterialCardView>
 
-        <TextView android:id="@+id/txtPhotoCount" android:layout_width="0dp" android:layout_height="wrap_content"
-            android:layout_marginTop="8dp" android:textColor="#555555" android:textSize="12sp"
-            app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"
+        <!-- JUMLAH FOTO -->
+        <TextView
+            android:id="@+id/txtPhotoCount"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:textColor="#555555"
+            android:textSize="12sp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toBottomOf="@id/cardProductImage" />
-        <!-- Title & Counter Section -->
+
+        <!-- NAMA PRODUK -->
         <TextView
             android:id="@+id/txtDetailTitle"
             android:layout_width="0dp"
@@ -81,7 +93,7 @@
             android:layout_marginTop="20dp"
             android:layout_marginEnd="12dp"
             android:fontFamily="@font/poppins_bold"
-            android:text="Light Dress Bless"
+            android:text="Nama Produk"
             android:textColor="#222222"
             android:textSize="22sp"
             android:textStyle="bold"
@@ -89,13 +101,14 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/txtPhotoCount" />
 
-        <!-- Quantity Controls -->
+        <!-- QUANTITY -->
         <LinearLayout
             android:id="@+id/layoutQuantity"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal"
+            android:visibility="gone"
             app:layout_constraintBottom_toBottomOf="@id/txtDetailTitle"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@id/txtDetailTitle">
@@ -106,8 +119,8 @@
                 android:layout_height="32dp"
                 android:background="@drawable/bg_circle_outline"
                 android:clickable="true"
-                android:contentDescription="Minus"
                 android:focusable="true"
+                android:contentDescription="Kurangi jumlah"
                 android:padding="6dp"
                 android:src="@drawable/ic_minus" />
 
@@ -127,14 +140,14 @@
                 android:layout_height="32dp"
                 android:background="@drawable/bg_circle_outline"
                 android:clickable="true"
-                android:contentDescription="Plus"
                 android:focusable="true"
+                android:contentDescription="Tambah jumlah"
                 android:padding="6dp"
                 android:src="@drawable/ic_plus" />
 
         </LinearLayout>
 
-        <!-- Rating Row -->
+        <!-- RATING -->
         <LinearLayout
             android:id="@+id/layoutRating"
             android:layout_width="wrap_content"
@@ -157,13 +170,12 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/poppins_regular"
-                android:text="5.0 (7.932 reviews)"
                 android:textColor="#888888"
                 android:textSize="13sp" />
 
         </LinearLayout>
 
-        <!-- Description -->
+        <!-- DESKRIPSI -->
         <TextView
             android:id="@+id/txtDetailDesc"
             android:layout_width="0dp"
@@ -171,7 +183,6 @@
             android:layout_marginTop="12dp"
             android:fontFamily="@font/poppins_regular"
             android:lineSpacingExtra="3dp"
-            android:text="Its simple and elegant shape makes it perfect for those of you who like you who want minimalist clothes Read More. . ."
             android:textColor="#777777"
             android:textSize="13sp"
             app:layout_constraintEnd_toEndOf="parent"
@@ -180,32 +191,76 @@
 
         <View
             android:id="@+id/divider"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="1dp"
             android:layout_marginTop="16dp"
             android:background="#E0E0E0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toBottomOf="@id/txtDetailDesc" />
 
-        <LinearLayout android:id="@+id/layoutSizeColor" android:layout_width="0dp" android:layout_height="wrap_content"
-            android:orientation="vertical" android:layout_marginTop="16dp" android:padding="16dp"
-            android:background="#F0F5EE" app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toBottomOf="@id/divider">
-            <TextView android:id="@+id/txtCondition" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:textColor="#234E1D" android:textStyle="bold" android:textSize="15sp" />
-            <TextView android:id="@+id/txtDefects" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textColor="#555555" android:textSize="14sp" />
+        <!-- KONDISI BARANG -->
+        <LinearLayout
+            android:id="@+id/layoutSizeColor"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginTop="16dp"
+            android:padding="16dp"
+            android:background="#F0F5EE"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/divider">
+
+            <TextView
+                android:id="@+id/txtCondition"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#234E1D"
+                android:textStyle="bold"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/txtDefects"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textColor="#555555"
+                android:textSize="14sp" />
+
         </LinearLayout>
-        <!-- Action Buttons Layout: Add to Cart & Checkout -->
+
+        <!-- CHAT PENJUAL -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnChatSeller"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="54dp"
+            android:layout_marginTop="20dp"
+            android:fontFamily="@font/poppins_bold"
+            android:text="Chat Penjual"
+            android:textAllCaps="false"
+            android:textColor="#285C2B"
+            android:textSize="14sp"
+            app:cornerRadius="26dp"
+            app:strokeColor="#285C2B"
+            app:strokeWidth="2dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/layoutSizeColor" />
+
+        <!-- KERANJANG DAN CHECKOUT -->
         <LinearLayout
             android:id="@+id/layoutActionButtons"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
+            android:layout_marginTop="8dp"
             android:orientation="horizontal"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/layoutSizeColor">
+            app:layout_constraintTop_toBottomOf="@id/btnChatSeller">
 
-            <!-- Add to Cart Button -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnAddToCart"
                 style="@style/Widget.MaterialComponents.Button.OutlinedButton"
@@ -226,7 +281,6 @@
                 app:strokeColor="#234E1D"
                 app:strokeWidth="2dp" />
 
-            <!-- Direct Checkout Button -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnDirectCheckout"
                 android:layout_width="0dp"
@@ -234,9 +288,9 @@
                 android:layout_marginStart="8dp"
                 android:layout_weight="1.2"
                 android:fontFamily="@font/poppins_bold"
-                android:text="Checkout | Rp50.000"
+                android:text="Checkout"
                 android:textAllCaps="false"
-                android:textColor="@color/white"
+                android:textColor="#FFFFFF"
                 android:textSize="14sp"
                 app:backgroundTint="#234E1D"
                 app:cornerRadius="28dp" />

@@ -1,4 +1,4 @@
-package com.example.azura_project
+package com.example.azura_project.ui.content
 
 import android.content.Intent
 import android.os.Bundle
@@ -7,7 +7,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
-import com.example.azura_project.tutorial.TutorialMessageActivity
+import com.example.azura_project.R
+import com.example.azura_project.ui.main.MainActivity
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
