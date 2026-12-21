@@ -50,6 +50,17 @@
                 android:textColor="#234E1D"
                 android:textSize="14sp"
                 tools:text="Rp50.000" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAddFavoriteToCart"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="Tambah ke keranjang"
+                android:textSize="12sp"
+                android:textAllCaps="false"
+                android:textColor="#234E1D"
+                app:strokeColor="#234E1D" />
         </LinearLayout>
 
         <ImageButton

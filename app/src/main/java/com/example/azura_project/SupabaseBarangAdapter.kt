@@ -43,6 +43,8 @@ class SupabaseBarangAdapter(
 
             tvProductName.text = title
             tvProductPrice.text = formattedPrice
+            com.bumptech.glide.Glide.with(imgProduct).load(barang.fotoUrls?.firstOrNull())
+                .placeholder(R.drawable.tas).error(R.drawable.tas).into(imgProduct)
 
             if (showEditDelete) {
                 layoutActionButtons.visibility = View.VISIBLE
@@ -75,11 +77,7 @@ class SupabaseBarangAdapter(
                             Toast.makeText(context, "'$title' dihapus dari Favorit", Toast.LENGTH_SHORT).show()
                         }
                     } else {
-                        val fav = FavoriteEntity(
-                            productName = title,
-                            price = formattedPrice,
-                            imageRes = R.drawable.tas
-                        )
+                        val fav = barang.favorite()
                         db.favoriteDao().insertFavorite(fav)
                         withContext(Dispatchers.Main) {
                             btnFavoriteProduct.setColorFilter(Color.parseColor("#E53935"))

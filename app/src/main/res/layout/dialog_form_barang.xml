@@ -95,6 +95,15 @@
             android:inputType="textMultiLine"
             android:minLines="3" />
 
+        <TextView style="@style/FormLabel" android:text="Catatan cacat / kekurangan" />
+        <EditText android:id="@+id/editDefects" style="@style/FormInput"
+            android:hint="Contoh: goresan kecil di sisi kanan"
+            android:inputType="textMultiLine" android:minLines="2" />
+        <TextView style="@style/FormLabel" android:text="Foto barang (maks. 8 tautan HTTPS)" />
+        <EditText android:id="@+id/editPhotos" style="@style/FormInput"
+            android:hint="Satu tautan per baris: depan, belakang, sisi, detail cacat"
+            android:inputType="textMultiLine|textUri" android:minLines="3" />
+
         <!-- STATUS -->
         <TextView
             style="@style/FormLabel"

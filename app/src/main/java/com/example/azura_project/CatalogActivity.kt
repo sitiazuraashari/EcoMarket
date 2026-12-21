@@ -44,7 +44,8 @@ class CatalogActivity : AppCompatActivity() {
         }
 
         // 1. Inisialisasi adapter dengan query pencarian jika ada
-        val tabsAdapter = CatalogTabsAdapter(this, searchQuery, intent.getStringExtra(EXTRA_CATEGORY).orEmpty())
+        val tabsAdapter = CatalogTabsAdapter(this, searchQuery, intent.getStringExtra(EXTRA_CATEGORY).orEmpty(),
+            restoreProductFilters(intent.getBundleExtra("product_filters")))
 
         // 2. Pasang adapter ke ViewPager2
         binding.viewPager.adapter = tabsAdapter
@@ -55,15 +56,10 @@ class CatalogActivity : AppCompatActivity() {
                 0 -> {
                     tab.text = if (searchQuery.isNullOrEmpty()) "Barang Bekas" else "Hasil Cari: $searchQuery"
                     tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_nav_home)
-                    val badge = tab.getOrCreateBadge()
-                    badge.isVisible = true
                 }
                 1 -> {
                     tab.text = "Daur Ulang"
                     tab.icon = ContextCompat.getDrawable(this, R.drawable.ic_nav_favorit)
-                    val badge = tab.getOrCreateBadge()
-                    badge.isVisible = true
-                    badge.number = 5
                 }
             }
         }.attach()

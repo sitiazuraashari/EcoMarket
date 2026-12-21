@@ -14,5 +14,9 @@ data class FavoriteEntity(
     val productName: String,
     val price: String,
     val imageRes: Int = 0,
-    val createdAt: Long = System.currentTimeMillis()
+    val createdAt: Long = System.currentTimeMillis(),
+    val description: String = "",
+    val condition: String = "",
+    val defects: String = "",
+    val photoUrlsJson: String = "[]"
 )

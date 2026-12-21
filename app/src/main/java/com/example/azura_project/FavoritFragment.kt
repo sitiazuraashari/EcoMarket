@@ -5,12 +5,13 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.azura_project.data.AppDatabase
 import com.example.azura_project.data.entity.FavoriteEntity
+import com.example.azura_project.data.entity.CartEntity
+import com.google.android.material.snackbar.Snackbar
 import com.example.azura_project.databinding.FragmentFavoritBinding
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -41,12 +42,27 @@ class FavoritFragment : Fragment() {
                     putExtra(DetailActivity.EXTRA_TITLE, favorite.productName)
                     putExtra(DetailActivity.EXTRA_PRICE, favorite.price)
                     putExtra(DetailActivity.EXTRA_IMAGE_RES, if (favorite.imageRes != 0) favorite.imageRes else R.drawable.tas)
-                    putExtra(DetailActivity.EXTRA_RATING, "4.8 (Favorit)")
-                    putExtra(DetailActivity.EXTRA_DESC, "Produk favorit pilihan Anda.")
+                    putExtra(DetailActivity.EXTRA_DESC, favorite.description)
+                    putExtra(DetailActivity.EXTRA_CONDITION, favorite.condition)
+                    putExtra(DetailActivity.EXTRA_DEFECTS, favorite.defects)
+                    putStringArrayListExtra(DetailActivity.EXTRA_PHOTOS, ArrayList(decodePhotos(favorite.photoUrlsJson)))
                 })
             },
             onDeleteClick = { favorite ->
                 removeFavorite(favorite)
+            },
+            onAddToCartClick = { favorite ->
+                val db = AppDatabase.getInstance(requireContext())
+                viewLifecycleOwner.lifecycleScope.launch {
+                    try {
+                        db.cartDao().insertCartItem(CartEntity(productName = favorite.productName,
+                            price = favorite.price, imageRes = favorite.imageRes))
+                        _binding?.let { Snackbar.make(it.root, "Ditambahkan ke keranjang", Snackbar.LENGTH_SHORT).show() }
+                    } catch (e: Exception) {
+                        if (e is kotlinx.coroutines.CancellationException) throw e
+                        _binding?.let { Snackbar.make(it.root, "Gagal menambahkan ke keranjang", Snackbar.LENGTH_LONG).show() }
+                    }
+                }
             }
         )
 
@@ -58,7 +74,7 @@ class FavoritFragment : Fragment() {
 
     private fun loadFavorites() {
         val db = AppDatabase.getInstance(requireContext())
-        lifecycleScope.launch(Dispatchers.IO) {
+        viewLifecycleOwner.lifecycleScope.launch(Dispatchers.IO) {
             val list = db.favoriteDao().getAllFavorites()
             withContext(Dispatchers.Main) {
                 _binding?.let { b ->
@@ -77,11 +93,27 @@ class FavoritFragment : Fragment() {
 
     private fun removeFavorite(favorite: FavoriteEntity) {
         val db = AppDatabase.getInstance(requireContext())
-        lifecycleScope.launch(Dispatchers.IO) {
-            db.favoriteDao().deleteFavorite(favorite)
-            withContext(Dispatchers.Main) {
-                Toast.makeText(requireContext(), "'${favorite.productName}' dihapus dari Favorit", Toast.LENGTH_SHORT).show()
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                db.favoriteDao().deleteFavorite(favorite)
                 loadFavorites()
+                _binding?.let { b ->
+                    Snackbar.make(b.root, "${favorite.productName} dihapus", Snackbar.LENGTH_LONG)
+                        .setAction("Urungkan") {
+                            viewLifecycleOwner.lifecycleScope.launch {
+                                try {
+                                    db.favoriteDao().insertFavorite(favorite)
+                                    loadFavorites()
+                                } catch (e: Exception) {
+                                    if (e is kotlinx.coroutines.CancellationException) throw e
+                                    _binding?.let { Snackbar.make(it.root, "Gagal mengembalikan favorit", Snackbar.LENGTH_LONG).show() }
+                                }
+                            }
+                        }.show()
+                }
+            } catch (e: Exception) {
+                if (e is kotlinx.coroutines.CancellationException) throw e
+                _binding?.let { Snackbar.make(it.root, "Gagal menghapus favorit", Snackbar.LENGTH_LONG).show() }
             }
         }
     }
@@ -93,6 +125,7 @@ class FavoritFragment : Fragment() {
     }
 
     override fun onDestroyView() {
+        binding.rvFavorites.adapter = null
         super.onDestroyView()
         _binding = null
     }

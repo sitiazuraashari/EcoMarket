@@ -29,13 +29,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent">
 
-                <ImageView
-                    android:id="@+id/imgProduct"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:contentDescription="Product Image"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/tas" />
+                <androidx.viewpager2.widget.ViewPager2 android:id="@+id/photoPager" android:layout_width="match_parent" android:layout_height="match_parent" />
 
                 <!-- Circular Back Button -->
                 <ImageView
@@ -75,6 +69,10 @@
 
         </com.google.android.material.card.MaterialCardView>
 
+        <TextView android:id="@+id/txtPhotoCount" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:textColor="#555555" android:textSize="12sp"
+            app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/cardProductImage" />
         <!-- Title & Counter Section -->
         <TextView
             android:id="@+id/txtDetailTitle"
@@ -89,7 +87,7 @@
             android:textStyle="bold"
             app:layout_constraintEnd_toStartOf="@id/layoutQuantity"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/cardProductImage" />
+            app:layout_constraintTop_toBottomOf="@id/txtPhotoCount" />
 
         <!-- Quantity Controls -->
         <LinearLayout
@@ -188,122 +186,15 @@
             android:background="#E0E0E0"
             app:layout_constraintTop_toBottomOf="@id/txtDetailDesc" />
 
-        <!-- Size & Color Selection -->
-        <LinearLayout
-            android:id="@+id/layoutSizeColor"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:orientation="horizontal"
-            app:layout_constraintTop_toBottomOf="@id/divider">
-
-            <!-- Size Section -->
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/poppins_bold"
-                    android:text="Choose Size"
-                    android:textColor="#222222"
-                    android:textSize="13sp" />
-
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
-                        android:layout_marginEnd="6dp"
-                        android:background="@drawable/bg_circle_outline"
-                        android:gravity="center"
-                        android:text="S"
-                        android:textColor="#666666"
-                        android:textSize="11sp" />
-
-                    <TextView
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
-                        android:layout_marginEnd="6dp"
-                        android:background="@drawable/bg_circle_outline"
-                        android:gravity="center"
-                        android:text="M"
-                        android:textColor="#666666"
-                        android:textSize="11sp" />
-
-                    <TextView
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
-                        android:layout_marginEnd="6dp"
-                        android:background="@drawable/bg_circle_green"
-                        android:gravity="center"
-                        android:text="L"
-                        android:textColor="@color/white"
-                        android:textSize="11sp" />
-
-                    <TextView
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
-                        android:background="@drawable/bg_circle_outline"
-                        android:gravity="center"
-                        android:text="XL"
-                        android:textColor="#666666"
-                        android:textSize="11sp" />
-
-                </LinearLayout>
-
-            </LinearLayout>
-
-            <!-- Color Section -->
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/poppins_bold"
-                    android:text="Color"
-                    android:textColor="#222222"
-                    android:textSize="13sp" />
-
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:orientation="horizontal">
-
-                    <View
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:layout_marginEnd="8dp"
-                        android:background="@drawable/bg_circle_outline" />
-
-                    <View
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:layout_marginEnd="8dp"
-                        android:background="@drawable/bg_circle_green" />
-
-                    <View
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:background="@drawable/bg_circle_outline" />
-
-                </LinearLayout>
-
-            </LinearLayout>
-
+        <LinearLayout android:id="@+id/layoutSizeColor" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:orientation="vertical" android:layout_marginTop="16dp" android:padding="16dp"
+            android:background="#F0F5EE" app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toBottomOf="@id/divider">
+            <TextView android:id="@+id/txtCondition" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:textColor="#234E1D" android:textStyle="bold" android:textSize="15sp" />
+            <TextView android:id="@+id/txtDefects" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textColor="#555555" android:textSize="14sp" />
         </LinearLayout>
-
         <!-- Action Buttons Layout: Add to Cart & Checkout -->
         <LinearLayout
             android:id="@+id/layoutActionButtons"

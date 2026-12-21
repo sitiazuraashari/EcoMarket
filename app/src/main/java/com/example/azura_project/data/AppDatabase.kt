@@ -4,6 +4,8 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import com.example.azura_project.data.dao.CartDao
 import com.example.azura_project.data.dao.CheckoutDao
 import com.example.azura_project.data.dao.FavoriteDao
@@ -13,7 +15,7 @@ import com.example.azura_project.data.entity.FavoriteEntity
 
 @Database(
     entities = [CheckoutEntity::class, CartEntity::class, FavoriteEntity::class],
-    version = 3,
+    version = 5,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -23,6 +25,33 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun favoriteDao(): FavoriteDao
 
     companion object {
+        val MIGRATION_3_5 = object : Migration(3, 5) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE favorites ADD COLUMN description TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE favorites ADD COLUMN condition TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE favorites ADD COLUMN defects TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE favorites ADD COLUMN photoUrlsJson TEXT NOT NULL DEFAULT '[]'")
+            }
+        }
+        val MIGRATION_4_5 = object : Migration(4, 5) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                // Version 4 may already be installed. Keep checkout data while restoring its original columns.
+                // Rebuild instead of DROP COLUMN for Android versions with older SQLite.
+                db.execSQL("""
+                    CREATE TABLE checkouts_restored (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        fullName TEXT NOT NULL, phone TEXT NOT NULL, address TEXT NOT NULL,
+                        productName TEXT NOT NULL, price TEXT NOT NULL, createdAt INTEGER NOT NULL
+                    )
+                """.trimIndent())
+                db.execSQL("""
+                    INSERT INTO checkouts_restored (id, fullName, phone, address, productName, price, createdAt)
+                    SELECT id, fullName, phone, address, productName, price, createdAt FROM checkouts
+                """.trimIndent())
+                db.execSQL("DROP TABLE checkouts")
+                db.execSQL("ALTER TABLE checkouts_restored RENAME TO checkouts")
+            }
+        }
         @Volatile
         private var INSTANCE: AppDatabase? = null
 
@@ -33,7 +62,7 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "azura_app_database"
                 )
-                .fallbackToDestructiveMigration()
+                .addMigrations(MIGRATION_3_5, MIGRATION_4_5)
                 .build().also { INSTANCE = it }
             }
     }

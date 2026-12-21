@@ -28,6 +28,12 @@ import com.example.azura_project.WebActivity
 import com.example.azura_project.data.api.RetrofitClient
 import com.example.azura_project.data.model.Barang
 import com.example.azura_project.data.model.filterBarang
+import com.example.azura_project.data.model.ProductFilters
+import com.example.azura_project.detailIntent
+import com.example.azura_project.showProductFilters
+import com.example.azura_project.restoreProductFilters
+import com.example.azura_project.save
+import com.example.azura_project.buttonLabel
 import com.example.azura_project.databinding.FragmentHomeBinding
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
@@ -42,9 +48,11 @@ class HomeFragment : Fragment() {
     private var selectedCategory = ""
     private var isLoading = false
     private var hasLoadError = false
+    private var productFilters = ProductFilters()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        productFilters = restoreProductFilters(savedInstanceState)
         searchQuery = savedInstanceState?.getString("search_query").orEmpty()
         selectedCategory = savedInstanceState?.getString("selected_category").orEmpty()
     }
@@ -80,19 +88,21 @@ class HomeFragment : Fragment() {
         // Setup Adapter & RecyclerView for Supabase Products
         adapter = SupabaseBarangAdapter(
             onItemClick = { item ->
-                openDetail(
-                    title = item.namaBarang ?: "Barang Bekas",
-                    price = "Rp${item.harga?.toLong() ?: 0}",
-                    imageRes = R.drawable.tas,
-                    rating = "4.8 (Terlaris)",
-                    desc = item.deskripsi ?: "Barang bekas berkualitas terawat pilihan."
-                )
+                startActivity(item.detailIntent(requireContext()))
             },
             showEditDelete = false
         )
 
         binding.rvHomeProducts.layoutManager = GridLayoutManager(requireContext(), 2)
         binding.rvHomeProducts.adapter = adapter
+        binding.btnProductFilters.text = productFilters.buttonLabel()
+        binding.btnProductFilters.setOnClickListener {
+            showProductFilters(layoutInflater, productFilters, allBarangList.mapNotNull { it.kondisi }) {
+                productFilters = it
+                binding.btnProductFilters.text = it.buttonLabel()
+                applyFilters()
+            }
+        }
 
         // Setup Search Listener
         binding.editHomeSearch.setText(searchQuery)
@@ -111,6 +121,7 @@ class HomeFragment : Fragment() {
                     val intent = Intent(requireContext(), CatalogActivity::class.java).apply {
                         putExtra(CatalogActivity.EXTRA_SEARCH_QUERY, query)
                         putExtra(CatalogActivity.EXTRA_CATEGORY, selectedCategory)
+                        putExtra("product_filters", Bundle().also { productFilters.save(it) })
                     }
                     startActivity(intent)
                 }
@@ -140,7 +151,11 @@ class HomeFragment : Fragment() {
 
         // Catalog Button -> Open CatalogActivity (TabLayout & ViewPager2 & RecyclerView)
         binding.cardCatalog.setOnClickListener {
-            startActivity(Intent(requireContext(), CatalogActivity::class.java))
+            startActivity(Intent(requireContext(), CatalogActivity::class.java).apply {
+                putExtra(CatalogActivity.EXTRA_SEARCH_QUERY, searchQuery)
+                putExtra(CatalogActivity.EXTRA_CATEGORY, selectedCategory)
+                putExtra("product_filters", Bundle().also { productFilters.save(it) })
+            })
         }
 
         // Tips Belanja Button
@@ -193,7 +208,7 @@ class HomeFragment : Fragment() {
     private fun applyFilters() {
         val b = _binding ?: return
         if (isLoading) return
-        val list = allBarangList.filterBarang(searchQuery, selectedCategory)
+        val list = allBarangList.filterBarang(searchQuery, selectedCategory, productFilters)
         adapter.updateData(list)
         b.rvHomeProducts.visibility = if (hasLoadError || list.isEmpty()) View.GONE else View.VISIBLE
         b.txtHomeProductsStatus.visibility = if (hasLoadError || list.isEmpty()) View.VISIBLE else View.GONE
@@ -226,6 +241,7 @@ class HomeFragment : Fragment() {
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
+        productFilters.save(outState)
         outState.putString("search_query", searchQuery)
         outState.putString("selected_category", selectedCategory)
     }
