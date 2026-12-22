@@ -1,16 +1,35 @@
 package com.example.azura_project.data.entity
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
 
+fun favoriteProductKey(
+    productId: Long?,
+    productName: String
+): String {
+    return if (productId != null && productId > 0L) {
+        "id:$productId"
+    } else {
+        "name:$productName"
+    }
+}
+
 @Entity(
     tableName = "favorites",
-    indices = [Index(value = ["productName"], unique = true)]
+    indices = [
+        Index(
+            value = ["ownerId", "productKey"],
+            unique = true
+        )
+    ]
 )
 data class FavoriteEntity(
+
     @PrimaryKey(autoGenerate = true)
     val id: Int = 0,
+
     val productName: String,
     val price: String,
     val imageRes: Int = 0,
@@ -20,5 +39,15 @@ data class FavoriteEntity(
     val defects: String = "",
     val photoUrlsJson: String = "[]",
     val productId: Long? = null,
-    val sellerId: String? = null
+    val sellerId: String? = null,
+
+    // ID akun yang menyimpan favorit
+    @ColumnInfo(defaultValue = "''")
+    val ownerId: String = "",
+
+    @ColumnInfo(defaultValue = "''")
+    val productKey: String = favoriteProductKey(
+        productId,
+        productName
+    )
 )

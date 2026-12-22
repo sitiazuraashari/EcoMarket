@@ -34,6 +34,20 @@ class FavoritFragment : Fragment() {
 
     private var loadJob: Job? = null
 
+    private var displayedOwnerId: String? = null
+
+    private fun currentUserId(): String? =
+        RetrofitClient.getSession()?.user?.id
+            ?.takeIf { it.isNotBlank() }
+
+    private fun ownsFavorite(
+        favorite: FavoriteEntity
+    ): Boolean {
+
+        return favorite.ownerId.isNotBlank() &&
+                favorite.ownerId == currentUserId()
+    }
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -41,11 +55,8 @@ class FavoritFragment : Fragment() {
     ): View {
 
         _binding = FragmentFavoritBinding.inflate(
-
             inflater,
-
             container,
-
             false
         )
 
@@ -61,60 +72,48 @@ class FavoritFragment : Fragment() {
 
         RetrofitClient.init(requireContext())
 
-        setupRecyclerView()
-    }
-
-    // ==============================
-    // RECYCLER VIEW
-    // ==============================
-
-    private fun setupRecyclerView() {
-
         adapter = FavoriteAdapter(
 
             favoriteList = emptyList(),
 
-            onItemClick = { favorite ->
-
-                openDetail(favorite)
+            onItemClick = {
+                openDetail(it)
             },
 
-            onDeleteClick = { favorite ->
-
-                removeFavorite(favorite)
+            onDeleteClick = {
+                removeFavorite(it)
             },
 
-            onAddToCartClick = { favorite ->
-
-                addFavoriteToCart(favorite)
+            onAddToCartClick = {
+                addFavoriteToCart(it)
             }
         )
 
         binding.rvFavorites.layoutManager =
-
             LinearLayoutManager(requireContext())
 
         binding.rvFavorites.adapter = adapter
     }
 
-    // ==============================
-    // BUKA DETAIL PRODUK
-    // ==============================
+    // Buka detail produk favorit
 
     private fun openDetail(
         favorite: FavoriteEntity
     ) {
 
+        if (!ownsFavorite(favorite)) {
+
+            loadFavorites()
+
+            return
+        }
+
         val detailIntent = Intent(
-
             requireContext(),
-
             DetailActivity::class.java
-
         ).apply {
 
             favorite.productId?.let {
-
                 putExtra(
                     DetailActivity.EXTRA_BARANG_ID,
                     it
@@ -122,65 +121,44 @@ class FavoritFragment : Fragment() {
             }
 
             putExtra(
-
                 DetailActivity.EXTRA_SELLER_ID,
-
                 favorite.sellerId
             )
 
             putExtra(
-
                 DetailActivity.EXTRA_TITLE,
-
                 favorite.productName
             )
 
             putExtra(
-
                 DetailActivity.EXTRA_PRICE,
-
                 favorite.price
             )
 
             putExtra(
-
                 DetailActivity.EXTRA_IMAGE_RES,
-
-                if (favorite.imageRes != 0) {
-
-                    favorite.imageRes
-
-                } else {
-
-                    R.drawable.tas
-                }
+                favorite.imageRes.takeIf {
+                    it != 0
+                } ?: R.drawable.tas
             )
 
             putExtra(
-
                 DetailActivity.EXTRA_DESC,
-
                 favorite.description
             )
 
             putExtra(
-
                 DetailActivity.EXTRA_CONDITION,
-
                 favorite.condition
             )
 
             putExtra(
-
                 DetailActivity.EXTRA_DEFECTS,
-
                 favorite.defects
             )
 
             putStringArrayListExtra(
-
                 DetailActivity.EXTRA_PHOTOS,
-
                 ArrayList(
                     decodePhotos(favorite.photoUrlsJson)
                 )
@@ -190,89 +168,104 @@ class FavoritFragment : Fragment() {
         startActivity(detailIntent)
     }
 
-    // ==============================
-    // LOAD FAVORIT DAN KERANJANG
-    // ==============================
+    // Ambil data favorit akun aktif
 
     private fun loadFavorites() {
 
         val b = _binding ?: return
 
-        val db = AppDatabase.getInstance(
-
-            requireContext().applicationContext
-        )
+        val ownerId = currentUserId()
 
         loadJob?.cancel()
+
+        if (
+            displayedOwnerId != ownerId ||
+            ownerId == null
+        ) {
+
+            displayedOwnerId = ownerId
+
+            adapter.updateData(
+                emptyList(),
+                emptyList()
+            )
+
+            b.rvFavorites.visibility = View.GONE
+
+            b.layoutEmptyFavorites.visibility =
+                View.VISIBLE
+        }
+
+        if (ownerId == null) return
+
+        val db = AppDatabase.getInstance(
+            requireContext().applicationContext
+        )
 
         loadJob = viewLifecycleOwner.lifecycleScope.launch {
 
             try {
 
-                val (favoriteList, cartList) =
-
+                val (favorites, cartItems) =
                     withContext(Dispatchers.IO) {
 
-                        val favorites =
-                            db.favoriteDao().getAllFavorites()
+                        Pair(
+                            db.favoriteDao()
+                                .getAllFavorites(ownerId),
 
-                        val cartItems =
-                            db.cartDao().getAllCartItems()
-
-                        Pair(favorites, cartItems)
+                            db.cartDao()
+                                .getAllCartItems()
+                        )
                     }
 
-                if (_binding !== b) return@launch
-
-                // UPDATE STATUS FAVORIT DAN CART
+                if (
+                    _binding !== b ||
+                    currentUserId() != ownerId
+                ) {
+                    return@launch
+                }
 
                 adapter.updateData(
-
-                    favoriteList,
-
-                    cartList
+                    favorites,
+                    cartItems
                 )
 
-                if (favoriteList.isEmpty()) {
-
-                    b.rvFavorites.visibility = View.GONE
-
-                    b.layoutEmptyFavorites.visibility =
-                        View.VISIBLE
-
-                } else {
-
-                    b.rvFavorites.visibility = View.VISIBLE
-
-                    b.layoutEmptyFavorites.visibility =
+                b.rvFavorites.visibility =
+                    if (favorites.isEmpty()) {
                         View.GONE
-                }
+                    } else {
+                        View.VISIBLE
+                    }
+
+                b.layoutEmptyFavorites.visibility =
+                    if (favorites.isEmpty()) {
+                        View.VISIBLE
+                    } else {
+                        View.GONE
+                    }
 
             } catch (e: CancellationException) {
 
                 throw e
 
-            } catch (e: Exception) {
+            } catch (_: Exception) {
 
-                if (_binding === b) {
+                if (
+                    _binding === b &&
+                    currentUserId() == ownerId
+                ) {
 
                     Snackbar.make(
-
                         b.root,
-
                         "Gagal memuat favorit",
-
                         Snackbar.LENGTH_LONG
-
                     ).show()
                 }
             }
         }
     }
 
-    // ==============================
-    // TAMBAHKAN FAVORIT KE KERANJANG
-    // ==============================
+    // Tambahkan favorit ke keranjang
 
     private fun addFavoriteToCart(
         favorite: FavoriteEntity
@@ -280,62 +273,46 @@ class FavoritFragment : Fragment() {
 
         val b = _binding ?: return
 
-        val currentUserId =
-            RetrofitClient.getSession()?.user?.id
+        val ownerId = currentUserId()
 
-        // CEK LOGIN
-
-        if (currentUserId.isNullOrBlank()) {
-
-            Snackbar.make(
-
-                b.root,
-
-                "Silakan login kembali",
-
-                Snackbar.LENGTH_SHORT
-
-            ).show()
-
-            return
-        }
-
-        // CEK BARANG MILIK SENDIRI
-
-        if (!favorite.sellerId.isNullOrBlank() &&
-            favorite.sellerId == currentUserId
+        if (
+            ownerId == null ||
+            favorite.ownerId != ownerId
         ) {
 
             Snackbar.make(
-
                 b.root,
-
-                "Tidak bisa menambahkan barang milik sendiri",
-
+                "Silakan login kembali",
                 Snackbar.LENGTH_SHORT
-
             ).show()
+
+            loadFavorites()
 
             return
         }
 
-        // CEGAH SPAM CLICK
+        if (favorite.sellerId == ownerId) {
+
+            Snackbar.make(
+                b.root,
+                "Tidak bisa menambahkan barang milik sendiri",
+                Snackbar.LENGTH_SHORT
+            ).show()
+
+            return
+        }
 
         if (!adapter.beginAdd(favorite)) return
 
         val db = AppDatabase.getInstance(
-
             requireContext().applicationContext
         )
 
         val item = CartEntity(
 
             productName = favorite.productName,
-
             price = favorite.price,
-
             quantity = 1,
-
             imageRes = favorite.imageRes,
 
             productId = favorite.productId
@@ -349,21 +326,19 @@ class FavoritFragment : Fragment() {
             try {
 
                 val berhasilDitambahkan =
-
                     withContext(Dispatchers.IO) {
 
                         db.cartDao().insertCartItem(item)
                     }
 
-                // TRUE = BARANG BARU DITAMBAHKAN
-                // FALSE = BARANG SUDAH ADA
-
                 sudahTersimpan = true
 
-                if (_binding === b) {
+                if (
+                    _binding === b &&
+                    currentUserId() == ownerId
+                ) {
 
                     Snackbar.make(
-
                         b.root,
 
                         if (berhasilDitambahkan) {
@@ -376,7 +351,6 @@ class FavoritFragment : Fragment() {
                         },
 
                         Snackbar.LENGTH_SHORT
-
                     ).show()
                 }
 
@@ -384,18 +358,17 @@ class FavoritFragment : Fragment() {
 
                 throw e
 
-            } catch (e: Exception) {
+            } catch (_: Exception) {
 
-                if (_binding === b) {
+                if (
+                    _binding === b &&
+                    currentUserId() == ownerId
+                ) {
 
                     Snackbar.make(
-
                         b.root,
-
                         "Gagal menambahkan ke keranjang",
-
                         Snackbar.LENGTH_LONG
-
                     ).show()
                 }
 
@@ -404,21 +377,16 @@ class FavoritFragment : Fragment() {
                 if (_binding === b) {
 
                     adapter.finishAdd(
-
                         favorite,
 
                         if (sudahTersimpan) {
-
                             item
-
                         } else {
-
                             null
                         }
                     )
 
                     if (sudahTersimpan) {
-
                         loadFavorites()
                     }
                 }
@@ -426,9 +394,7 @@ class FavoritFragment : Fragment() {
         }
     }
 
-    // ==============================
-    // HAPUS FAVORIT
-    // ==============================
+    // Hapus favorit akun aktif
 
     private fun removeFavorite(
         favorite: FavoriteEntity
@@ -436,50 +402,72 @@ class FavoritFragment : Fragment() {
 
         val b = _binding ?: return
 
-        val db = AppDatabase.getInstance(
+        val ownerId = currentUserId() ?: return
 
+        if (favorite.ownerId != ownerId) {
+
+            loadFavorites()
+
+            return
+        }
+
+        val db = AppDatabase.getInstance(
             requireContext().applicationContext
         )
 
-        val owner = viewLifecycleOwner
+        val viewOwner = viewLifecycleOwner
 
-        owner.lifecycleScope.launch {
+        viewOwner.lifecycleScope.launch {
 
             try {
 
-                withContext(Dispatchers.IO) {
+                val deleted =
+                    withContext(Dispatchers.IO) {
 
-                    db.favoriteDao().deleteFavorite(favorite)
+                        db.favoriteDao().deleteFavorite(
+                            ownerId,
+                            favorite.id
+                        )
+                    }
+
+                if (
+                    _binding !== b ||
+                    currentUserId() != ownerId
+                ) {
+                    return@launch
                 }
-
-                if (_binding !== b) return@launch
 
                 loadFavorites()
 
+                if (deleted == 0) return@launch
+
                 Snackbar.make(
-
                     b.root,
-
                     "${favorite.productName} dihapus",
-
                     Snackbar.LENGTH_LONG
-
                 ).setAction("Urungkan") {
 
-                    if (_binding === b) {
+                    if (
+                        _binding === b &&
+                        currentUserId() == ownerId
+                    ) {
 
-                        owner.lifecycleScope.launch {
+                        viewOwner.lifecycleScope.launch {
 
                             try {
 
                                 withContext(Dispatchers.IO) {
 
                                     db.favoriteDao()
-                                        .insertFavorite(favorite)
+                                        .insertFavorite(
+                                            favorite.copy(id = 0)
+                                        )
                                 }
 
-                                if (_binding === b) {
-
+                                if (
+                                    _binding === b &&
+                                    currentUserId() == ownerId
+                                ) {
                                     loadFavorites()
                                 }
 
@@ -487,51 +475,44 @@ class FavoritFragment : Fragment() {
 
                                 throw e
 
-                            } catch (e: Exception) {
+                            } catch (_: Exception) {
 
-                                if (_binding === b) {
+                                if (
+                                    _binding === b &&
+                                    currentUserId() == ownerId
+                                ) {
 
                                     Snackbar.make(
-
                                         b.root,
-
                                         "Gagal mengembalikan favorit",
-
                                         Snackbar.LENGTH_LONG
-
                                     ).show()
                                 }
                             }
                         }
                     }
-
                 }.show()
 
             } catch (e: CancellationException) {
 
                 throw e
 
-            } catch (e: Exception) {
+            } catch (_: Exception) {
 
-                if (_binding === b) {
+                if (
+                    _binding === b &&
+                    currentUserId() == ownerId
+                ) {
 
                     Snackbar.make(
-
                         b.root,
-
                         "Gagal menghapus favorit",
-
                         Snackbar.LENGTH_LONG
-
                     ).show()
                 }
             }
         }
     }
-
-    // ==============================
-    // REFRESH SAAT KEMBALI KE FAVORIT
-    // ==============================
 
     override fun onResume() {
 
@@ -548,6 +529,8 @@ class FavoritFragment : Fragment() {
         loadJob?.cancel()
 
         loadJob = null
+
+        displayedOwnerId = null
 
         _binding?.rvFavorites?.adapter = null
 

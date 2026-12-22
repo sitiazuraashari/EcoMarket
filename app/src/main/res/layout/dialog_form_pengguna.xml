@@ -1,197 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="#F7FAF6"
-    android:fillViewport="true">
+    android:background="#FFFFFF"
+    android:fillViewport="true"
+    android:scrollbars="none">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:paddingStart="24dp"
+        android:paddingTop="28dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="24dp">
+
+        <!-- JUDUL -->
 
         <TextView
             android:id="@+id/txtPenggunaDialogTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="28dp"
             android:fontFamily="@font/poppins_bold"
-            android:text="Form Pengguna"
-            android:textColor="#285C2B"
-            android:textSize="22sp"
-            android:textStyle="bold" />
+            android:includeFontPadding="false"
+            android:text="Create an&#10;account"
+            android:textColor="#202320"
+            android:textSize="30sp"
+            android:lineSpacingExtra="1dp" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:fontFamily="@font/poppins_regular"
-            android:text="Lengkapi data akun pengguna di bawah ini"
-            android:textColor="#7A897C"
-            android:textSize="13sp" />
+        <!-- NAMA LENGKAP -->
 
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginVertical="16dp"
-            android:background="#E0E8DF" />
-
-        <!-- NAMA -->
         <com.google.android.material.textfield.TextInputLayout
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
+            android:layout_marginBottom="18dp"
             android:hint="Nama Lengkap"
-            app:boxCornerRadiusBottomEnd="12dp"
-            app:boxCornerRadiusBottomStart="12dp"
-            app:boxCornerRadiusTopEnd="12dp"
-            app:boxCornerRadiusTopStart="12dp"
-            app:boxStrokeColor="#285C2B"
+            android:textColorHint="#74796F"
+            app:boxBackgroundColor="#EDF5E0"
+            app:boxCornerRadiusBottomEnd="10dp"
+            app:boxCornerRadiusBottomStart="10dp"
+            app:boxCornerRadiusTopEnd="10dp"
+            app:boxCornerRadiusTopStart="10dp"
+            app:boxStrokeColor="#A8C87C"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp"
+            app:hintTextColor="#557A36"
             app:startIconDrawable="@drawable/ic_person"
-            app:startIconTint="#285C2B">
+            app:startIconTint="#62695D">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/editPenggunaNama"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:minHeight="56dp"
                 android:fontFamily="@font/poppins_regular"
                 android:inputType="textPersonName"
-                android:textSize="14sp" />
+                android:maxLines="1"
+                android:textColor="#30352D"
+                android:textSize="13sp" />
+
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- EMAIL -->
+        <!-- ALAMAT EMAIL -->
+
         <com.google.android.material.textfield.TextInputLayout
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
+            android:layout_marginBottom="18dp"
             android:hint="Alamat Email"
-            app:boxCornerRadiusBottomEnd="12dp"
-            app:boxCornerRadiusBottomStart="12dp"
-            app:boxCornerRadiusTopEnd="12dp"
-            app:boxCornerRadiusTopStart="12dp"
-            app:boxStrokeColor="#285C2B"
+            android:textColorHint="#74796F"
+            app:boxBackgroundColor="#EDF5E0"
+            app:boxCornerRadiusBottomEnd="10dp"
+            app:boxCornerRadiusBottomStart="10dp"
+            app:boxCornerRadiusTopEnd="10dp"
+            app:boxCornerRadiusTopStart="10dp"
+            app:boxStrokeColor="#A8C87C"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp"
+            app:hintTextColor="#557A36"
             app:startIconDrawable="@drawable/ic_message"
-            app:startIconTint="#285C2B">
+            app:startIconTint="#62695D">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/editPenggunaEmail"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:minHeight="56dp"
                 android:fontFamily="@font/poppins_regular"
                 android:inputType="textEmailAddress"
-                android:textSize="14sp" />
+                android:maxLines="1"
+                android:textColor="#30352D"
+                android:textSize="13sp" />
+
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- PASSWORD -->
+
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/containerPenggunaPassword"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
+            android:layout_marginBottom="18dp"
             android:hint="Password Akun"
-            app:endIconMode="password_toggle"
-            app:endIconTint="#757575"
-            app:boxCornerRadiusBottomEnd="12dp"
-            app:boxCornerRadiusBottomStart="12dp"
-            app:boxCornerRadiusTopEnd="12dp"
-            app:boxCornerRadiusTopStart="12dp"
-            app:boxStrokeColor="#285C2B"
+            android:textColorHint="#74796F"
+            app:boxBackgroundColor="#EDF5E0"
+            app:boxCornerRadiusBottomEnd="10dp"
+            app:boxCornerRadiusBottomStart="10dp"
+            app:boxCornerRadiusTopEnd="10dp"
+            app:boxCornerRadiusTopStart="10dp"
+            app:boxStrokeColor="#A8C87C"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp"
+            app:hintTextColor="#557A36"
             app:startIconDrawable="@drawable/ic_lock"
-            app:startIconTint="#285C2B">
+            app:startIconTint="#62695D"
+            app:endIconMode="password_toggle"
+            app:endIconTint="#62695D">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/editPenggunaPassword"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:minHeight="56dp"
                 android:fontFamily="@font/poppins_regular"
                 android:inputType="textPassword"
-                android:textSize="14sp" />
+                android:maxLines="1"
+                android:textColor="#30352D"
+                android:textSize="13sp" />
+
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- NO TELEPON -->
+        <!-- NOMOR TELEPON -->
+
         <com.google.android.material.textfield.TextInputLayout
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
+            android:layout_marginBottom="18dp"
             android:hint="Nomor Telepon"
-            app:boxCornerRadiusBottomEnd="12dp"
-            app:boxCornerRadiusBottomStart="12dp"
-            app:boxCornerRadiusTopEnd="12dp"
-            app:boxCornerRadiusTopStart="12dp"
-            app:boxStrokeColor="#285C2B"
+            android:textColorHint="#74796F"
+            app:boxBackgroundColor="#EDF5E0"
+            app:boxCornerRadiusBottomEnd="10dp"
+            app:boxCornerRadiusBottomStart="10dp"
+            app:boxCornerRadiusTopEnd="10dp"
+            app:boxCornerRadiusTopStart="10dp"
+            app:boxStrokeColor="#A8C87C"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp"
+            app:hintTextColor="#557A36"
             app:startIconDrawable="@drawable/ic_person"
-            app:startIconTint="#285C2B">
+            app:startIconTint="#62695D">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/editPenggunaNoTelepon"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:minHeight="56dp"
                 android:fontFamily="@font/poppins_regular"
                 android:inputType="phone"
-                android:textSize="14sp" />
+                android:maxLines="1"
+                android:textColor="#30352D"
+                android:textSize="13sp" />
+
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- ALAMAT -->
+        <!-- ALAMAT LENGKAP -->
+
         <com.google.android.material.textfield.TextInputLayout
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
+            android:layout_marginBottom="18dp"
             android:hint="Alamat Lengkap"
-            app:boxCornerRadiusBottomEnd="12dp"
-            app:boxCornerRadiusBottomStart="12dp"
-            app:boxCornerRadiusTopEnd="12dp"
-            app:boxCornerRadiusTopStart="12dp"
-            app:boxStrokeColor="#285C2B"
+            android:textColorHint="#74796F"
+            app:boxBackgroundColor="#EDF5E0"
+            app:boxCornerRadiusBottomEnd="10dp"
+            app:boxCornerRadiusBottomStart="10dp"
+            app:boxCornerRadiusTopEnd="10dp"
+            app:boxCornerRadiusTopStart="10dp"
+            app:boxStrokeColor="#A8C87C"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp"
+            app:hintTextColor="#557A36"
             app:startIconDrawable="@drawable/ic_nav_home"
-            app:startIconTint="#285C2B">
+            app:startIconTint="#62695D">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/editPenggunaAlamat"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:minHeight="56dp"
                 android:fontFamily="@font/poppins_regular"
                 android:inputType="textPostalAddress"
-                android:textSize="14sp" />
+                android:textColor="#30352D"
+                android:textSize="13sp" />
+
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- ROLE -->
+        <!-- ROLE PENGGUNA -->
+
         <com.google.android.material.textfield.TextInputLayout
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"
+            android:layout_marginBottom="24dp"
             android:hint="Role Pengguna"
-            app:boxCornerRadiusBottomEnd="12dp"
-            app:boxCornerRadiusBottomStart="12dp"
-            app:boxCornerRadiusTopEnd="12dp"
-            app:boxCornerRadiusTopStart="12dp"
-            app:boxStrokeColor="#285C2B"
+            android:textColorHint="#74796F"
+            app:boxBackgroundColor="#EDF5E0"
+            app:boxCornerRadiusBottomEnd="10dp"
+            app:boxCornerRadiusBottomStart="10dp"
+            app:boxCornerRadiusTopEnd="10dp"
+            app:boxCornerRadiusTopStart="10dp"
+            app:boxStrokeColor="#A8C87C"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp"
+            app:hintTextColor="#557A36"
             app:startIconDrawable="@drawable/ic_lock"
-            app:startIconTint="#285C2B">
+            app:startIconTint="#62695D">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/editPenggunaRole"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:minHeight="56dp"
                 android:fontFamily="@font/poppins_regular"
                 android:inputType="text"
-                android:textSize="14sp" />
+                android:maxLines="1"
+                android:textColor="#30352D"
+                android:textSize="13sp" />
+
         </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- TOMBOL CREATE ACCOUNT -->
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSaveDialogPengguna"
             android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:backgroundTint="#285C2B"
+            android:layout_height="54dp"
             android:fontFamily="@font/poppins_bold"
-            android:text="Simpan"
+            android:text="Create Account"
             android:textAllCaps="false"
-            android:textSize="14sp"
-            app:cornerRadius="26dp" />
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            app:backgroundTint="#306923"
+            app:cornerRadius="5dp"
+            app:elevation="0dp" />
+
     </LinearLayout>
+
 </ScrollView>
