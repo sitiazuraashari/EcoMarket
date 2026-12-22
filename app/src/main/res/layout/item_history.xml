@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Membungkus bagian dalam kartu dengan pengaturan latar dan sudut. -->
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -11,12 +12,14 @@
     app:strokeColor="#EAEAEA"
     app:strokeWidth="1dp">
 
+    <!-- Mengatur susunan komponen sesuai posisi dan jarak dalam wadah ini. -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:padding="16dp">
 
         <!-- Icon Order -->
+        <!-- Menampilkan gambar atau ikon Order Badge sebagai bagian dari informasi layar. -->
         <ImageView
             android:id="@+id/imgCartBadge"
             android:layout_width="40dp"
@@ -30,6 +33,7 @@
             app:tint="@color/white" />
 
         <!-- Product Name -->
+        <!-- Menampilkan nama barang pada catatan checkout lokal lama. -->
         <TextView
             android:id="@+id/txtHistoryProductName"
             android:layout_width="0dp"
@@ -45,6 +49,7 @@
             tools:text="Tas Bekas Kulit" />
 
         <!-- Delete Order Button -->
+        <!-- Menghapus satu catatan checkout lokal lama. -->
         <ImageView
             android:id="@+id/btnDeleteHistory"
             android:layout_width="28dp"
@@ -60,6 +65,7 @@
             app:tint="#D32F2F" />
 
         <!-- Price -->
+        <!-- Menampilkan harga yang tersimpan pada riwayat checkout lokal. -->
         <TextView
             android:id="@+id/txtHistoryPrice"
             android:layout_width="wrap_content"
@@ -73,6 +79,7 @@
             tools:text="Rp50.000" />
 
         <!-- Date -->
+        <!-- Menampilkan waktu catatan checkout dibuat. -->
         <TextView
             android:id="@+id/txtHistoryDate"
             android:layout_width="wrap_content"
@@ -85,6 +92,7 @@
             app:layout_constraintTop_toTopOf="@id/txtHistoryPrice"
             tools:text="14 Oct 2023, 15:30" />
 
+        <!-- Menambahkan elemen visual pemisah atau ruang sesuai ukuran dan latarnya. -->
         <View
             android:id="@+id/dividerHistory"
             android:layout_width="match_parent"
@@ -94,6 +102,7 @@
             app:layout_constraintTop_toBottomOf="@id/txtHistoryPrice" />
 
         <!-- Detail Inputan Checkout -->
+        <!-- Mengatur susunan komponen secara vertikal. -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -102,11 +111,13 @@
             app:layout_constraintTop_toBottomOf="@id/dividerHistory">
 
             <!-- Nama Pemesan -->
+            <!-- Mengatur susunan komponen secara mendatar. -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal">
 
+                <!-- Menampilkan teks Nama dengan ukuran dan warna yang ditetapkan. -->
                 <TextView
                     android:layout_width="100dp"
                     android:layout_height="wrap_content"
@@ -115,6 +126,7 @@
                     android:textColor="#555555"
                     android:textSize="13sp" />
 
+                <!-- Menampilkan nama penerima pada riwayat checkout. -->
                 <TextView
                     android:id="@+id/txtHistoryFullName"
                     android:layout_width="0dp"
@@ -128,12 +140,14 @@
             </LinearLayout>
 
             <!-- Nomor HP -->
+            <!-- Mengatur susunan komponen secara mendatar. -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:orientation="horizontal">
 
+                <!-- Menampilkan teks No. HP dengan ukuran dan warna yang ditetapkan. -->
                 <TextView
                     android:layout_width="100dp"
                     android:layout_height="wrap_content"
@@ -142,6 +156,7 @@
                     android:textColor="#555555"
                     android:textSize="13sp" />
 
+                <!-- Menampilkan nomor telepon penerima pada riwayat checkout. -->
                 <TextView
                     android:id="@+id/txtHistoryPhone"
                     android:layout_width="0dp"
@@ -155,12 +170,14 @@
             </LinearLayout>
 
             <!-- Alamat Pengiriman -->
+            <!-- Mengatur susunan komponen secara mendatar. -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:orientation="horizontal">
 
+                <!-- Menampilkan teks Alamat dengan ukuran dan warna yang ditetapkan. -->
                 <TextView
                     android:layout_width="100dp"
                     android:layout_height="wrap_content"
@@ -169,6 +186,7 @@
                     android:textColor="#555555"
                     android:textSize="13sp" />
 
+                <!-- Menampilkan alamat penerima pada riwayat checkout. -->
                 <TextView
                     android:id="@+id/txtHistoryAddress"
                     android:layout_width="0dp"

@@ -1,5 +1,7 @@
 package com.example.azura_project
 
+// Menguji tampilan kondisi dan kekurangan produk serta pengosongan filter melalui tombol reset.
+
 import android.content.Intent
 import androidx.test.core.app.ActivityScenario
 import androidx.test.espresso.Espresso.onView
@@ -19,6 +21,7 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class ProductFeaturesUiTest {
     @Test
+    // Memastikan detail memakai kondisi/kekurangan barang dan tombol reset menghapus batas filter.
     fun detailDisplaysActualConditionAndDefectsAndFilterResetClearsConstraints() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val intent = Intent(context, DetailActivity::class.java).apply {

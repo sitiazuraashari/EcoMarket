@@ -1,5 +1,7 @@
 package com.example.azura_project.ui.content
 
+// Mengatur perpindahan halaman tutorial, indikator, dan tombol menuju login.
+
 
 
 import android.content.Intent
@@ -16,6 +18,7 @@ class TutorialMessageActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityTutorialMessageBinding
 
+    // Menyiapkan keadaan awal layar, tampilan, dan tindakan pengguna ketika komponen dibuat.
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -23,6 +26,7 @@ class TutorialMessageActivity : AppCompatActivity() {
         binding = ActivityTutorialMessageBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        // Menyesuaikan jarak isi layar terhadap bilah sistem agar komponen tidak tertutup.
         ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(
@@ -49,6 +53,7 @@ class TutorialMessageActivity : AppCompatActivity() {
 
         // ViewPager Page Change Listener untuk mengubah teks tombol di halaman terakhir
         binding.tutorialMessageViewPager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
+            // Menyesuaikan indikator atau kontrol dengan halaman yang sedang dipilih.
             override fun onPageSelected(position: Int) {
                 super.onPageSelected(position)
                 if (position == fragmentsList.size - 1) {
@@ -70,11 +75,13 @@ class TutorialMessageActivity : AppCompatActivity() {
         }
 
         // Tombol Lewati / Skip
+        // Saat ditekan: membuka layar login setelah pengguna selesai atau melewati tutorial.
         binding.btnSkipTutorial.setOnClickListener {
             navigateToLogin()
         }
     }
 
+    // Membuka layar login setelah pengguna selesai atau melewati tutorial.
     private fun navigateToLogin() {
         startActivity(Intent(this, LoginActivity::class.java))
         finish()

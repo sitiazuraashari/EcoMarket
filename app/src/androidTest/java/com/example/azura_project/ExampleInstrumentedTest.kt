@@ -1,5 +1,7 @@
 package com.example.azura_project
 
+// Menguji identitas paket aplikasi pada perangkat Android.
+
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.ext.junit.runners.AndroidJUnit4
 
@@ -16,6 +18,7 @@ import org.junit.Assert.*
 @RunWith(AndroidJUnit4::class)
 class ExampleInstrumentedTest {
     @Test
+    // Memastikan context pengujian menunjuk paket aplikasi yang benar.
     fun useAppContext() {
         // Context of the app under test.
         val appContext = InstrumentationRegistry.getInstrumentation().targetContext

@@ -1,5 +1,7 @@
 package com.example.azura_project.ui.product
 
+// Mengisi kartu produk, membatasi edit/hapus ke pemilik, dan mengelola favorit akun aktif.
+
 import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.View
@@ -43,15 +45,18 @@ class SupabaseBarangAdapter(
     private val favoriteColor = Color.parseColor("#E53935")
     private val normalColor = Color.parseColor("#B0BEC5")
 
+    // Membuat scope coroutine adapter untuk memuat status favorit tanpa memblokir tampilan.
     private fun createScope() =
         CoroutineScope(
             SupervisorJob() + Dispatchers.Main.immediate
         )
 
+    // Mengambil ID pengguna yang sedang login untuk pemeriksaan kepemilikan data.
     private fun currentUserId(): String? =
         RetrofitClient.getSession()?.user?.id
             ?.takeIf { it.isNotBlank() }
 
+    // Menyimpan referensi view satu item agar adapter dapat mengisi ulang tampilannya.
     class Holder(
         val binding: ItemProductBinding
     ) : RecyclerView.ViewHolder(binding.root) {
@@ -60,6 +65,7 @@ class SupabaseBarangAdapter(
         var bindToken: Any? = null
     }
 
+    // Membuat tampilan satu item daftar dan menyimpan referensinya dalam ViewHolder.
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
@@ -74,6 +80,7 @@ class SupabaseBarangAdapter(
         )
     }
 
+    // Mengisi kartu barang, membatasi edit/hapus ke penjual, dan memuat favorit dengan pemeriksaan akun serta kartu yang masih sama.
     override fun onBindViewHolder(
         holder: Holder,
         position: Int
@@ -97,6 +104,7 @@ class SupabaseBarangAdapter(
 
         holder.favoriteJob?.cancel()
 
+        // Menandai proses pengisian kartu agar respons lama tidak mengubah kartu yang telah dipakai untuk produk lain.
         val token = Any()
 
         holder.bindToken = token
@@ -116,6 +124,7 @@ class SupabaseBarangAdapter(
 
             // Tombol edit dan hapus hanya untuk pemilik barang
 
+            // Menentukan apakah tombol pengelolaan boleh terlihat berdasarkan akun penjual.
             val ownProduct =
                 showEditDelete &&
                         userId != null &&
@@ -242,6 +251,7 @@ class SupabaseBarangAdapter(
                     return@setOnClickListener
                 }
 
+                // Mencegah operasi favorit ganda untuk pasangan akun dan produk yang sedang diproses.
                 if (!pending.add(pendingKey)) {
                     return@setOnClickListener
                 }
@@ -315,9 +325,11 @@ class SupabaseBarangAdapter(
         }
     }
 
+    // Memberi tahu adapter jumlah item yang tersedia untuk ditampilkan.
     override fun getItemCount(): Int =
         items.size
 
+    // Mengganti data adapter dan meminta daftar memperbarui item yang terlihat.
     fun updateData(data: List<Barang>) {
 
         items = data.toList()
@@ -325,6 +337,7 @@ class SupabaseBarangAdapter(
         notifyDataSetChanged()
     }
 
+    // Membatalkan pekerjaan item lama agar hasilnya tidak diterapkan pada kartu yang sudah digunakan ulang.
     override fun onViewRecycled(holder: Holder) {
 
         holder.favoriteJob?.cancel()
@@ -334,6 +347,7 @@ class SupabaseBarangAdapter(
         super.onViewRecycled(holder)
     }
 
+    // Menyiapkan kembali scope kerja saat adapter dipasang ke RecyclerView.
     override fun onAttachedToRecyclerView(
         recyclerView: RecyclerView
     ) {
@@ -345,6 +359,7 @@ class SupabaseBarangAdapter(
         }
     }
 
+    // Membatalkan pekerjaan adapter saat dilepas dari RecyclerView.
     override fun onDetachedFromRecyclerView(
         recyclerView: RecyclerView
     ) {

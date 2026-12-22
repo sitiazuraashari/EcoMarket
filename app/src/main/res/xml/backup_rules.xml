@@ -5,7 +5,9 @@
    Note: This file is ignored for devices older than API 31
    See https://developer.android.com/about/versions/12/backup-restore
 -->
+<!-- Mengatur data aplikasi yang boleh ikut pencadangan atau pemindahan perangkat. -->
 <full-backup-content>
+    <!-- Mengecualikan pending_orders.xml agar permintaan checkout tertunda tidak dipulihkan ke perangkat lain. -->
     <exclude domain="sharedpref" path="pending_orders.xml" />
     <!--
    <include domain="sharedpref" path="."/>

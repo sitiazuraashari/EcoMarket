@@ -1,5 +1,7 @@
 package com.example.azura_project.ui.product
 
+// Mengubah data barang menjadi data navigasi detail, favorit, dan daftar URL foto yang dapat ditampilkan.
+
 import com.example.azura_project.R
 
 import android.content.Context
@@ -11,6 +13,7 @@ import com.google.gson.Gson
 import java.text.NumberFormat
 import java.util.Locale
 
+// Menyusun Intent detail yang membawa identitas, harga, kondisi, kekurangan, dan foto barang.
 fun Barang.detailIntent(context: Context) = Intent(context, DetailActivity::class.java).apply {
     id?.let { putExtra(DetailActivity.EXTRA_BARANG_ID, it) }
     putExtra(DetailActivity.EXTRA_SELLER_ID, penjualId)
@@ -23,6 +26,7 @@ fun Barang.detailIntent(context: Context) = Intent(context, DetailActivity::clas
     putStringArrayListExtra(DetailActivity.EXTRA_PHOTOS, ArrayList(productPhotos()))
 }
 
+// Mengubah data barang menjadi salinan data favorit lokal.
 fun Barang.favorite() = FavoriteEntity(
     productName = namaBarang ?: "Tanpa nama",
     price = NumberFormat.getCurrencyInstance(Locale("id", "ID")).format(harga ?: 0),
@@ -31,6 +35,7 @@ fun Barang.favorite() = FavoriteEntity(
     productId = id, sellerId = penjualId
 )
 
+// Menggabungkan kolom foto baru dan gambar lama, membuang duplikat serta URL yang tidak didukung.
 fun Barang.productPhotos(): List<String> = (listOfNotNull(gambar, gambarUrl) + fotoUrls.orEmpty())
     .map { it.trim() }.filter { it.isNotBlank() }
     .mapNotNull { value ->
@@ -42,6 +47,7 @@ fun Barang.productPhotos(): List<String> = (listOfNotNull(gambar, gambarUrl) + f
         }
     }.distinct()
 
+// Membaca daftar URL foto dari JSON; mengembalikan daftar kosong jika data tidak dapat dibaca.
 fun decodePhotos(json: String): List<String> = runCatching {
     Gson().fromJson(json, Array<String>::class.java)?.toList().orEmpty()
 }.getOrDefault(emptyList()).filter { it.startsWith("https://") }

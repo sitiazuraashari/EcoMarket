@@ -1,5 +1,7 @@
 package com.example.azura_project
 
+// Menguji aturan transaksi, isi permintaan API, pergantian sesi, penanganan error, dan pemetaan JSON.
+
 import com.example.azura_project.data.api.OrderApiService
 import com.example.azura_project.data.model.*
 import com.example.azura_project.data.repository.*
@@ -18,6 +20,7 @@ class OrderFeaturesTest {
     private val order = Order("order", 1, "buyer", "seller", "Tas", BigDecimal("10000"),
         "Nama", "08", "Alamat", "menunggu_konfirmasi", null, "2026-12-22T01:00:00Z", "request")
 
+    // Memastikan pilihan perubahan status sesuai peran pembeli dan penjual.
     @Test fun actionsMatchBuyerAndSellerTransitions() {
         assertEquals(listOf("dibatalkan"), order.actions("buyer"))
         assertEquals(listOf("diproses", "dibatalkan"), order.actions("seller"))
@@ -35,6 +38,7 @@ class OrderFeaturesTest {
         assertFalse(order.copy(status = "selesai").canReview("seller"))
     }
 
+    // Memastikan checkout mensyaratkan barang tersedia, harga sah, dan penjual berbeda.
     @Test fun productRequiresAvailableStatusValidPriceAndDifferentSeller() {
         val product = OrderProduct(1, "Tas", BigDecimal("100"), "seller", " Tersedia ")
         assertTrue(product.canBuy("buyer"))
@@ -44,8 +48,10 @@ class OrderFeaturesTest {
         assertFalse(product.copy(status = "Terjual").canBuy("buyer"))
     }
 
+    // Mencatat isi permintaan HTTP agar pengujian dapat memeriksa method, header, dan payload.
     private data class Request(val path: String, val query: String?, val method: String,
         val auth: String?, val readSchema: String?, val writeSchema: String?, val body: String)
+    // Menjalankan skenario memakai server HTTP lokal tiruan dan menutupnya setelah selesai.
     private fun withApi(code: Int = 200, response: String = "[]", work: (OrderApiService, MutableList<Request>) -> Unit) {
         val requests = java.util.Collections.synchronizedList(mutableListOf<Request>())
         val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)
@@ -65,9 +71,11 @@ class OrderFeaturesTest {
             work(api, requests)
         } finally { server.stop(0) }
     }
+    // Membuat repository pengujian dengan API dan sumber sesi yang dapat dikendalikan.
     private fun repository(api: OrderApiService, current: () -> String? = { "buyer" }) =
         OrderRepository(api, { OrderSession("buyer", "test-token") }, current)
 
+    // Memastikan checkout memakai RPC, schema, token, dan ID tetap tanpa menetapkan harga atau identitas dari klien.
     @Test fun checkoutUsesRpcSchemaTokenAndStableRequestWithoutClientPriceOrIdentity() {
         withApi(response = "\"returned-order\"") { api, requests -> runBlocking {
             val request = CreateOrderRequest(42, "stable-request", "Nama", "08", "Alamat")
@@ -86,6 +94,7 @@ class OrderFeaturesTest {
         } }
     }
 
+    // Memastikan parameter daftar mengikuti akun, peran, status belum dibaca, dan halaman data.
     @Test fun listQueriesScopeUserRoleUnreadAndPagination() {
         withApi { api, requests -> runBlocking {
             val repo = repository(api)
@@ -102,6 +111,7 @@ class OrderFeaturesTest {
         } }
     }
 
+    // Memastikan respons akun lama ditolak setelah sesi pengguna berganti.
     @Test fun sessionChangeDiscardsPreviousAccountsResponse() {
         withApi { api, _ -> runBlocking {
             try { repository(api) { "different-account" }.orders(false); fail("Expected session failure") }
@@ -109,6 +119,7 @@ class OrderFeaturesTest {
         } }
     }
 
+    // Memastikan penolakan server dibedakan dari kegagalan yang hasil akhirnya belum pasti.
     @Test fun errorsDistinguishRejectedRequestsAndUnknownServerResults() {
         withApi(400, """{"code":"P0001","message":"Barang sudah dipesan atau terjual"}""") { api, _ -> runBlocking {
             try { repository(api).create(CreateOrderRequest(1, "id", "Nama", "08", "Alamat")); fail("Expected rejection") }
@@ -119,6 +130,7 @@ class OrderFeaturesTest {
         assertFalse(OrderApiException(429, "rate limit").definitelyRejected)
     }
 
+    // Memastikan JSON nama kolom database dipetakan dengan harga presisi dan keadaan belum dibaca.
     @Test fun snakeCaseDataKeepsExactMoneyAndUnreadState() {
         val parsed = Gson().fromJson("""{"id":"n","pesanan_id":"o","judul":"Pesanan","isi":"Baru","dibaca_at":null,"created_at":"2026-12-22T01:00:00+00:00"}""", OrderNotification::class.java)
         assertEquals("o", parsed.orderId); assertNull(parsed.readAt)

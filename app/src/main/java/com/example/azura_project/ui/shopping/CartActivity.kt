@@ -1,5 +1,7 @@
 package com.example.azura_project.ui.shopping
 
+// Menampilkan keranjang lokal, menghapus barang, dan meneruskan produk yang dipilih ke checkout.
+
 
 
 import android.content.Intent
@@ -26,6 +28,7 @@ class CartActivity : AppCompatActivity() {
     private lateinit var cartAdapter: CartAdapter
     private var currentCartList: List<CartEntity> = emptyList()
 
+    // Menyiapkan keadaan awal layar, tampilan, dan tindakan pengguna ketika komponen dibuat.
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -33,6 +36,7 @@ class CartActivity : AppCompatActivity() {
         binding = ActivityCartBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        // Menyesuaikan jarak isi layar terhadap bilah sistem agar komponen tidak tertutup.
         ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(
@@ -44,6 +48,7 @@ class CartActivity : AppCompatActivity() {
             insets
         }
 
+        // Menghubungkan tombol kembali dengan navigasi ke tampilan sebelumnya.
         binding.btnBackCart.setOnClickListener {
             finish()
         }
@@ -66,6 +71,7 @@ class CartActivity : AppCompatActivity() {
         }
     }
 
+    // Memeriksa referensi produk lalu membuka formulir checkout untuk barang keranjang yang dipilih.
     private fun checkout(item: CartEntity) {
         if (item.productId == null || item.productId <= 0) {
             Toast.makeText(this, "Barang lama belum memiliki tautan produk. Tambahkan kembali dari katalog.", Toast.LENGTH_LONG).show()
@@ -78,11 +84,13 @@ class CartActivity : AppCompatActivity() {
         })
     }
 
+    // Menyegarkan tampilan atau data yang diperlukan ketika pengguna kembali ke layar ini.
     override fun onResume() {
         super.onResume()
         loadCartData()
     }
 
+    // Memasang pengatur susunan dan adapter agar daftar dapat menampilkan data serta menangani aksi item.
     private fun setupRecyclerView() {
         cartAdapter = CartAdapter(emptyList()) { cartItem ->
             deleteCartItem(cartItem)
@@ -94,6 +102,7 @@ class CartActivity : AppCompatActivity() {
         }
     }
 
+    // Membaca keranjang Room di thread IO lalu memperbarui daftar dan tampilan kosong.
     private fun loadCartData() {
         lifecycleScope.launch(Dispatchers.IO) {
             val list = AppDatabase.getInstance(applicationContext)
@@ -118,6 +127,7 @@ class CartActivity : AppCompatActivity() {
         }
     }
 
+    // Menghapus barang yang dipilih dari keranjang lokal.
     private fun deleteCartItem(cartItem: CartEntity) {
         lifecycleScope.launch(Dispatchers.IO) {
             AppDatabase.getInstance(applicationContext)

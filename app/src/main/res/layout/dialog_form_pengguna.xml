@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 
+<!-- Membuat isi bagian dapat digulir ketika lebih panjang atau lebar dari layar. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -8,6 +9,7 @@
     android:fillViewport="true"
     android:scrollbars="none">
 
+    <!-- Mengatur susunan komponen secara vertikal. -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -19,6 +21,7 @@
 
         <!-- JUDUL -->
 
+        <!-- Menampilkan teks Create an&#10;account dengan ukuran dan warna yang ditetapkan. -->
         <TextView
             android:id="@+id/txtPenggunaDialogTitle"
             android:layout_width="match_parent"
@@ -33,6 +36,7 @@
 
         <!-- NAMA LENGKAP -->
 
+        <!-- Mengatur susunan komponen Nama Lengkap sesuai posisi dan jarak dalam wadah ini. -->
         <com.google.android.material.textfield.TextInputLayout
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
@@ -52,6 +56,7 @@
             app:startIconDrawable="@drawable/ic_person"
             app:startIconTint="#62695D">
 
+            <!-- Menerima isian pengguna pengguna nama untuk dibaca dan divalidasi oleh kode Kotlin. -->
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/editPenggunaNama"
                 android:layout_width="match_parent"
@@ -67,6 +72,7 @@
 
         <!-- ALAMAT EMAIL -->
 
+        <!-- Mengatur susunan komponen Alamat Email sesuai posisi dan jarak dalam wadah ini. -->
         <com.google.android.material.textfield.TextInputLayout
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
@@ -86,6 +92,7 @@
             app:startIconDrawable="@drawable/ic_message"
             app:startIconTint="#62695D">
 
+            <!-- Menerima isian pengguna pengguna email untuk dibaca dan divalidasi oleh kode Kotlin. -->
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/editPenggunaEmail"
                 android:layout_width="match_parent"
@@ -101,6 +108,7 @@
 
         <!-- PASSWORD -->
 
+        <!-- Mengatur susunan komponen Password Akun sesuai posisi dan jarak dalam wadah ini. -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/containerPenggunaPassword"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
@@ -123,6 +131,7 @@
             app:endIconMode="password_toggle"
             app:endIconTint="#62695D">
 
+            <!-- Menerima isian pengguna pengguna password untuk dibaca dan divalidasi oleh kode Kotlin. -->
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/editPenggunaPassword"
                 android:layout_width="match_parent"
@@ -138,6 +147,7 @@
 
         <!-- NOMOR TELEPON -->
 
+        <!-- Mengatur susunan komponen Nomor Telepon sesuai posisi dan jarak dalam wadah ini. -->
         <com.google.android.material.textfield.TextInputLayout
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
@@ -157,6 +167,7 @@
             app:startIconDrawable="@drawable/ic_person"
             app:startIconTint="#62695D">
 
+            <!-- Menerima isian pengguna pengguna no telepon untuk dibaca dan divalidasi oleh kode Kotlin. -->
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/editPenggunaNoTelepon"
                 android:layout_width="match_parent"
@@ -172,6 +183,7 @@
 
         <!-- ALAMAT LENGKAP -->
 
+        <!-- Mengatur susunan komponen Alamat Lengkap sesuai posisi dan jarak dalam wadah ini. -->
         <com.google.android.material.textfield.TextInputLayout
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
@@ -191,6 +203,7 @@
             app:startIconDrawable="@drawable/ic_nav_home"
             app:startIconTint="#62695D">
 
+            <!-- Menerima isian pengguna pengguna alamat untuk dibaca dan divalidasi oleh kode Kotlin. -->
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/editPenggunaAlamat"
                 android:layout_width="match_parent"
@@ -205,6 +218,7 @@
 
         <!-- ROLE PENGGUNA -->
 
+        <!-- Mengatur susunan komponen Role Pengguna sesuai posisi dan jarak dalam wadah ini. -->
         <com.google.android.material.textfield.TextInputLayout
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
             android:layout_width="match_parent"
@@ -224,6 +238,7 @@
             app:startIconDrawable="@drawable/ic_lock"
             app:startIconTint="#62695D">
 
+            <!-- Menerima isian pengguna pengguna role untuk dibaca dan divalidasi oleh kode Kotlin. -->
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/editPenggunaRole"
                 android:layout_width="match_parent"
@@ -239,6 +254,7 @@
 
         <!-- TOMBOL CREATE ACCOUNT -->
 
+        <!-- Menyediakan tombol Create Account; tindakan saat ditekan dihubungkan pada kode Kotlin. -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSaveDialogPengguna"
             android:layout_width="match_parent"

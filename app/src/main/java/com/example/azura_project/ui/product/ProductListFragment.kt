@@ -1,5 +1,7 @@
 package com.example.azura_project.ui.product
 
+// Menampilkan katalog Supabase, menerapkan filter, dan menyediakan pengelolaan barang milik penjual.
+
 import com.example.azura_project.R
 
 import android.content.Intent
@@ -31,10 +33,12 @@ class ProductListFragment : Fragment() {
     private var hasLoadError = false
     private var productFilters = ProductFilters()
 
+    // Menyediakan konstanta atau fungsi bersama yang dapat diakses tanpa membuat objek kelas.
     companion object {
         private const val ARG_QUERY = "arg_query"
         private const val ARG_CATEGORY = "arg_category"
         private const val STATE_CATEGORY = "selected_category"
+        // Membuat fragment beserta argumen yang diperlukan untuk menampilkan atau mengedit data.
         fun newInstance(query: String? = null, category: String = "", fixedCategory: Boolean = false, filters: ProductFilters = ProductFilters()): ProductListFragment {
             return ProductListFragment().apply {
                 arguments = Bundle().apply {
@@ -47,6 +51,7 @@ class ProductListFragment : Fragment() {
         }
     }
 
+    // Menyiapkan keadaan awal layar, tampilan, dan tindakan pengguna ketika komponen dibuat.
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         initialQuery = arguments?.getString(ARG_QUERY)
@@ -55,11 +60,13 @@ class ProductListFragment : Fragment() {
             ?: arguments?.getString(ARG_CATEGORY).orEmpty()
     }
 
+    // Membentuk tampilan fragment dari layout XML agar dapat ditampilkan oleh activity.
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentProductListBinding.inflate(inflater, container, false)
         return binding.root
     }
 
+    // Menghubungkan komponen tampilan dengan data dan tindakan setelah view fragment tersedia.
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         adapter = SupabaseBarangAdapter(
@@ -73,6 +80,7 @@ class ProductListFragment : Fragment() {
         binding.rvProducts.adapter = adapter
         binding.scrollCategoryChips.visibility = if (arguments?.getBoolean("fixed_category") == true) View.GONE else View.VISIBLE
         binding.btnProductFilters.text = productFilters.buttonLabel()
+        // Saat ditekan: menampilkan pilihan kondisi, batas harga, dan urutan; memvalidasi rentang sebelum menerapkan filter.
         binding.btnProductFilters.setOnClickListener {
             showProductFilters(layoutInflater, productFilters, allBarangList.mapNotNull { it.kondisi }) {
                 productFilters = it
@@ -105,10 +113,12 @@ class ProductListFragment : Fragment() {
             }
         }
 
+        // Saat ditekan: mengambil data dari Supabase dan memperbarui tampilan sesuai hasil permintaan.
         binding.btnRetryBarang.setOnClickListener { loadData() }
         loadData()
     }
 
+    // Mengambil data dari Supabase dan memperbarui tampilan sesuai hasil permintaan.
     private fun loadData() {
         val b = _binding ?: return
         isLoading = true
@@ -117,8 +127,10 @@ class ProductListFragment : Fragment() {
         b.rvProducts.visibility = View.GONE
         b.layoutErrorBarang.visibility = View.GONE
         b.layoutEmptyBarang.visibility = View.GONE
+        // Menjalankan pekerjaan asinkron sesuai umur layar agar pemuatan tidak memblokir interaksi pengguna.
         viewLifecycleOwner.lifecycleScope.launch {
             try {
+                // Mengambil barang terbaru sebelum menerapkan pencarian dan filter di sisi aplikasi.
                 val response = RetrofitClient.instance.getAllBarang()
                 if (response.isSuccessful) {
                     allBarangList = response.body().orEmpty()
@@ -137,6 +149,7 @@ class ProductListFragment : Fragment() {
         }
     }
 
+    // Menyaring data barang yang sudah dimuat dan menampilkan hasil atau keterangan daftar kosong.
     private fun applyFilters() {
         if (_binding == null || isLoading || hasLoadError) return
         val list = allBarangList.filterBarang(initialQuery.orEmpty(), selectedCategory, productFilters)
@@ -147,6 +160,7 @@ class ProductListFragment : Fragment() {
         }
     }
 
+    // Membuka formulir tambah atau edit barang dengan membawa barang dan kategori yang relevan.
     private fun showForm(item: Barang?) {
         if (RetrofitClient.getSession()?.accessToken.isNullOrBlank()) {
             toast("Silakan login untuk mengelola barang")
@@ -158,6 +172,7 @@ class ProductListFragment : Fragment() {
             .commit()
     }
 
+    // Meminta konfirmasi sebelum menghapus barang yang dipilih melalui API.
     private fun confirmDelete(item: Barang) {
         val currentUserId = RetrofitClient.getSession()?.user?.id
         if (currentUserId.isNullOrBlank() || item.penjualId != currentUserId) {
@@ -173,6 +188,7 @@ class ProductListFragment : Fragment() {
             .setTitle("Hapus Barang")
             .setMessage("Hapus ${item.namaBarang}?")
             .setPositiveButton("Hapus") { _, _ ->
+                // Menjalankan pekerjaan asinkron sesuai umur layar agar pemuatan tidak memblokir interaksi pengguna.
                 viewLifecycleOwner.lifecycleScope.launch {
                     try {
                         val response = RetrofitClient.instance.deleteBarang(idFilter = "eq.$id")
@@ -192,6 +208,7 @@ class ProductListFragment : Fragment() {
             .show()
     }
 
+    // Menampilkan kegagalan operasi kepada pengguna.
     private fun showError(message: String) {
         hasLoadError = true
         val b = _binding ?: return
@@ -201,10 +218,12 @@ class ProductListFragment : Fragment() {
         b.txtErrorBarangMessage.text = message
     }
 
+    // Menampilkan pemberitahuan singkat melalui Toast.
     private fun toast(message: String) {
         if (isAdded) Toast.makeText(requireContext(), message, Toast.LENGTH_LONG).show()
     }
 
+    // Memulihkan pilihan tampilan setelah Android mengembalikan keadaan view.
     override fun onViewStateRestored(savedInstanceState: Bundle?) {
         super.onViewStateRestored(savedInstanceState)
         binding.chipGroupCategory.check(when (selectedCategory) {
@@ -217,12 +236,14 @@ class ProductListFragment : Fragment() {
         })
     }
 
+    // Menyimpan pilihan layar ke Bundle agar dapat dipulihkan saat activity atau fragment dibuat ulang.
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putString(STATE_CATEGORY, selectedCategory)
         productFilters.save(outState)
     }
 
+    // Melepas referensi view dan pekerjaan terkait agar fragment tidak memakai tampilan yang sudah dihancurkan.
     override fun onDestroyView() {
         binding.rvProducts.adapter = null
         _binding = null

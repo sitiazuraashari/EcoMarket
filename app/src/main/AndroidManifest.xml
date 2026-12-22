@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Mendaftarkan izin, konfigurasi aplikasi, dan activity yang dapat dijalankan Android. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Mengizinkan akses internet untuk API Supabase, gambar, dan halaman web. -->
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- Menetapkan ikon, nama, tema dasar, dukungan tata letak, dan aturan pencadangan aplikasi. -->
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -13,54 +16,71 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Azura_Project">
+        <!-- Mendaftarkan layar SplashScreenActivity agar Android dapat membukanya melalui Intent. -->
         <activity
             android:name=".ui.content.SplashScreenActivity"
             android:exported="true">
+            <!-- Menjadikan splash sebagai pintu masuk ketika pengguna menekan ikon aplikasi. -->
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- Mendaftarkan layar TutorialMessageActivity agar Android dapat membukanya melalui Intent. -->
         <activity
             android:name=".ui.content.TutorialMessageActivity"
             android:exported="false" />
+        <!-- Mendaftarkan layar LoginActivity agar Android dapat membukanya melalui Intent. -->
         <activity
             android:name=".ui.user.LoginActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <!-- Mendaftarkan layar MainActivity agar Android dapat membukanya melalui Intent. -->
         <activity
             android:name=".ui.main.MainActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <!-- Mendaftarkan layar CatalogActivity agar Android dapat membukanya melalui Intent. -->
         <activity
             android:name=".ui.product.CatalogActivity"
             android:exported="false" />
+        <!-- Mendaftarkan layar DetailActivity agar Android dapat membukanya melalui Intent. -->
         <activity
             android:name=".ui.product.DetailActivity"
             android:exported="false" />
+        <!-- Mendaftarkan layar CheckoutActivity agar Android dapat membukanya melalui Intent. -->
         <activity
             android:name=".ui.shopping.CheckoutActivity"
             android:exported="false"
             android:theme="@style/Theme.EcoMarket.Commerce"
             android:windowSoftInputMode="adjustResize" />
+        <!-- Mendaftarkan layar CartActivity agar Android dapat membukanya melalui Intent. -->
         <activity
             android:name=".ui.shopping.CartActivity"
             android:exported="false" />
+        <!-- Mendaftarkan layar HistoryActivity agar Android dapat membukanya melalui Intent. -->
         <activity
             android:name=".ui.shopping.HistoryActivity"
             android:exported="false" />
+        <!-- Mendaftarkan layar OrderListActivity agar Android dapat membukanya melalui Intent. -->
         <activity android:name=".ui.shopping.OrderListActivity" android:exported="false" android:theme="@style/Theme.EcoMarket.Commerce" />
+        <!-- Mendaftarkan layar OrderDetailActivity agar Android dapat membukanya melalui Intent. -->
         <activity android:name=".ui.shopping.OrderDetailActivity" android:exported="false" android:theme="@style/Theme.EcoMarket.Commerce"
             android:windowSoftInputMode="adjustResize" />
+        <!-- Mendaftarkan layar NotificationsActivity agar Android dapat membukanya melalui Intent. -->
         <activity android:name=".ui.shopping.NotificationsActivity" android:exported="false" android:theme="@style/Theme.EcoMarket.Commerce" />
+        <!-- Mendaftarkan layar SellerReviewsActivity agar Android dapat membukanya melalui Intent. -->
         <activity android:name=".ui.shopping.SellerReviewsActivity" android:exported="false" android:theme="@style/Theme.EcoMarket.Commerce" />
+        <!-- Mendaftarkan layar PenggunaActivity agar Android dapat membukanya melalui Intent. -->
         <activity
             android:name=".ui.user.PenggunaActivity"
             android:exported="false" />
+        <!-- Mendaftarkan layar WebActivity agar Android dapat membukanya melalui Intent. -->
         <activity
             android:name=".ui.content.WebActivity"
             android:exported="false" />
+        <!-- Mendaftarkan layar ChatActivity agar Android dapat membukanya melalui Intent. -->
         <activity
             android:name=".ui.content.ChatActivity"
             android:exported="false"

@@ -1,23 +1,33 @@
+<!-- Membuat isi bagian dapat digulir ketika lebih panjang atau lebar dari layar. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent" android:layout_height="wrap_content">
+    <!-- Mengatur susunan komponen secara vertikal. -->
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
         android:orientation="vertical" android:padding="24dp">
+        <!-- Menghapus pilihan filter dan mengembalikan urutan awal. -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnResetFilters" style="@style/Widget.MaterialComponents.Button.TextButton"
             android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:layout_gravity="end" android:minHeight="48dp" android:text="Reset"
             android:textAllCaps="false" android:fontFamily="@font/poppins_semibold"
             android:textColor="@color/forest_leaf" app:cornerRadius="24dp" />
+        <!-- Menampilkan teks Rentang harga (Rp) dengan ukuran dan warna yang ditetapkan. -->
         <TextView style="@style/FormLabel" android:text="Rentang harga (Rp)" />
+        <!-- Menerima isian pengguna Minimum — tanpa batas jika kosong untuk dibaca dan divalidasi oleh kode Kotlin. -->
         <EditText android:id="@+id/editMinPrice" style="@style/FormInput"
             android:hint="Minimum — tanpa batas jika kosong" android:inputType="numberDecimal" />
+        <!-- Menerima isian pengguna Maksimum — tanpa batas jika kosong untuk dibaca dan divalidasi oleh kode Kotlin. -->
         <EditText android:id="@+id/editMaxPrice" style="@style/FormInput"
             android:hint="Maksimum — tanpa batas jika kosong" android:inputType="numberDecimal" />
+        <!-- Menampilkan teks Kondisi barang dengan ukuran dan warna yang ditetapkan. -->
         <TextView style="@style/FormLabel" android:text="Kondisi barang" android:labelFor="@id/spinnerCondition" />
+        <!-- Menyediakan pilihan kondisi barang atau semua kondisi. -->
         <Spinner android:id="@+id/spinnerCondition" android:layout_width="match_parent" android:layout_height="48dp"
             android:spinnerMode="dropdown" android:popupBackground="@color/white" />
+        <!-- Menampilkan teks Urutkan dengan ukuran dan warna yang ditetapkan. -->
         <TextView style="@style/FormLabel" android:text="Urutkan" android:labelFor="@id/spinnerOrder" />
+        <!-- Menyediakan pilihan urutan awal, harga termurah, atau harga termahal. -->
         <Spinner android:id="@+id/spinnerOrder" android:layout_width="match_parent" android:layout_height="48dp"
             android:spinnerMode="dropdown" android:popupBackground="@color/white" />
     </LinearLayout>

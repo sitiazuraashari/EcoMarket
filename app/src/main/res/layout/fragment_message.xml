@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Mengatur susunan komponen secara vertikal. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -9,6 +10,7 @@
     tools:context=".MessageFragment">
 
     <!-- Header Toolbar dengan Tombol Back & Warna EcoMarket (#285C2B) -->
+    <!-- Mengatur susunan komponen toolbar message secara mendatar. -->
     <LinearLayout
         android:id="@+id/toolbarMessageLayout"
         android:layout_width="match_parent"
@@ -19,6 +21,7 @@
         android:orientation="horizontal"
         android:paddingHorizontal="16dp">
 
+        <!-- Menampilkan gambar atau ikon Kembali sebagai bagian dari informasi layar. -->
         <ImageView
             android:id="@+id/btnBackMessage"
             android:layout_width="38dp"
@@ -30,6 +33,7 @@
             android:padding="8dp"
             android:src="@drawable/ic_arrow_back" />
 
+        <!-- Menampilkan teks Pesan / Chat dengan ukuran dan warna yang ditetapkan. -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -43,6 +47,7 @@
     </LinearLayout>
 
     <!-- Horizontal ChipGroup Filter (Terbaru, Penting, Belum Dibaca) -->
+    <!-- Membuat isi bagian dapat digulir ketika lebih panjang atau lebar dari layar. -->
     <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -52,6 +57,7 @@
         android:paddingBottom="8dp"
         android:scrollbars="none">
 
+        <!-- Mengelompokkan pilihan kategori atau filter agar pilihan aktif dapat dibaca oleh Kotlin. -->
         <com.google.android.material.chip.ChipGroup
             android:id="@+id/chipGroupFilter"
             android:layout_width="wrap_content"
@@ -59,6 +65,7 @@
             app:singleLine="true"
             app:singleSelection="true">
 
+            <!-- Menyediakan pilihan filter Terbaru yang dapat dipilih pengguna. -->
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipTerbaru"
                 style="@style/Widget.MaterialComponents.Chip.Filter"
@@ -69,6 +76,7 @@
                 android:text="Terbaru"
                 app:chipIconTint="@color/forest_leaf" />
 
+            <!-- Menyediakan pilihan filter Penting yang dapat dipilih pengguna. -->
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipPenting"
                 style="@style/Widget.MaterialComponents.Chip.Filter"
@@ -77,6 +85,7 @@
                 android:fontFamily="@font/poppins_regular"
                 android:text="Penting" />
 
+            <!-- Menyediakan pilihan filter Belum Dibaca yang dapat dipilih pengguna. -->
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipBelumDibaca"
                 style="@style/Widget.MaterialComponents.Chip.Filter"
@@ -89,6 +98,7 @@
 
     </HorizontalScrollView>
 
+    <!-- Menampilkan ringkasan percakapan melalui MessageAdapter. -->
     <ListView
         android:id="@+id/listMessageItems"
         android:layout_width="match_parent"

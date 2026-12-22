@@ -1,5 +1,7 @@
 package com.example.azura_project.ui.content
 
+// Mengubah ringkasan percakapan menjadi baris daftar pesan yang dapat dibuka.
+
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
@@ -16,6 +18,7 @@ class MessageAdapter(
 
     private var messages: List<Percakapan> = emptyList()
 
+    // Mengganti data adapter dan meminta daftar memperbarui item yang terlihat.
     fun updateData(newList: List<Percakapan>) {
         if (messages != newList) {
             messages = newList
@@ -23,16 +26,20 @@ class MessageAdapter(
         }
     }
 
+    // Mengembalikan jumlah percakapan yang ditampilkan dalam daftar.
     override fun getCount(): Int = messages.size
 
+    // Mengambil data percakapan pada posisi yang diminta daftar.
     override fun getItem(position: Int): Percakapan {
         return messages[position]
     }
 
+    // Memberikan identitas item berdasarkan posisinya pada daftar.
     override fun getItemId(position: Int): Long {
         return position.toLong()
     }
 
+    // Membuat atau memakai ulang baris daftar lalu mengisinya dengan ringkasan percakapan.
     override fun getView(
         position: Int,
         convertView: View?,

@@ -1,5 +1,7 @@
 package com.example.azura_project.data.entity
 
+// Mendefinisikan kolom riwayat checkout lokal lama, termasuk penerima, produk, dan waktu.
+
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 

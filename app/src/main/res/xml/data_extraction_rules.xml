@@ -3,15 +3,20 @@
    See https://developer.android.com/about/versions/12/backup-restore#xml-changes
    for details.
 -->
+<!-- Mengatur data aplikasi yang boleh ikut pencadangan atau pemindahan perangkat. -->
 <data-extraction-rules>
+    <!-- Mengatur pengecualian data untuk cadangan ke cloud. -->
     <cloud-backup>
+        <!-- Mengecualikan pending_orders.xml agar permintaan checkout tertunda tidak dipulihkan ke perangkat lain. -->
         <exclude domain="sharedpref" path="pending_orders.xml" />
         <!-- TODO: Use <include> and <exclude> to control what is backed up.
         <include .../>
         <exclude .../>
         -->
     </cloud-backup>
+    <!-- Mengatur pengecualian data ketika berpindah perangkat. -->
     <device-transfer>
+        <!-- Mengecualikan pending_orders.xml agar permintaan checkout tertunda tidak dipulihkan ke perangkat lain. -->
         <exclude domain="sharedpref" path="pending_orders.xml" />
     </device-transfer>
 </data-extraction-rules>

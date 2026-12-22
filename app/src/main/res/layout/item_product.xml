@@ -1,3 +1,4 @@
+<!-- Membungkus bagian product item dalam kartu dengan pengaturan latar dan sudut. -->
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/cardProductItem"
@@ -7,16 +8,19 @@
     app:cardCornerRadius="14dp"
     app:cardElevation="3dp">
 
+    <!-- Mengatur susunan komponen secara vertikal. -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="10dp">
 
+        <!-- Mengatur susunan komponen sesuai posisi dan jarak dalam wadah ini. -->
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="130dp">
 
+            <!-- Menampilkan gambar atau ikon Gambar produk sebagai bagian dari informasi layar. -->
             <ImageView
                 android:id="@+id/imgProduct"
                 android:layout_width="match_parent"
@@ -25,6 +29,7 @@
                 android:scaleType="centerCrop"
                 android:src="@drawable/tas" />
 
+            <!-- Mengubah status favorit melalui kartu produk. -->
             <ImageButton
                 android:id="@+id/btnFavoriteProduct"
                 android:layout_width="34dp"
@@ -40,6 +45,7 @@
 
         </FrameLayout>
 
+        <!-- Menampilkan nama barang pada kartu katalog. -->
         <TextView
             android:id="@+id/tvProductName"
             android:layout_width="match_parent"
@@ -51,6 +57,7 @@
             android:textSize="13sp"
             android:textStyle="bold" />
 
+        <!-- Menampilkan harga barang pada kartu katalog. -->
         <TextView
             android:id="@+id/tvProductPrice"
             android:layout_width="match_parent"
@@ -59,6 +66,7 @@
             android:textSize="13sp"
             android:textStyle="bold" />
 
+        <!-- Mengatur susunan komponen action buttons secara mendatar. -->
         <LinearLayout
             android:id="@+id/layoutActionButtons"
             android:layout_width="match_parent"
@@ -67,6 +75,7 @@
             android:gravity="end"
             android:orientation="horizontal">
 
+            <!-- Menyediakan tombol Edit barang; tindakan saat ditekan dihubungkan pada kode Kotlin. -->
             <ImageButton
                 android:id="@+id/btnEditProduct"
                 android:layout_width="48dp"
@@ -77,6 +86,7 @@
                 android:src="@drawable/ic_edit"
                 app:tint="#285C2B" />
 
+            <!-- Menyediakan tombol Hapus barang; tindakan saat ditekan dihubungkan pada kode Kotlin. -->
             <ImageButton
                 android:id="@+id/btnDeleteProduct"
                 android:layout_width="48dp"

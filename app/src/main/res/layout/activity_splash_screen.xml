@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Mengatur susunan komponen main sesuai posisi dan jarak dalam wadah ini. -->
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -9,6 +10,7 @@
     android:background="#F9E4E9"
     tools:context=".SplashScreenActivity">
 
+    <!-- Menampilkan gambar atau ikon Logo Eco Market sebagai bagian dari informasi layar. -->
     <ImageView
         android:id="@+id/imgLogo"
         android:layout_width="343dp"

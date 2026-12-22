@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Membuat isi bagian main dapat digulir ketika lebih panjang atau lebar dari layar. -->
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -10,12 +11,14 @@
     android:fillViewport="true"
     tools:context=".ui.product.DetailActivity">
 
+    <!-- Mengatur susunan komponen sesuai posisi dan jarak dalam wadah ini. -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:padding="20dp">
 
         <!-- FOTO PRODUK -->
+        <!-- Membungkus bagian product image dalam kartu dengan pengaturan latar dan sudut. -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardProductImage"
             android:layout_width="0dp"
@@ -26,16 +29,19 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
+            <!-- Mengatur susunan komponen sesuai posisi dan jarak dalam wadah ini. -->
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent">
 
+                <!-- Menyediakan galeri foto produk yang dapat digeser. -->
                 <androidx.viewpager2.widget.ViewPager2
                     android:id="@+id/photoPager"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent" />
 
                 <!-- BACK -->
+                <!-- Menampilkan gambar atau ikon Kembali sebagai bagian dari informasi layar. -->
                 <ImageView
                     android:id="@+id/btnBackDetail"
                     android:layout_width="44dp"
@@ -53,6 +59,7 @@
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <!-- FAVORIT -->
+                <!-- Mengubah status favorit barang untuk akun aktif. -->
                 <ImageView
                     android:id="@+id/btnFavoriteDetail"
                     android:layout_width="44dp"
@@ -74,6 +81,7 @@
         </com.google.android.material.card.MaterialCardView>
 
         <!-- JUMLAH FOTO -->
+        <!-- Menampilkan nomor foto aktif dibandingkan jumlah foto produk. -->
         <TextView
             android:id="@+id/txtPhotoCount"
             android:layout_width="0dp"
@@ -86,6 +94,7 @@
             app:layout_constraintTop_toBottomOf="@id/cardProductImage" />
 
         <!-- NAMA PRODUK -->
+        <!-- Menampilkan nama produk yang dibuka dari katalog atau favorit. -->
         <TextView
             android:id="@+id/txtDetailTitle"
             android:layout_width="0dp"
@@ -102,6 +111,7 @@
             app:layout_constraintTop_toBottomOf="@id/txtPhotoCount" />
 
         <!-- QUANTITY -->
+        <!-- Mengatur susunan komponen quantity secara mendatar. -->
         <LinearLayout
             android:id="@+id/layoutQuantity"
             android:layout_width="wrap_content"
@@ -113,6 +123,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@id/txtDetailTitle">
 
+            <!-- Menampilkan gambar atau ikon Kurangi jumlah sebagai bagian dari informasi layar. -->
             <ImageView
                 android:id="@+id/btnMinus"
                 android:layout_width="32dp"
@@ -124,6 +135,7 @@
                 android:padding="6dp"
                 android:src="@drawable/ic_minus" />
 
+            <!-- Menampilkan jumlah barang pada tampilan detail. -->
             <TextView
                 android:id="@+id/txtQuantity"
                 android:layout_width="wrap_content"
@@ -134,6 +146,7 @@
                 android:textColor="#222222"
                 android:textSize="16sp" />
 
+            <!-- Menampilkan gambar atau ikon Tambah jumlah sebagai bagian dari informasi layar. -->
             <ImageView
                 android:id="@+id/btnPlus"
                 android:layout_width="32dp"
@@ -148,6 +161,7 @@
         </LinearLayout>
 
         <!-- RATING -->
+        <!-- Mengatur susunan komponen rating secara mendatar. -->
         <LinearLayout
             android:id="@+id/layoutRating"
             android:layout_width="wrap_content"
@@ -158,6 +172,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/txtDetailTitle">
 
+            <!-- Menampilkan teks ★  dengan ukuran dan warna yang ditetapkan. -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -165,6 +180,7 @@
                 android:textColor="#FFC107"
                 android:textSize="14sp" />
 
+            <!-- Menampilkan ringkasan reputasi penjual yang dimuat dari server. -->
             <TextView
                 android:id="@+id/txtDetailRating"
                 android:layout_width="wrap_content"
@@ -176,6 +192,7 @@
         </LinearLayout>
 
         <!-- DESKRIPSI -->
+        <!-- Menampilkan deskripsi barang yang dipilih. -->
         <TextView
             android:id="@+id/txtDetailDesc"
             android:layout_width="0dp"
@@ -189,6 +206,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/layoutRating" />
 
+        <!-- Menambahkan elemen visual pemisah atau ruang sesuai ukuran dan latarnya. -->
         <View
             android:id="@+id/divider"
             android:layout_width="0dp"
@@ -200,6 +218,7 @@
             app:layout_constraintTop_toBottomOf="@id/txtDetailDesc" />
 
         <!-- KONDISI BARANG -->
+        <!-- Mengatur susunan komponen size color secara vertikal. -->
         <LinearLayout
             android:id="@+id/layoutSizeColor"
             android:layout_width="0dp"
@@ -212,6 +231,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toBottomOf="@id/divider">
 
+            <!-- Menampilkan kondisi aktual barang dari data produk. -->
             <TextView
                 android:id="@+id/txtCondition"
                 android:layout_width="match_parent"
@@ -220,6 +240,7 @@
                 android:textStyle="bold"
                 android:textSize="15sp" />
 
+            <!-- Menampilkan catatan kekurangan barang agar pembeli mengetahui kondisinya. -->
             <TextView
                 android:id="@+id/txtDefects"
                 android:layout_width="match_parent"
@@ -231,6 +252,7 @@
         </LinearLayout>
 
         <!-- CHAT PENJUAL -->
+        <!-- Membuka percakapan dengan penjual tentang barang ini. -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnChatSeller"
             style="@style/Widget.MaterialComponents.Button.OutlinedButton"
@@ -250,6 +272,7 @@
             app:layout_constraintTop_toBottomOf="@id/layoutSizeColor" />
 
         <!-- KERANJANG DAN CHECKOUT -->
+        <!-- Mengatur susunan komponen action buttons secara mendatar. -->
         <LinearLayout
             android:id="@+id/layoutActionButtons"
             android:layout_width="0dp"
@@ -261,6 +284,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintTop_toBottomOf="@id/btnChatSeller">
 
+            <!-- Menambah produk ke keranjang setelah pemeriksaan login, kepemilikan, dan duplikasi. -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnAddToCart"
                 style="@style/Widget.MaterialComponents.Button.OutlinedButton"
@@ -281,6 +305,7 @@
                 app:strokeColor="#234E1D"
                 app:strokeWidth="2dp" />
 
+            <!-- Membuka checkout untuk produk yang dipilih. -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnDirectCheckout"
                 android:layout_width="0dp"

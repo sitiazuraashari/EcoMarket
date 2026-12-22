@@ -1,5 +1,7 @@
 package com.example.azura_project
 
+// Menguji tujuan awal aplikasi untuk pengguna baru dan penanda login yang tidak memiliki sesi sah.
+
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
@@ -19,9 +21,12 @@ import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class StartupRecoveryTest {
+    // Memastikan pemasangan dengan keadaan pengguna baru menuju tutorial.
     @Test fun freshLaunchReachesTutorial() = verifyDestination(false, TutorialMessageActivity::class.java)
+    // Memastikan penanda pernah login tanpa sesi sah mengarahkan pengguna ke login.
     @Test fun savedLoginFlagWithoutAuthSessionReachesLogin() = verifyDestination(true, LoginActivity::class.java)
 
+    // Membuka splash dengan keadaan sesi yang diatur dan memeriksa activity tujuan.
     private fun verifyDestination(loggedInFlag: Boolean, expected: Class<out Activity>) {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         val context = instrumentation.targetContext

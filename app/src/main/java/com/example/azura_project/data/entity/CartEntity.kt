@@ -1,5 +1,7 @@
 package com.example.azura_project.data.entity
 
+// Mendefinisikan kolom satu barang dalam tabel keranjang lokal Room.
+
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 

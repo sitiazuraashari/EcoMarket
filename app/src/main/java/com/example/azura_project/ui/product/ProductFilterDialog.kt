@@ -1,5 +1,7 @@
 package com.example.azura_project.ui.product
 
+// Mengatur dialog filter harga, kondisi, dan urutan serta penyimpanan pilihan saat layar dibuat ulang.
+
 import com.example.azura_project.R
 
 import android.os.Bundle
@@ -11,6 +13,7 @@ import com.example.azura_project.data.model.PriceOrder
 import com.example.azura_project.data.model.ProductFilters
 import com.example.azura_project.databinding.DialogProductFilterBinding
 
+// Menampilkan pilihan kondisi, batas harga, dan urutan; memvalidasi rentang sebelum menerapkan filter.
 fun showProductFilters(inflater: LayoutInflater, current: ProductFilters, conditions: List<String>, apply: (ProductFilters) -> Unit) {
     val builder = MaterialAlertDialogBuilder(inflater.context, R.style.ThemeOverlay_EcoMarket_ProductFilters)
     val context = builder.context
@@ -48,6 +51,7 @@ fun showProductFilters(inflater: LayoutInflater, current: ProductFilters, condit
     dialog.show()
 }
 
+// Menyimpan nilai filter ke Bundle untuk pemulihan ketika layar dibuat ulang.
 fun ProductFilters.save(out: Bundle) {
     out.putString("filter_min", minPrice?.toString())
     out.putString("filter_max", maxPrice?.toString())
@@ -55,12 +59,14 @@ fun ProductFilters.save(out: Bundle) {
     out.putString("filter_order", order.name)
 }
 
+// Membaca kembali pilihan filter dari Bundle atau menggunakan nilai awal.
 fun restoreProductFilters(state: Bundle?) = ProductFilters(
     state?.getString("filter_min")?.toDoubleOrNull(), state?.getString("filter_max")?.toDoubleOrNull(),
     state?.getString("filter_condition").orEmpty(),
     PriceOrder.values().firstOrNull { it.name == state?.getString("filter_order") } ?: PriceOrder.DEFAULT
 )
 
+// Menyusun label tombol filter yang menunjukkan jumlah pilihan filter aktif.
 fun ProductFilters.buttonLabel(): String {
     val count = listOf(minPrice != null || maxPrice != null, condition.isNotBlank(), order != PriceOrder.DEFAULT).count { it }
     return if (count == 0) "Filter dan urutkan" else "Filter dan urutkan ($count aktif)"

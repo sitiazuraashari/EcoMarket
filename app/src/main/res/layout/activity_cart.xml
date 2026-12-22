@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Mengatur susunan komponen main sesuai posisi dan jarak dalam wadah ini. -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -9,6 +10,7 @@
     tools:context=".CartActivity">
 
     <!-- Header / Toolbar -->
+    <!-- Mengatur susunan komponen cart header sesuai posisi dan jarak dalam wadah ini. -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/layoutCartHeader"
         android:layout_width="match_parent"
@@ -18,6 +20,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
+        <!-- Menampilkan gambar atau ikon Back sebagai bagian dari informasi layar. -->
         <ImageView
             android:id="@+id/btnBackCart"
             android:layout_width="44dp"
@@ -32,6 +35,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
+        <!-- Menampilkan teks Keranjang Belanja dengan ukuran dan warna yang ditetapkan. -->
         <TextView
             android:id="@+id/txtCartHeaderTitle"
             android:layout_width="wrap_content"
@@ -48,6 +52,7 @@
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <!-- RecyclerView List Cart -->
+    <!-- Menampilkan barang keranjang lokal melalui CartAdapter. -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvCart"
         android:layout_width="0dp"
@@ -61,6 +66,7 @@
         tools:listitem="@layout/item_cart" />
 
     <!-- Empty State View -->
+    <!-- Menampilkan keterangan ketika keranjang kosong. -->
     <LinearLayout
         android:id="@+id/layoutEmptyCart"
         android:layout_width="wrap_content"
@@ -73,6 +79,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/layoutCartHeader">
 
+        <!-- Menampilkan gambar atau ikon Empty Cart sebagai bagian dari informasi layar. -->
         <ImageView
             android:layout_width="80dp"
             android:layout_height="80dp"
@@ -80,6 +87,7 @@
             android:src="@drawable/ic_cart"
             app:tint="#CCCCCC" />
 
+        <!-- Menampilkan teks Keranjang Kamu Masih Kosong dengan ukuran dan warna yang ditetapkan. -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -89,6 +97,7 @@
             android:textColor="#555555"
             android:textSize="16sp" />
 
+        <!-- Menampilkan teks Tambahkan produk ke keranjang untuk belanja. dengan ukuran dan warna yang ditetapkan. -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -101,6 +110,7 @@
     </LinearLayout>
 
     <!-- Bottom Checkout Action Bar -->
+    <!-- Mengatur susunan komponen bottom checkout sesuai posisi dan jarak dalam wadah ini. -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/layoutBottomCheckout"
         android:layout_width="match_parent"
@@ -111,6 +121,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
 
+        <!-- Menampilkan teks Total Keranjang: dengan ukuran dan warna yang ditetapkan. -->
         <TextView
             android:id="@+id/txtCartTotalLabel"
             android:layout_width="wrap_content"
@@ -122,6 +133,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
+        <!-- Menampilkan jumlah barang yang tersimpan di keranjang lokal. -->
         <TextView
             android:id="@+id/txtCartItemCount"
             android:layout_width="wrap_content"
@@ -133,6 +145,7 @@
             app:layout_constraintTop_toBottomOf="@id/txtCartTotalLabel"
             tools:text="0 Produk" />
 
+        <!-- Memilih satu barang keranjang untuk dilanjutkan ke checkout. -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnCheckoutCart"
             android:layout_width="wrap_content"

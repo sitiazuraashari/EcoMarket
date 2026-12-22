@@ -1,5 +1,7 @@
 package com.example.azura_project.ui.shopping
 
+// Menampilkan favorit akun aktif serta menangani buka detail, tambah ke keranjang, dan hapus favorit.
+
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -36,10 +38,12 @@ class FavoritFragment : Fragment() {
 
     private var displayedOwnerId: String? = null
 
+    // Mengambil ID pengguna yang sedang login untuk pemeriksaan kepemilikan data.
     private fun currentUserId(): String? =
         RetrofitClient.getSession()?.user?.id
             ?.takeIf { it.isNotBlank() }
 
+    // Memastikan favorit berasal dari akun yang sedang aktif sebelum membuka atau mengubahnya.
     private fun ownsFavorite(
         favorite: FavoriteEntity
     ): Boolean {
@@ -48,6 +52,7 @@ class FavoritFragment : Fragment() {
                 favorite.ownerId == currentUserId()
     }
 
+    // Membentuk tampilan fragment dari layout XML agar dapat ditampilkan oleh activity.
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -63,6 +68,7 @@ class FavoritFragment : Fragment() {
         return binding.root
     }
 
+    // Menghubungkan komponen tampilan dengan data dan tindakan setelah view fragment tersedia.
     override fun onViewCreated(
         view: View,
         savedInstanceState: Bundle?
@@ -97,6 +103,7 @@ class FavoritFragment : Fragment() {
 
     // Buka detail produk favorit
 
+    // Membuka detail produk dengan membawa data barang yang dipilih.
     private fun openDetail(
         favorite: FavoriteEntity
     ) {
@@ -170,6 +177,7 @@ class FavoritFragment : Fragment() {
 
     // Ambil data favorit akun aktif
 
+    // Memuat favorit milik akun aktif dan isi keranjang, lalu mengabaikan hasil jika akun atau view sudah berganti.
     private fun loadFavorites() {
 
         val b = _binding ?: return
@@ -202,11 +210,14 @@ class FavoritFragment : Fragment() {
             requireContext().applicationContext
         )
 
+        // Menjalankan pekerjaan asinkron sesuai umur layar agar pemuatan tidak memblokir interaksi pengguna.
         loadJob = viewLifecycleOwner.lifecycleScope.launch {
 
             try {
 
+                // Membaca favorit akun dan keranjang bersama-sama untuk mengisi kartu serta status tombol tambah.
                 val (favorites, cartItems) =
+                    // Memindahkan operasi berkas atau database ke thread IO agar thread tampilan tetap responsif.
                     withContext(Dispatchers.IO) {
 
                         Pair(
@@ -267,6 +278,7 @@ class FavoritFragment : Fragment() {
 
     // Tambahkan favorit ke keranjang
 
+    // Menyalin favorit ke keranjang setelah memeriksa pemilik, penjual, dan status proses penambahan.
     private fun addFavoriteToCart(
         favorite: FavoriteEntity
     ) {
@@ -291,6 +303,7 @@ class FavoritFragment : Fragment() {
             return
         }
 
+        // Mencegah akun menambahkan barang miliknya sendiri ke keranjang.
         if (favorite.sellerId == ownerId) {
 
             Snackbar.make(
@@ -319,6 +332,7 @@ class FavoritFragment : Fragment() {
                 ?.takeIf { it > 0 }
         )
 
+        // Menjalankan pekerjaan asinkron sesuai umur layar agar pemuatan tidak memblokir interaksi pengguna.
         viewLifecycleOwner.lifecycleScope.launch {
 
             var sudahTersimpan = false
@@ -326,6 +340,7 @@ class FavoritFragment : Fragment() {
             try {
 
                 val berhasilDitambahkan =
+                    // Memindahkan operasi berkas atau database ke thread IO agar thread tampilan tetap responsif.
                     withContext(Dispatchers.IO) {
 
                         db.cartDao().insertCartItem(item)
@@ -396,6 +411,7 @@ class FavoritFragment : Fragment() {
 
     // Hapus favorit akun aktif
 
+    // Menghapus favorit akun aktif dan menyediakan tindakan untuk mengembalikan penghapusan.
     private fun removeFavorite(
         favorite: FavoriteEntity
     ) {
@@ -417,11 +433,13 @@ class FavoritFragment : Fragment() {
 
         val viewOwner = viewLifecycleOwner
 
+        // Menjalankan pekerjaan asinkron sesuai umur layar agar pemuatan tidak memblokir interaksi pengguna.
         viewOwner.lifecycleScope.launch {
 
             try {
 
                 val deleted =
+                    // Memindahkan operasi berkas atau database ke thread IO agar thread tampilan tetap responsif.
                     withContext(Dispatchers.IO) {
 
                         db.favoriteDao().deleteFavorite(
@@ -452,10 +470,12 @@ class FavoritFragment : Fragment() {
                         currentUserId() == ownerId
                     ) {
 
+                        // Menjalankan pekerjaan asinkron sesuai umur layar agar pemuatan tidak memblokir interaksi pengguna.
                         viewOwner.lifecycleScope.launch {
 
                             try {
 
+                                // Memindahkan operasi berkas atau database ke thread IO agar thread tampilan tetap responsif.
                                 withContext(Dispatchers.IO) {
 
                                     db.favoriteDao()
@@ -514,6 +534,7 @@ class FavoritFragment : Fragment() {
         }
     }
 
+    // Menyegarkan tampilan atau data yang diperlukan ketika pengguna kembali ke layar ini.
     override fun onResume() {
 
         super.onResume()
@@ -524,6 +545,7 @@ class FavoritFragment : Fragment() {
         loadFavorites()
     }
 
+    // Melepas referensi view dan pekerjaan terkait agar fragment tidak memakai tampilan yang sudah dihancurkan.
     override fun onDestroyView() {
 
         loadJob?.cancel()

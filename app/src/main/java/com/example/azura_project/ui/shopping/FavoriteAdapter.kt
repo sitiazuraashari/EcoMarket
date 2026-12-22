@@ -1,5 +1,7 @@
 package com.example.azura_project.ui.shopping
 
+// Mengisi kartu favorit dan menyesuaikan tombol keranjang dengan status barang serta proses yang sedang berjalan.
+
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -32,6 +34,7 @@ class FavoriteAdapter(
 
     private var cartStatusLoaded = false
 
+    // Menyimpan referensi view satu item agar adapter dapat mengisi ulang tampilannya.
     class FavoriteViewHolder(
         val binding: ItemFavoriteBinding
     ) : RecyclerView.ViewHolder(binding.root) {
@@ -49,6 +52,7 @@ class FavoriteAdapter(
             cartButton.contentDescription
     }
 
+    // Membuat tampilan satu item daftar dan menyimpan referensinya dalam ViewHolder.
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
@@ -66,6 +70,7 @@ class FavoriteAdapter(
         return FavoriteViewHolder(binding)
     }
 
+    // Mengisi tampilan item pada posisi ini dengan data dan menghubungkan tindakan pada item.
     override fun onBindViewHolder(
         holder: FavoriteViewHolder,
         position: Int
@@ -139,6 +144,7 @@ class FavoriteAdapter(
     // CEK BARANG DI KERANJANG
     // ==============================
 
+    // Memeriksa keberadaan produk di keranjang; memakai ID produk atau kecocokan nama untuk data lama.
     private fun isInCart(favorite: FavoriteEntity): Boolean {
 
         val productId = favorite.productId
@@ -163,6 +169,7 @@ class FavoriteAdapter(
     // CEK PEMILIK BARANG
     // ==============================
 
+    // Memeriksa apakah penjual barang sama dengan akun yang sedang login.
     private fun isOwnProduct(
         favorite: FavoriteEntity
     ): Boolean {
@@ -175,6 +182,7 @@ class FavoriteAdapter(
                 favorite.sellerId == currentUserId
     }
 
+    // Memeriksa login, kepemilikan produk, status keranjang, dan proses tertunda sebelum mengizinkan penambahan.
     private fun canAddToCart(
         favorite: FavoriteEntity
     ): Boolean {
@@ -191,6 +199,7 @@ class FavoriteAdapter(
     // UBAH TAMPILAN TOMBOL CART
     // ==============================
 
+    // Menyesuaikan tampilan dan izin tombol keranjang dengan keadaan produk, akun, serta proses penambahan.
     private fun updateCartButton(
         holder: FavoriteViewHolder,
         favorite: FavoriteEntity
@@ -227,6 +236,7 @@ class FavoriteAdapter(
 
         // KETERANGAN STATUS
 
+        // Memilih label tombol sesuai status masuk akun, barang sendiri, proses tambah, atau sudah di keranjang.
         val status = when {
 
             !loginTersedia -> "Login kembali"
@@ -278,6 +288,7 @@ class FavoriteAdapter(
     // PROSES TAMBAH KERANJANG
     // ==============================
 
+    // Menandai item sedang ditambahkan agar ketukan berulang tidak mengirim operasi ganda.
     fun beginAdd(favorite: FavoriteEntity): Boolean {
 
         if (!canAddToCart(favorite)) return false
@@ -289,6 +300,7 @@ class FavoriteAdapter(
         return true
     }
 
+    // Mengakhiri status penambahan dan memperbarui daftar keranjang jika penyimpanan berhasil.
     fun finishAdd(
         favorite: FavoriteEntity,
         item: CartEntity? = null
@@ -304,6 +316,7 @@ class FavoriteAdapter(
         notifyDataSetChanged()
     }
 
+    // Meminta RecyclerView memperbarui satu kartu favorit berdasarkan ID-nya.
     private fun notifyFavoriteChanged(id: Int) {
 
         val position = favoriteList.indexOfFirst {
@@ -316,6 +329,7 @@ class FavoriteAdapter(
         }
     }
 
+    // Memberi tahu adapter jumlah item yang tersedia untuk ditampilkan.
     override fun getItemCount(): Int =
 
         favoriteList.size
@@ -324,6 +338,7 @@ class FavoriteAdapter(
     // UPDATE DATA FAVORIT DAN CART
     // ==============================
 
+    // Mengganti data adapter dan meminta daftar memperbarui item yang terlihat.
     fun updateData(
         newList: List<FavoriteEntity>,
         newCartItems: List<CartEntity>

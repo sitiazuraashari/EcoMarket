@@ -1,3 +1,4 @@
+# Menetapkan versi plugin dan library pada satu tempat agar dependensi proyek konsisten.
 [versions]
 agp = "9.4.1"
 coreKtx = "1.19.0"
@@ -10,6 +11,7 @@ activityKtx = "1.13.0"
 constraintlayout = "2.1.4"
 ksp = "2.1.0-1.0.29"
 
+# Memberi alias library yang dipanggil sebagai libs dari konfigurasi Gradle modul.
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
@@ -20,6 +22,7 @@ material = { group = "com.google.android.material", name = "material", version.r
 androidx-activity-ktx = { group = "androidx.activity", name = "activity-ktx", version.ref = "activityKtx" }
 androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
 
+# Memberi alias plugin Android dan KSP yang digunakan untuk membangun aplikasi serta menghasilkan kode Room.
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }

@@ -1,3 +1,4 @@
+<!-- Mengatur susunan komponen main sesuai posisi dan jarak dalam wadah ini. -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -7,6 +8,7 @@
     android:background="@color/white"
     tools:context=".LoginActivity">
     <!--  Top Wave Header Background (Full Bleed Edge-to-Edge)  -->
+    <!-- Menampilkan gambar atau ikon Header Wave sebagai bagian dari informasi layar. -->
     <ImageView
         android:id="@+id/imgHeaderWave"
         android:layout_width="0dp"
@@ -18,6 +20,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
     <!--  Form Content Container with 28dp Horizontal Padding  -->
+    <!-- Mengatur susunan komponen form content sesuai posisi dan jarak dalam wadah ini. -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/layoutFormContent"
         android:layout_width="0dp"
@@ -28,6 +31,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/imgHeaderWave">
         <!--  Welcome Title  -->
+        <!-- Menampilkan teks Welcome\nBack! dengan ukuran dan warna yang ditetapkan. -->
         <TextView
             android:id="@+id/txtWelcome"
             android:layout_width="wrap_content"
@@ -42,6 +46,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
         <!--  Container Email dengan bg_rounded_container  -->
+        <!-- Mengatur susunan komponen Username or Email sesuai posisi dan jarak dalam wadah ini. -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/containerEmail"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
@@ -57,6 +62,7 @@
             app:startIconDrawable="@drawable/ic_person"
             app:startIconTint="#757575">
 
+            <!-- Menerima isian pengguna email untuk dibaca dan divalidasi oleh kode Kotlin. -->
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/editEmail"
                 android:layout_width="match_parent"
@@ -68,6 +74,7 @@
                 android:textSize="14sp" />
         </com.google.android.material.textfield.TextInputLayout>
         <!--  Password  -->
+        <!-- Mengatur susunan komponen Password sesuai posisi dan jarak dalam wadah ini. -->
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/containerPassword"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
@@ -85,6 +92,7 @@
             app:startIconDrawable="@drawable/ic_lock"
             app:startIconTint="#757575">
 
+            <!-- Menerima isian pengguna password untuk dibaca dan divalidasi oleh kode Kotlin. -->
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/editPassword"
                 android:layout_width="match_parent"
@@ -96,6 +104,7 @@
                 android:textSize="14sp" />
         </com.google.android.material.textfield.TextInputLayout>
         <!--  Forgot Password  -->
+        <!-- Menampilkan bantuan reset password melalui pengelola ketika ditekan. -->
         <TextView
             android:id="@+id/imgforgot"
             android:layout_width="wrap_content"
@@ -112,6 +121,7 @@
             app:layout_constraintTop_toBottomOf="@id/containerPassword" />
 
         <!--  Login Button  -->
+        <!-- Menyediakan tombol Login; tindakan saat ditekan dihubungkan pada kode Kotlin. -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnLogin"
             android:layout_width="0dp"
@@ -128,6 +138,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/imgforgot" />
         <!--  OR Divider Text  -->
+        <!-- Menampilkan teks - OR Continue with - dengan ukuran dan warna yang ditetapkan. -->
         <TextView
             android:id="@+id/txtOrContinue"
             android:layout_width="wrap_content"
@@ -141,6 +152,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/btnLogin" />
         <!--  Social Login Buttons  -->
+        <!-- Mengatur susunan komponen social buttons secara mendatar. -->
         <LinearLayout
             android:id="@+id/layoutSocialButtons"
             android:layout_width="wrap_content"
@@ -151,6 +163,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/txtOrContinue">
             <!--  Google  -->
+            <!-- Menangani pilihan Google; saat ini kode menampilkan pemberitahuan bahwa login sosial belum tersedia. -->
             <ImageView
                 android:id="@+id/btnGoogle"
                 android:layout_width="52dp"
@@ -163,6 +176,7 @@
                 android:scaleType="fitCenter"
                 android:src="@drawable/ic_google" />
             <!--  Apple  -->
+            <!-- Menangani pilihan Apple; saat ini kode menampilkan pemberitahuan bahwa login sosial belum tersedia. -->
             <ImageView
                 android:id="@+id/btnApple"
                 android:layout_width="52dp"
@@ -176,6 +190,7 @@
                 android:scaleType="fitCenter"
                 android:src="@drawable/ic_apple" />
             <!--  Facebook  -->
+            <!-- Menangani pilihan Facebook; saat ini kode menampilkan pemberitahuan bahwa login sosial belum tersedia. -->
             <ImageView
                 android:id="@+id/btnFacebook"
                 android:layout_width="52dp"
@@ -190,6 +205,7 @@
                 android:src="@drawable/ic_facebook" />
         </LinearLayout>
         <!--  Footer Sign Up Text  -->
+        <!-- Mengatur susunan komponen sign up secara mendatar. -->
         <LinearLayout
             android:id="@+id/layoutSignUp"
             android:layout_width="wrap_content"
@@ -200,6 +216,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/layoutSocialButtons">
 
+            <!-- Menampilkan teks Create An Account  dengan ukuran dan warna yang ditetapkan. -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -208,6 +225,7 @@
                 android:textColor="@color/grey_text"
                 android:textSize="13sp" />
 
+            <!-- Menampilkan teks Sign Up dengan ukuran dan warna yang ditetapkan. -->
             <TextView
                 android:id="@+id/txtSignUp"
                 android:layout_width="wrap_content"

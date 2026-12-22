@@ -1,13 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Mendefinisikan pilihan yang tersedia pada menu navigasi aplikasi. -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Menyediakan pilihan menu Home dengan ID yang ditangani oleh kode navigasi. -->
     <item
         android:id="@+id/nav_home"
         android:icon="@drawable/ic_nav_home"
         android:title="Home" />
+    <!-- Menyediakan pilihan menu Favorit dengan ID yang ditangani oleh kode navigasi. -->
     <item
         android:id="@+id/nav_favorit"
         android:icon="@drawable/ic_nav_favorit"
         android:title="Favorit" />
+    <!-- Menyediakan pilihan menu Profile dengan ID yang ditangani oleh kode navigasi. -->
     <item
         android:id="@+id/nav_profile"
         android:icon="@drawable/ic_nav_profile"

@@ -1,5 +1,7 @@
 package com.example.azura_project.ui.main
 
+// Menampilkan beranda, nama akun, katalog, pencarian, kategori, dan pintasan fitur belanja.
+
 
 
 import android.content.Context
@@ -52,6 +54,7 @@ class HomeFragment : Fragment() {
     private var hasLoadError = false
     private var productFilters = ProductFilters()
 
+    // Menyiapkan keadaan awal layar, tampilan, dan tindakan pengguna ketika komponen dibuat.
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         productFilters = restoreProductFilters(savedInstanceState)
@@ -59,6 +62,7 @@ class HomeFragment : Fragment() {
         selectedCategory = savedInstanceState?.getString("selected_category").orEmpty()
     }
 
+    // Membentuk tampilan fragment dari layout XML agar dapat ditampilkan oleh activity.
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -68,13 +72,16 @@ class HomeFragment : Fragment() {
         return binding.root
     }
 
+    // Menghubungkan komponen tampilan dengan data dan tindakan setelah view fragment tersedia.
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
         // Setup Header Actions (Message, Cart, Logout)
+        // Membuka daftar notifikasi pesanan dan ulasan dari ikon beranda.
         binding.btnHeaderNotifications.setOnClickListener {
             startActivity(Intent(requireContext(), com.example.azura_project.ui.shopping.NotificationsActivity::class.java))
         }
+        // Mengganti isi halaman dengan daftar percakapan pengguna.
         binding.btnHeaderMessage.setOnClickListener {
             parentFragmentManager.beginTransaction()
                 .replace(R.id.fragment_container, MessageFragment())
@@ -82,10 +89,12 @@ class HomeFragment : Fragment() {
                 .commit()
         }
 
+        // Membuka keranjang belanja lokal.
         binding.btnHeaderCart.setOnClickListener {
             startActivity(Intent(requireContext(), CartActivity::class.java))
         }
 
+        // Saat ditekan: meminta konfirmasi sebelum menghapus sesi dan mengarahkan pengguna ke login.
         binding.btnHeaderLogout.setOnClickListener {
             showLogoutDialog()
         }
@@ -101,6 +110,7 @@ class HomeFragment : Fragment() {
         binding.rvHomeProducts.layoutManager = GridLayoutManager(requireContext(), 2)
         binding.rvHomeProducts.adapter = adapter
         binding.btnProductFilters.text = productFilters.buttonLabel()
+        // Saat ditekan: menampilkan pilihan kondisi, batas harga, dan urutan; memvalidasi rentang sebelum menerapkan filter.
         binding.btnProductFilters.setOnClickListener {
             showProductFilters(layoutInflater, productFilters, allBarangList.mapNotNull { it.kondisi }) {
                 productFilters = it
@@ -112,10 +122,13 @@ class HomeFragment : Fragment() {
         // Setup Search Listener
         binding.editHomeSearch.setText(searchQuery)
         binding.editHomeSearch.addTextChangedListener(object : TextWatcher {
+            // Callback wajib TextWatcher; tidak melakukan tindakan sebelum teks berubah.
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            // Meneruskan kata pencarian terbaru untuk memperbarui daftar produk.
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
                 filterProducts(s?.toString().orEmpty())
             }
+            // Callback wajib TextWatcher; tidak melakukan tindakan tambahan setelah teks berubah.
             override fun afterTextChanged(s: Editable?) {}
         })
 
@@ -137,6 +150,7 @@ class HomeFragment : Fragment() {
         }
 
         // Banner Promo & Button -> Open Web Article
+        // Menyiapkan tindakan bersama untuk membuka artikel pada banner beranda.
         val openWebArticle = View.OnClickListener {
             val intent = Intent(requireContext(), WebActivity::class.java).apply {
                 putExtra(
@@ -169,6 +183,7 @@ class HomeFragment : Fragment() {
         }
 
         categoryButtons().forEach { (category, button) ->
+            // Memilih kategori dan menerapkan kembali filter pada daftar barang.
             button.setOnClickListener {
                 selectedCategory = category
                 updateCategoryButtons()
@@ -178,6 +193,7 @@ class HomeFragment : Fragment() {
         updateCategoryButtons()
     }
 
+    // Mengambil daftar barang Supabase dan memperbarui keadaan pemuatan, kegagalan, serta hasil filter.
     private fun loadProductsFromSupabase() {
         val b = _binding ?: return
         isLoading = true
@@ -185,6 +201,7 @@ class HomeFragment : Fragment() {
         b.progressBarHomeProducts.visibility = View.VISIBLE
         b.txtHomeProductsStatus.visibility = View.GONE
         b.rvHomeProducts.visibility = View.GONE
+        // Menjalankan pekerjaan asinkron sesuai umur layar agar pemuatan tidak memblokir interaksi pengguna.
         viewLifecycleOwner.lifecycleScope.launch {
             try {
                 val response = RetrofitClient.instance.getAllBarang()
@@ -205,14 +222,17 @@ class HomeFragment : Fragment() {
         }
     }
 
+    // Menyimpan kata pencarian dan menerapkan ulang filter produk.
     fun filterProducts(query: String) {
         searchQuery = query
         applyFilters()
     }
 
+    // Menyaring data barang yang sudah dimuat dan menampilkan hasil atau keterangan daftar kosong.
     private fun applyFilters() {
         val b = _binding ?: return
         if (isLoading) return
+        // Menggabungkan pencarian, kategori, dan filter sebelum mengisi adapter produk.
         val list = allBarangList.filterBarang(searchQuery, selectedCategory, productFilters)
         adapter.updateData(list)
         b.rvHomeProducts.visibility = if (hasLoadError || list.isEmpty()) View.GONE else View.VISIBLE
@@ -222,6 +242,7 @@ class HomeFragment : Fragment() {
         )
     }
 
+    // Memasangkan nama kategori dengan tombol kategori di beranda.
     private fun categoryButtons() = mapOf(
         "" to binding.btnSemua,
         "Fashion" to binding.btnFashion,
@@ -231,6 +252,7 @@ class HomeFragment : Fragment() {
         "Daur Ulang" to binding.btnDaurUlang
     )
 
+    // Mengubah warna tombol agar kategori yang sedang dipilih terlihat jelas.
     private fun updateCategoryButtons() {
         categoryButtons().forEach { (category, button) ->
             val selected = category == selectedCategory
@@ -244,6 +266,7 @@ class HomeFragment : Fragment() {
         }
     }
 
+    // Menyimpan pilihan layar ke Bundle agar dapat dipulihkan saat activity atau fragment dibuat ulang.
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         productFilters.save(outState)
@@ -251,11 +274,13 @@ class HomeFragment : Fragment() {
         outState.putString("selected_category", selectedCategory)
     }
 
+    // Menampilkan nama dari cache akun aktif lalu menyegarkan profil dan daftar produk.
     override fun onResume() {
         super.onResume()
         (activity as? MainActivity)?.showMainToolbar(false)
         val profile = com.example.azura_project.data.repository.UserProfileRepository(requireContext())
         binding.txtNama.text = profile.cached().name
+        // Menjalankan pekerjaan asinkron sesuai umur layar agar pemuatan tidak memblokir interaksi pengguna.
         viewLifecycleOwner.lifecycleScope.launch {
             val updated = profile.refresh()
             _binding?.txtNama?.text = updated.name
@@ -263,6 +288,7 @@ class HomeFragment : Fragment() {
         loadProductsFromSupabase()
     }
 
+    // Meminta konfirmasi sebelum menghapus sesi dan mengarahkan pengguna ke login.
     private fun showLogoutDialog() {
         AlertDialog.Builder(requireContext())
             .setTitle("Logout")
@@ -280,6 +306,7 @@ class HomeFragment : Fragment() {
             .show()
     }
 
+    // Mengganti isi halaman utama dengan fragment tujuan.
     private fun openCategoryFragment(fragment: Fragment) {
         parentFragmentManager.beginTransaction()
             .replace(R.id.fragment_container, fragment)
@@ -287,6 +314,7 @@ class HomeFragment : Fragment() {
             .commit()
     }
 
+    // Membuka detail produk dengan membawa data barang yang dipilih.
     private fun openDetail(
         title: String,
         price: String,
@@ -304,6 +332,7 @@ class HomeFragment : Fragment() {
         startActivity(intent)
     }
 
+    // Melepas referensi view dan pekerjaan terkait agar fragment tidak memakai tampilan yang sudah dihancurkan.
     override fun onDestroyView() {
         binding.rvHomeProducts.adapter = null
         super.onDestroyView()

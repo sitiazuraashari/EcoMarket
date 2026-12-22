@@ -1,5 +1,7 @@
 package com.example.azura_project.ui.content
 
+// Menampilkan daftar percakapan dan memfilter daftar sesuai pilihan pengguna.
+
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -24,20 +26,25 @@ class MessageFragment : Fragment() {
     private lateinit var adapter: MessageAdapter
     private var conversations = emptyList<Percakapan>()
 
+    // Membentuk tampilan fragment dari layout XML agar dapat ditampilkan oleh activity.
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, state: Bundle?): View {
         return FragmentMessageBinding.inflate(inflater, container, false).also { _binding = it }.root
     }
 
+    // Menghubungkan komponen tampilan dengan data dan tindakan setelah view fragment tersedia.
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val b = _binding ?: return
         adapter = MessageAdapter(requireContext()) { conversation ->
             startActivity(ChatActivity.forConversation(requireContext(), conversation.id))
         }
         b.listMessageItems.adapter = adapter
+        // Menghubungkan tombol kembali dengan navigasi ke tampilan sebelumnya.
         b.btnBackMessage.setOnClickListener { requireActivity().onBackPressedDispatcher.onBackPressed() }
         b.chipPenting.visibility = View.GONE
         b.chipGroupFilter.setOnCheckedStateChangeListener { _, _ -> applyFilter() }
+        // Menjalankan pekerjaan asinkron sesuai umur layar agar pemuatan tidak memblokir interaksi pengguna.
         viewLifecycleOwner.lifecycleScope.launch {
+            // Menjalankan pembaruan hanya selama layar berada pada keadaan lifecycle yang ditentukan.
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 var errorShown = false
                 var firstLoad = true
@@ -61,17 +68,20 @@ class MessageFragment : Fragment() {
         }
     }
 
+    // Menyaring percakapan sesuai pilihan pengguna lalu memperbarui adapter.
     private fun applyFilter() {
         val b = _binding ?: return
         adapter.updateData(if (b.chipGroupFilter.checkedChipId == R.id.chipBelumDibaca)
             conversations.filter { it.belumDibaca > 0 } else conversations)
     }
 
+    // Menyembunyikan toolbar utama karena daftar pesan mempunyai navigasi sendiri.
     override fun onResume() {
         super.onResume()
         (activity as? MainActivity)?.showMainToolbar(false)
     }
 
+    // Melepas referensi view dan pekerjaan terkait agar fragment tidak memakai tampilan yang sudah dihancurkan.
     override fun onDestroyView() {
         _binding?.listMessageItems?.adapter = null
         _binding = null

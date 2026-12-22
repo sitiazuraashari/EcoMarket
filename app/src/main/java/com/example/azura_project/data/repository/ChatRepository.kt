@@ -1,5 +1,7 @@
 package com.example.azura_project.data.repository
 
+// Menghubungkan layar chat dengan API, menyiapkan token login, dan memeriksa hasil permintaan.
+
 import com.example.azura_project.data.api.RetrofitClient
 import com.example.azura_project.data.model.Percakapan
 import com.example.azura_project.data.model.Pesan
@@ -10,6 +12,7 @@ object ChatRepository {
     private val api
         get() = RetrofitClient.chatInstance
 
+    // Mengambil sesi yang valid dan menyusun header Bearer untuk mengakses API chat.
     private suspend fun authorization(): String {
         val session = RetrofitClient.getValidSession()
             ?: throw Exception("Silakan login kembali")
@@ -24,6 +27,7 @@ object ChatRepository {
         return "Bearer $token"
     }
 
+    // Mengambil ID akun dari sesi login yang valid.
     suspend fun getCurrentUserId(): String {
         val session = RetrofitClient.getValidSession()
             ?: throw Exception("Silakan login kembali")
@@ -33,6 +37,7 @@ object ChatRepository {
     }
 
     // BUKA PERCAKAPAN
+    // Meminta server membuka atau mendapatkan percakapan untuk barang tertentu.
     suspend fun bukaPercakapan(barangId: Long): String {
 
         val response = api.bukaPercakapan(
@@ -46,6 +51,7 @@ object ChatRepository {
     }
 
     // DAFTAR PERCAKAPAN
+    // Mengambil daftar percakapan yang dapat diakses oleh akun login.
     suspend fun getPercakapan(): List<Percakapan> {
 
         val response = api.getPercakapan(
@@ -56,6 +62,7 @@ object ChatRepository {
     }
 
     // DAFTAR PESAN
+    // Mengambil pesan percakapan lalu membalik urutannya agar pesan lama tampil sebelum pesan terbaru.
     suspend fun getPesan(
         percakapanId: String
     ): List<Pesan> {
@@ -69,6 +76,7 @@ object ChatRepository {
     }
 
     // KIRIM PESAN
+    // Mengirim isi pesan untuk percakapan tertentu ke server.
     suspend fun kirimPesan(
         percakapanId: String,
         isi: String
@@ -97,6 +105,7 @@ object ChatRepository {
     }
 
     // TANDAI PESAN DIBACA
+    // Meminta server menandai pesan pada percakapan sebagai telah dibaca.
     suspend fun tandaiDibaca(
         percakapanId: String
     ) {
@@ -115,6 +124,7 @@ object ChatRepository {
         }
     }
 
+    // Memeriksa keberhasilan respons HTTP dan mengambil datanya; melempar error jika gagal atau kosong.
     private fun <T> getResult(response: Response<T>): T {
 
         if (!response.isSuccessful) {

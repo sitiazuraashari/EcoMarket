@@ -1,5 +1,7 @@
 package com.example.azura_project.ui.content
 
+// Mengubah daftar pesan menjadi gelembung chat sesuai pengirim dan waktu pesan.
+
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.view.Gravity
@@ -18,10 +20,12 @@ class ChatAdapter(
 
     private var messages: List<Pesan> = emptyList()
 
+    // Menyimpan referensi view satu item agar adapter dapat mengisi ulang tampilannya.
     class ChatViewHolder(
         val binding: ItemChatMessageBinding
     ) : RecyclerView.ViewHolder(binding.root)
 
+    // Membuat tampilan satu item daftar dan menyimpan referensinya dalam ViewHolder.
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
@@ -36,6 +40,7 @@ class ChatAdapter(
         return ChatViewHolder(binding)
     }
 
+    // Mengisi tampilan item pada posisi ini dengan data dan menghubungkan tindakan pada item.
     override fun onBindViewHolder(
         holder: ChatViewHolder,
         position: Int
@@ -93,9 +98,11 @@ class ChatAdapter(
         }
     }
 
+    // Memberi tahu adapter jumlah item yang tersedia untuk ditampilkan.
     override fun getItemCount(): Int =
         messages.size
 
+    // Mengganti data adapter dan meminta daftar memperbarui item yang terlihat.
     fun updateData(newMessages: List<Pesan>): Boolean {
         if (messages == newMessages) {
             return false
@@ -107,6 +114,7 @@ class ChatAdapter(
         return true
     }
 
+    // Memformat waktu pesan agar dapat ditampilkan pada baris chat.
     private fun formatTime(value: String): String {
         return runCatching {
             val normalized = value.replace(

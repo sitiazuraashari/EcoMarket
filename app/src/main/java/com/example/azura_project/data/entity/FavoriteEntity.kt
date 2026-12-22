@@ -1,10 +1,13 @@
 package com.example.azura_project.data.entity
 
+// Mendefinisikan data favorit lokal beserta identitas pemilik, produk, dan salinan detail barang.
+
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
 
+// Membuat kunci produk dari ID barang, atau nama barang untuk data lama tanpa ID.
 fun favoriteProductKey(
     productId: Long?,
     productName: String

@@ -1,31 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Mengumpulkan nilai resource yang dapat dipakai ulang oleh layout dan kode Kotlin. -->
 <resources>
+    <!-- Menyediakan warna black untuk dirujuk dari tema atau komponen tampilan. -->
     <color name="black">#FF000000</color>
+    <!-- Menyediakan warna white untuk dirujuk dari tema atau komponen tampilan. -->
     <color name="white">#FFFFFFFF</color>
 
     <!-- Dots Indicator Colors -->
+    <!-- Menyediakan warna abu_gelap untuk dirujuk dari tema atau komponen tampilan. -->
     <color name="abu_gelap">#88A885</color>
+    <!-- Menyediakan warna dot_selected untuk dirujuk dari tema atau komponen tampilan. -->
     <color name="dot_selected">#FFFFFF</color>
 
     <!-- Color Palette from Photo -->
+    <!-- Menyediakan warna forest_leaf untuk dirujuk dari tema atau komponen tampilan. -->
     <color name="forest_leaf">#234E1D</color>
+    <!-- Menyediakan warna category_unselected untuk dirujuk dari tema atau komponen tampilan. -->
     <color name="category_unselected">#E0E8DF</color>
+    <!-- Menyediakan warna golden_sunflower untuk dirujuk dari tema atau komponen tampilan. -->
     <color name="golden_sunflower">#FFBA36</color>
+    <!-- Menyediakan warna fresh_meadow untuk dirujuk dari tema atau komponen tampilan. -->
     <color name="fresh_meadow">#A2D35A</color>
+    <!-- Menyediakan warna terracota_bloom untuk dirujuk dari tema atau komponen tampilan. -->
     <color name="terracota_bloom">#D74B13</color>
+    <!-- Menyediakan warna blossom_petal untuk dirujuk dari tema atau komponen tampilan. -->
     <color name="blossom_petal">#F8D7E3</color>
+    <!-- Menyediakan warna rich_soil untuk dirujuk dari tema atau komponen tampilan. -->
     <color name="rich_soil">#543213</color>
 
     <!-- App Theme References -->
+    <!-- Menyediakan warna green_primary untuk dirujuk dari tema atau komponen tampilan. -->
     <color name="green_primary">@color/forest_leaf</color>
+    <!-- Menyediakan warna copper_brown untuk dirujuk dari tema atau komponen tampilan. -->
     <color name="copper_brown">#C08A5E</color>
+    <!-- Menyediakan warna grey_text untuk dirujuk dari tema atau komponen tampilan. -->
     <color name="grey_text">#757575</color>
+    <!-- Menyediakan warna grey_input_hint untuk dirujuk dari tema atau komponen tampilan. -->
     <color name="grey_input_hint">#8E8E93</color>
+    <!-- Menyediakan warna commerce_background untuk dirujuk dari tema atau komponen tampilan. -->
     <color name="commerce_background">#F8FAF7</color>
+    <!-- Menyediakan warna commerce_ink untuk dirujuk dari tema atau komponen tampilan. -->
     <color name="commerce_ink">#253B29</color>
+    <!-- Menyediakan warna commerce_muted untuk dirujuk dari tema atau komponen tampilan. -->
     <color name="commerce_muted">#667366</color>
+    <!-- Menyediakan warna commerce_line untuk dirujuk dari tema atau komponen tampilan. -->
     <color name="commerce_line">#E4EBE1</color>
+    <!-- Menyediakan warna commerce_soft untuk dirujuk dari tema atau komponen tampilan. -->
     <color name="commerce_soft">#EFF5EB</color>
+    <!-- Menyediakan warna commerce_pending untuk dirujuk dari tema atau komponen tampilan. -->
     <color name="commerce_pending">#795617</color>
+    <!-- Menyediakan warna commerce_pending_background untuk dirujuk dari tema atau komponen tampilan. -->
     <color name="commerce_pending_background">#FFF4D9</color>
 </resources>

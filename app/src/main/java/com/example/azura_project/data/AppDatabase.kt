@@ -1,5 +1,7 @@
 package com.example.azura_project.data
 
+// Menghubungkan aplikasi ke database Room di perangkat dan menyediakan migrasi agar data lama tetap terbaca.
+
 import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
@@ -24,14 +26,20 @@ import com.example.azura_project.data.entity.FavoriteEntity
 )
 abstract class AppDatabase : RoomDatabase() {
 
+    // Memberikan akses ke operasi tabel riwayat checkout lokal.
     abstract fun checkoutDao(): CheckoutDao
+    // Memberikan akses ke operasi tabel keranjang lokal.
     abstract fun cartDao(): CartDao
+    // Memberikan akses ke operasi tabel favorit lokal.
     abstract fun favoriteDao(): FavoriteDao
 
+    // Menyediakan konstanta atau fungsi bersama yang dapat diakses tanpa membuat objek kelas.
     companion object {
 
+        // Menambahkan deskripsi, kondisi, kekurangan, dan daftar foto ke tabel favorit lama.
         val MIGRATION_3_5 = object : Migration(3, 5) {
 
+            // Menambahkan deskripsi, kondisi, kekurangan, dan daftar foto ke tabel favorit lama.
             override fun migrate(db: SupportSQLiteDatabase) {
 
                 db.execSQL(
@@ -52,8 +60,10 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        // Membangun kembali tabel checkout dengan kolom yang benar sambil menyalin seluruh data lamanya.
         val MIGRATION_4_5 = object : Migration(4, 5) {
 
+            // Membangun kembali tabel checkout dengan kolom yang benar sambil menyalin seluruh data lamanya.
             override fun migrate(db: SupportSQLiteDatabase) {
 
                 db.execSQL("""
@@ -87,8 +97,10 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        // Menambahkan ID produk pada keranjang/favorit serta ID penjual pada favorit.
         val MIGRATION_5_6 = object : Migration(5, 6) {
 
+            // Menambahkan ID produk pada keranjang/favorit serta ID penjual pada favorit.
             override fun migrate(db: SupportSQLiteDatabase) {
 
                 db.execSQL(
@@ -106,8 +118,10 @@ abstract class AppDatabase : RoomDatabase() {
         }
 
         // Migration untuk memisahkan favorit setiap akun
+        // Menambahkan pemilik dan kunci produk favorit serta indeks unik agar favorit terpisah antar akun.
         val MIGRATION_6_7 = object : Migration(6, 7) {
 
+            // Menambahkan pemilik dan kunci produk favorit serta indeks unik agar favorit terpisah antar akun.
             override fun migrate(db: SupportSQLiteDatabase) {
 
                 db.execSQL(
@@ -138,6 +152,7 @@ abstract class AppDatabase : RoomDatabase() {
         @Volatile
         private var INSTANCE: AppDatabase? = null
 
+        // Membuka satu instance Room yang dipakai bersama dan mendaftarkan jalur migrasi database.
         fun getInstance(context: Context): AppDatabase =
 
             INSTANCE ?: synchronized(this) {

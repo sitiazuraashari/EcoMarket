@@ -1,9 +1,12 @@
+<!-- Mengumpulkan nilai resource yang dapat dipakai ulang oleh layout dan kode Kotlin. -->
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
+    <!-- Mengelompokkan pengaturan tampilan Base.Theme.Azura_Project agar komponen yang memakainya memiliki gaya konsisten. -->
     <style name="Base.Theme.Azura_Project" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- Customize your light theme here. -->
         <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
     </style>
 
+    <!-- Mengelompokkan pengaturan tampilan Theme.Azura_Project agar komponen yang memakainya memiliki gaya konsisten. -->
     <style name="Theme.Azura_Project" parent="Base.Theme.Azura_Project" />
 </resources>

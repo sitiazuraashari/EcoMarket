@@ -1,3 +1,4 @@
+<!-- Mengatur susunan komponen sesuai posisi dan jarak dalam wadah ini. -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -5,6 +6,7 @@
     android:background="#F8FAF7">
 
     <!-- Category Filter Chips Row -->
+    <!-- Membuat isi bagian scroll category chips dapat digulir ketika lebih panjang atau lebar dari layar. -->
     <HorizontalScrollView
         android:id="@+id/scrollCategoryChips"
         android:layout_width="match_parent"
@@ -15,6 +17,7 @@
         android:scrollbars="none"
         app:layout_constraintTop_toTopOf="parent">
 
+        <!-- Mengelompokkan pilihan kategori atau filter agar pilihan aktif dapat dibaca oleh Kotlin. -->
         <com.google.android.material.chip.ChipGroup
             android:id="@+id/chipGroupCategory"
             android:layout_width="wrap_content"
@@ -23,6 +26,7 @@
             app:selectionRequired="true"
             app:singleLine="true">
 
+            <!-- Menyediakan pilihan filter Semua yang dapat dipilih pengguna. -->
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipSemua"
                 style="@style/Widget.MaterialComponents.Chip.Choice"
@@ -31,6 +35,7 @@
                 android:checked="true"
                 android:text="Semua" />
 
+            <!-- Menyediakan pilihan filter Fashion yang dapat dipilih pengguna. -->
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipFashion"
                 style="@style/Widget.MaterialComponents.Chip.Choice"
@@ -38,6 +43,7 @@
                 android:layout_height="wrap_content"
                 android:text="Fashion" />
 
+            <!-- Menyediakan pilihan filter Buku yang dapat dipilih pengguna. -->
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipBuku"
                 style="@style/Widget.MaterialComponents.Chip.Choice"
@@ -45,6 +51,7 @@
                 android:layout_height="wrap_content"
                 android:text="Buku" />
 
+            <!-- Menyediakan pilihan filter Rumah yang dapat dipilih pengguna. -->
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipRumah"
                 style="@style/Widget.MaterialComponents.Chip.Choice"
@@ -52,6 +59,7 @@
                 android:layout_height="wrap_content"
                 android:text="Rumah" />
 
+            <!-- Menyediakan pilihan filter Elektronik yang dapat dipilih pengguna. -->
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipElektronik"
                 style="@style/Widget.MaterialComponents.Chip.Choice"
@@ -59,6 +67,7 @@
                 android:layout_height="wrap_content"
                 android:text="Elektronik" />
 
+            <!-- Menyediakan pilihan filter Daur Ulang yang dapat dipilih pengguna. -->
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipDaurUlang"
                 style="@style/Widget.MaterialComponents.Chip.Choice"
@@ -70,6 +79,7 @@
 
     </HorizontalScrollView>
 
+    <!-- Membuka dialog filter kondisi, rentang harga, dan urutan produk. -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnProductFilters"
         style="@style/Widget.EcoMarket.FilterButton"
@@ -79,6 +89,7 @@
         app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@id/scrollCategoryChips" />
 
+    <!-- Menampilkan hasil katalog setelah pencarian dan filter diterapkan. -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvProducts"
         android:layout_width="0dp"
@@ -90,6 +101,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/btnProductFilters" />
 
+    <!-- Memberi tanda bahwa data atau halaman masih dimuat. -->
     <ProgressBar
         android:id="@+id/progressBarBarang"
         android:layout_width="wrap_content"
@@ -101,6 +113,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
+    <!-- Menampilkan keterangan ketika daftar barang tidak memiliki hasil. -->
     <TextView
         android:id="@+id/layoutEmptyBarang"
         android:layout_width="wrap_content"
@@ -115,6 +128,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
+    <!-- Mengelompokkan pesan kegagalan dan tombol mencoba pemuatan barang kembali. -->
     <LinearLayout
         android:id="@+id/layoutErrorBarang"
         android:layout_width="wrap_content"
@@ -128,6 +142,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
+        <!-- Menampilkan penyebab daftar barang gagal dimuat. -->
         <TextView
             android:id="@+id/txtErrorBarangMessage"
             android:layout_width="wrap_content"
@@ -136,6 +151,7 @@
             android:text="Gagal memuat data"
             android:textColor="#D32F2F" />
 
+        <!-- Menyediakan tombol Coba Lagi; tindakan saat ditekan dihubungkan pada kode Kotlin. -->
         <Button
             android:id="@+id/btnRetryBarang"
             android:layout_width="wrap_content"
@@ -144,6 +160,7 @@
             android:text="Coba Lagi" />
     </LinearLayout>
 
+    <!-- Menyediakan tombol + Tambah Barang; tindakan saat ditekan dihubungkan pada kode Kotlin. -->
     <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:id="@+id/fabAddBarang"
         android:layout_width="wrap_content"

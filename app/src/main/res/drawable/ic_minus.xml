@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Mendefinisikan ikon berbasis vektor agar tetap tajam pada berbagai ukuran layar. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
+    <!-- Menggambar bagian ikon berdasarkan koordinat pathData dan warna yang ditentukan. -->
     <path
         android:fillColor="#666666"
         android:pathData="M19,13H5v-2h14v2z"/>

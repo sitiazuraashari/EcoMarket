@@ -1,5 +1,7 @@
 package com.example.azura_project.ui.content
 
+// Menampilkan artikel melalui WebView, indikator pemuatan, dan navigasi kembali.
+
 
 
 import android.os.Bundle
@@ -18,11 +20,13 @@ class WebActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityWebBinding
 
+    // Menyediakan konstanta atau fungsi bersama yang dapat diakses tanpa membuat objek kelas.
     companion object {
         const val EXTRA_URL = "extra_url"
         const val EXTRA_TITLE = "extra_title"
     }
 
+    // Menyiapkan keadaan awal layar, tampilan, dan tindakan pengguna ketika komponen dibuat.
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -30,6 +34,7 @@ class WebActivity : AppCompatActivity() {
         binding = ActivityWebBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        // Menyesuaikan jarak isi layar terhadap bilah sistem agar komponen tidak tertutup.
         ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(
@@ -47,6 +52,7 @@ class WebActivity : AppCompatActivity() {
 
         binding.txtWebTitle.text = title
 
+        // Menghubungkan tombol kembali dengan navigasi ke tampilan sebelumnya.
         binding.btnBackWeb.setOnClickListener {
             if (binding.webView.canGoBack()) {
                 binding.webView.goBack()
@@ -57,6 +63,7 @@ class WebActivity : AppCompatActivity() {
 
         // OnBackPressedDispatcher untuk tombol back Android
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            // Kembali ke riwayat halaman web jika tersedia; jika tidak, menutup layar artikel.
             override fun handleOnBackPressed() {
                 if (binding.webView.canGoBack()) {
                     binding.webView.goBack()
@@ -67,6 +74,7 @@ class WebActivity : AppCompatActivity() {
         })
 
         // Configure WebView
+        // Mengatur dukungan JavaScript, penyimpanan halaman, dan skala konten artikel di WebView.
         binding.webView.settings.apply {
             javaScriptEnabled = true
             domStorageEnabled = true
@@ -75,6 +83,7 @@ class WebActivity : AppCompatActivity() {
         }
 
         binding.webView.webViewClient = object : WebViewClient() {
+            // Menyembunyikan indikator pemuatan setelah halaman web selesai dimuat.
             override fun onPageFinished(view: WebView?, url: String?) {
                 super.onPageFinished(view, url)
                 binding.progressBarWeb.visibility = View.GONE
@@ -82,6 +91,7 @@ class WebActivity : AppCompatActivity() {
         }
 
         binding.webView.webChromeClient = object : WebChromeClient() {
+            // Menampilkan atau menyembunyikan indikator sesuai kemajuan pemuatan WebView.
             override fun onProgressChanged(view: WebView?, newProgress: Int) {
                 if (newProgress == 100) {
                     binding.progressBarWeb.visibility = View.GONE

@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Mengatur susunan komponen sesuai posisi dan jarak dalam wadah ini. -->
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -9,6 +10,7 @@
     android:padding="24dp"
     tools:context=".tutorial.Tutorial3Fragment">
 
+    <!-- Menampilkan gambar atau ikon Logo EcoMarket sebagai bagian dari informasi layar. -->
     <ImageView
         android:id="@+id/imgLogo"
         android:layout_width="120dp"
@@ -21,6 +23,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
+    <!-- Menampilkan teks Daur Ulang &amp; Kurangi Sampah! dengan ukuran dan warna yang ditetapkan. -->
     <TextView
         android:id="@+id/tvTitle"
         android:layout_width="0dp"
@@ -36,6 +39,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/imgLogo" />
 
+    <!-- Menampilkan teks Beri kesempatan kedua untuk barang bekas di rumahmu demi lingkungan yang lebih bersih dan berdampak. dengan ukuran dan warna yang ditetapkan. -->
     <TextView
         android:id="@+id/tvDesc"
         android:layout_width="0dp"

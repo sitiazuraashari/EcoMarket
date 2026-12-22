@@ -1,5 +1,7 @@
 package com.example.azura_project
 
+// Menguji alur layar transaksi menggunakan respons API tiruan agar tidak membuat pesanan sungguhan.
+
 import android.content.Intent
 import androidx.test.core.app.ActivityScenario
 import androidx.test.espresso.Espresso.onView
@@ -39,6 +41,7 @@ class OrdersUiTest {
     private val order get() = Order("order-ui", 424242, buyer, "seller", "Tas uji", BigDecimal("150000"),
         "Pembeli Uji", "08123", "Alamat uji", state, null, "2026-12-22T01:00:00Z", "request-ui")
 
+    // Memasang repository dan respons API tiruan sebagai sumber data layar selama pengujian.
     @Before fun installFakeApi() {
         val api = Proxy.newProxyInstance(OrderApiService::class.java.classLoader, arrayOf(OrderApiService::class.java)) { _, method, arguments ->
             val args = arguments ?: emptyArray()
@@ -71,11 +74,13 @@ class OrdersUiTest {
         } as OrderApiService
         OrderRepository.testOverride = OrderRepository(api, { OrderSession(actor, "local-test-token") }, { actor })
     }
+    // Mengembalikan pengganti repository dan membersihkan keadaan setelah pengujian.
     @After fun cleanup() {
         OrderRepository.testOverride = null
         PendingOrderStore(context).clear(buyer, 424242)
     }
 
+    // Menyimpan tangkapan layar sebagai bukti hasil pengujian tampilan.
     private fun capture(name: String) {
         InstrumentationRegistry.getInstrumentation().uiAutomation.waitForIdle(500, 5000)
         val bitmap = InstrumentationRegistry.getInstrumentation().uiAutomation.takeScreenshot()
@@ -85,6 +90,7 @@ class OrdersUiTest {
         bitmap.recycle()
     }
 
+    // Memastikan checkout yang kehilangan respons tetap memulihkan isian terkunci dan ID permintaan yang sama.
     @Test fun lostCheckoutResponseRestoresLockedPayloadAndSameRequestAfterRecreation() {
         failCreate = true
         ActivityScenario.launch<CheckoutActivity>(Intent(context, CheckoutActivity::class.java).apply {
@@ -106,6 +112,7 @@ class OrdersUiTest {
         }
     }
 
+    // Memastikan penjual dapat menerima dan mengirim pesanan melalui tindakan yang tersedia.
     @Test fun sellerCanProcessAndShipOrderUsingServerActions() {
         actor = "seller"
         ActivityScenario.launch<OrderDetailActivity>(OrderDetailActivity.intent(context, "order-ui")).use {
@@ -119,6 +126,7 @@ class OrdersUiTest {
         }
     }
 
+    // Memastikan pembelian selesai bisa diberi ulasan dan reputasi menampilkan rating dari data API.
     @Test fun completedPurchaseCanBeReviewedAndReputationShowsRealRating() {
         state = "selesai"
         ActivityScenario.launch<OrderDetailActivity>(OrderDetailActivity.intent(context, "order-ui")).use {
@@ -136,6 +144,7 @@ class OrdersUiTest {
         }
     }
 
+    // Memastikan menekan notifikasi menandainya dibaca dan membuka pesanan terkait.
     @Test fun unreadNotificationOpensItsOrderAndMarksItRead() {
         ActivityScenario.launch(NotificationsActivity::class.java).use {
             onView(withText("Pesanan baru")).check(matches(isDisplayed()))
@@ -148,6 +157,7 @@ class OrdersUiTest {
         }
     }
 
+    // Memastikan pilihan status tetap ada setelah layar dibuat ulang dan hasil kosong dijelaskan.
     @Test fun orderStatusFilterSurvivesRecreationAndShowsEmptyState() {
         ActivityScenario.launch(OrderListActivity::class.java).use { scenario ->
             onView(withText("Tas uji")).check(matches(isDisplayed()))

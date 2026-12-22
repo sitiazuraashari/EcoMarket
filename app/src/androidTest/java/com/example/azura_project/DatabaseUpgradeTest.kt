@@ -1,5 +1,7 @@
 package com.example.azura_project
 
+// Menguji migrasi Room memakai database lama buatan agar kolom dan data tetap sesuai setelah upgrade.
+
 import android.database.sqlite.SQLiteDatabase
 import androidx.room.Room
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -15,14 +17,18 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class DatabaseUpgradeTest {
     @Test
+    // Memastikan migrasi dari versi 3 mempertahankan data lokal yang sudah ada.
     fun upgradeFromVersion3PreservesExistingData() = verifyUpgrade(3)
 
     @Test
+    // Memastikan migrasi versi 4 mengembalikan struktur checkout dan menjaga isinya.
     fun upgradeFromVersion4RestoresCheckoutColumnsAndPreservesExistingData() = verifyUpgrade(4)
 
     @Test
+    // Memastikan migrasi versi 5 mempertahankan data dan menambahkan referensi produk.
     fun upgradeFromVersion5PreservesDataAndAddsProductReferences() = verifyUpgrade(5)
 
+    // Membuat database versi lama, menjalankan migrasi, lalu membandingkan data dan struktur hasilnya.
     private fun verifyUpgrade(fromVersion: Int) = runBlocking {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val name = "upgrade-feature-test-$fromVersion.db"
@@ -54,9 +60,11 @@ class DatabaseUpgradeTest {
             old.version = fromVersion
         }
         val db = Room.databaseBuilder(context, AppDatabase::class.java, name)
-            .addMigrations(AppDatabase.MIGRATION_3_5, AppDatabase.MIGRATION_4_5, AppDatabase.MIGRATION_5_6).build()
+            .addMigrations(AppDatabase.MIGRATION_3_5, AppDatabase.MIGRATION_4_5, AppDatabase.MIGRATION_5_6, AppDatabase.MIGRATION_6_7).build()
         try {
-            val favorite = db.favoriteDao().getAllFavorites().single()
+            assertTrue(db.favoriteDao().getAllFavorites("akun-a").isEmpty())
+            db.openHelper.writableDatabase.execSQL("UPDATE favorites SET ownerId = 'akun-a'")
+            val favorite = db.favoriteDao().getAllFavorites("akun-a").single()
             assertEquals("Buku uji", favorite.productName)
             assertEquals("[]", favorite.photoUrlsJson)
             if (fromVersion >= 4) {
@@ -74,13 +82,22 @@ class DatabaseUpgradeTest {
             assertNull(db.cartDao().getAllCartItems().single().productId)
             assertNull(favorite.productId)
             assertNull(favorite.sellerId)
-            db.favoriteDao().deleteFavorite(favorite)
-            assertFalse(db.favoriteDao().isFavorite(favorite.productName))
+            assertEquals(0, db.favoriteDao().deleteFavorite("akun-b", favorite.id))
+            assertEquals(1, db.favoriteDao().deleteFavorite("akun-a", favorite.id))
+            assertFalse(db.favoriteDao().isFavorite("akun-a", favorite.productKey))
             db.favoriteDao().insertFavorite(favorite)
-            assertEquals(favorite, db.favoriteDao().getAllFavorites().single())
+            assertEquals(favorite, db.favoriteDao().getAllFavorites("akun-a").single())
             db.cartDao().insertCartItem(CartEntity(productName = favorite.productName, price = favorite.price))
             assertEquals("Rp25.000", db.cartDao().getAllCartItems().first { it.productName == favorite.productName }.price)
-            assertTrue(db.favoriteDao().isFavorite(favorite.productName))
+            assertTrue(db.favoriteDao().isFavorite("akun-a", favorite.productKey))
+            // pemisahan antarakun
+            assertTrue(db.favoriteDao().getAllFavorites("akun-b").isEmpty())
+            assertFalse(db.favoriteDao().isFavorite("akun-b", favorite.productKey))
+            assertTrue(db.favoriteDao().toggleFavorite(favorite.copy(ownerId = "akun-b")))
+            assertEquals(1, db.favoriteDao().getAllFavorites("akun-b").size)
+            assertFalse(db.favoriteDao().toggleFavorite(favorite.copy(ownerId = "akun-b")))
+            assertEquals(1, db.favoriteDao().getAllFavorites("akun-a").size)
+            assertTrue(db.favoriteDao().getAllFavorites("akun-b").isEmpty())
             db.cartDao().insertCartItem(CartEntity(productName = "Barang server", price = "Rp30.000", productId = 99L))
             assertEquals(99L, db.cartDao().getAllCartItems().first { it.productName == "Barang server" }.productId)
             db.cartDao().deleteByProductId(99L)

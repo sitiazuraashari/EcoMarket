@@ -1,5 +1,7 @@
+<!-- Menyediakan nilai tema yang dipakai ketika perangkat menggunakan mode malam. -->
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
+    <!-- Mengelompokkan pengaturan tampilan Base.Theme.Azura_Project agar komponen yang memakainya memiliki gaya konsisten. -->
     <style name="Base.Theme.Azura_Project" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- Customize your dark theme here. -->
         <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->

@@ -1,5 +1,7 @@
 package com.example.azura_project.ui.user
 
+// Menampilkan profil akun yang sedang login dan pintasan fitur akun serta logout.
+
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -24,6 +26,7 @@ class ProfileFragment : Fragment() {
 
     private val binding get() = _binding!!
 
+    // Membentuk tampilan fragment dari layout XML agar dapat ditampilkan oleh activity.
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -39,6 +42,7 @@ class ProfileFragment : Fragment() {
         return binding.root
     }
 
+    // Menghubungkan komponen tampilan dengan data dan tindakan setelah view fragment tersedia.
     override fun onViewCreated(
         view: View,
         savedInstanceState: Bundle?
@@ -55,11 +59,13 @@ class ProfileFragment : Fragment() {
     // LOAD PROFILE
     // ==============================
 
+    // Menampilkan profil cache lalu memperbaruinya dengan profil akun aktif dari Supabase.
     private fun loadProfile() {
         val profiles = UserProfileRepository(requireContext())
         val cached = profiles.cached()
         binding.txtNama.text = cached.name
         binding.txtEmail.text = cached.email
+        // Menjalankan pekerjaan asinkron sesuai umur layar agar pemuatan tidak memblokir interaksi pengguna.
         viewLifecycleOwner.lifecycleScope.launch {
             val updated = profiles.refresh()
             _binding?.let {
@@ -73,6 +79,7 @@ class ProfileFragment : Fragment() {
     // PROFILE ACTIONS
     // ==============================
 
+    // Menghubungkan tombol dan bagian layar dengan tindakan pengguna.
     private fun setupActions() {
 
         // RIWAYAT PEMESANAN
@@ -122,6 +129,7 @@ class ProfileFragment : Fragment() {
 
         // LOGOUT
 
+        // Saat ditekan: meminta konfirmasi sebelum menghapus sesi dan mengarahkan pengguna ke login.
         binding.btnLogout.setOnClickListener {
 
             showLogoutDialog()
@@ -132,6 +140,7 @@ class ProfileFragment : Fragment() {
     // LOGOUT CONFIRMATION
     // ==============================
 
+    // Meminta konfirmasi sebelum menghapus sesi dan mengarahkan pengguna ke login.
     private fun showLogoutDialog() {
 
         AlertDialog.Builder(requireContext())
@@ -154,6 +163,7 @@ class ProfileFragment : Fragment() {
     // LOGOUT PROCESS
     // ==============================
 
+    // Menghapus sesi dan cache pengguna lalu membuka kembali layar login.
     private fun logout() {
 
         // Hapus token dan sesi Supabase
@@ -192,6 +202,7 @@ class ProfileFragment : Fragment() {
     // FRAGMENT LIFECYCLE
     // ==============================
 
+    // Memuat ulang profil saat pengguna kembali ke halaman akun.
     override fun onResume() {
 
         super.onResume()
@@ -202,6 +213,7 @@ class ProfileFragment : Fragment() {
         loadProfile()
     }
 
+    // Melepas referensi view dan pekerjaan terkait agar fragment tidak memakai tampilan yang sudah dihancurkan.
     override fun onDestroyView() {
 
         super.onDestroyView()

@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Membungkus bagian dalam kartu dengan pengaturan latar dan sudut. -->
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -11,12 +12,14 @@
     app:strokeColor="#EAEAEA"
     app:strokeWidth="1dp">
 
+    <!-- Mengatur susunan komponen sesuai posisi dan jarak dalam wadah ini. -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:padding="14dp">
 
         <!-- Category Badge -->
+        <!-- Menampilkan kategori barang dari data Supabase. -->
         <TextView
             android:id="@+id/txtBarangCategory"
             android:layout_width="wrap_content"
@@ -32,6 +35,7 @@
             tools:text="Elektronik" />
 
         <!-- Status Badge -->
+        <!-- Menampilkan status ketersediaan barang. -->
         <TextView
             android:id="@+id/txtBarangStatus"
             android:layout_width="wrap_content"
@@ -49,6 +53,7 @@
             tools:text="Tersedia" />
 
         <!-- Edit Button -->
+        <!-- Menampilkan gambar atau ikon Edit sebagai bagian dari informasi layar. -->
         <ImageView
             android:id="@+id/btnEditBarang"
             android:layout_width="28dp"
@@ -64,6 +69,7 @@
             app:tint="#285C2B" />
 
         <!-- Delete Button -->
+        <!-- Menampilkan gambar atau ikon Hapus sebagai bagian dari informasi layar. -->
         <ImageView
             android:id="@+id/btnDeleteBarang"
             android:layout_width="28dp"
@@ -80,6 +86,7 @@
             app:tint="#D32F2F" />
 
         <!-- Name -->
+        <!-- Menampilkan nama barang dari data Supabase. -->
         <TextView
             android:id="@+id/txtBarangName"
             android:layout_width="0dp"
@@ -94,6 +101,7 @@
             tools:text="Kamera DSLR Bekas" />
 
         <!-- Price -->
+        <!-- Menampilkan harga barang dari data Supabase. -->
         <TextView
             android:id="@+id/txtBarangPrice"
             android:layout_width="wrap_content"
@@ -107,6 +115,7 @@
             tools:text="Rp1.500.000" />
 
         <!-- Condition -->
+        <!-- Menampilkan kondisi barang dari data Supabase. -->
         <TextView
             android:id="@+id/txtBarangCondition"
             android:layout_width="wrap_content"
@@ -120,6 +129,7 @@
             tools:text="Kondisi: Bekas Baik" />
 
         <!-- Description -->
+        <!-- Menampilkan deskripsi barang dari data Supabase. -->
         <TextView
             android:id="@+id/txtBarangDesc"
             android:layout_width="0dp"

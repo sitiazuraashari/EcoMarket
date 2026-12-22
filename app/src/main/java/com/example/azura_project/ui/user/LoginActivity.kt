@@ -1,5 +1,7 @@
 package com.example.azura_project.ui.user
 
+// Mengatur login Supabase dan pendaftaran akun dengan nama, telepon, serta alamat sebagai metadata.
+
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
@@ -18,6 +20,7 @@ class LoginActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityLoginBinding
 
+    // Menyiapkan keadaan awal layar, tampilan, dan tindakan pengguna ketika komponen dibuat.
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -26,14 +29,17 @@ class LoginActivity : AppCompatActivity() {
 
         RetrofitClient.init(this)
 
+        // Saat ditekan: memvalidasi email/password, menyimpan sesi dan nama akun, mengambil profil, lalu membuka beranda setelah login berhasil.
         binding.btnLogin.setOnClickListener {
             signIn()
         }
 
+        // Saat ditekan: menampilkan formulir registrasi, memvalidasi data, dan mengirim nama serta profil sebagai metadata pendaftaran.
         binding.txtSignUp.setOnClickListener {
             registerDialog()
         }
 
+        // Saat ditekan: menampilkan formulir registrasi, memvalidasi data, dan mengirim nama serta profil sebagai metadata pendaftaran.
         binding.layoutSignUp.setOnClickListener {
             registerDialog()
         }
@@ -55,16 +61,19 @@ class LoginActivity : AppCompatActivity() {
     // LOGIN
     // ==============================
 
+    // Memvalidasi email/password, menyimpan sesi dan nama akun, mengambil profil, lalu membuka beranda setelah login berhasil.
     private fun signIn() {
 
         val email = binding.editEmail.text.toString().trim()
         val password = binding.editPassword.text.toString()
 
+        // Menolak format email yang tidak valid sebelum mengirim permintaan login.
         if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
             binding.editEmail.error = "Isi alamat email yang valid"
             return
         }
 
+        // Mencegah login tanpa password dan menampilkan error pada isian.
         if (password.isBlank()) {
             binding.editPassword.error = "Password wajib diisi"
             return
@@ -72,6 +81,7 @@ class LoginActivity : AppCompatActivity() {
 
         binding.btnLogin.isEnabled = false
 
+        // Menjalankan pekerjaan asinkron sesuai umur layar agar pemuatan tidak memblokir interaksi pengguna.
         lifecycleScope.launch {
 
             try {
@@ -99,6 +109,7 @@ class LoginActivity : AppCompatActivity() {
                     return@launch
                 }
 
+                // Menyimpan token login yang berhasil diperoleh agar permintaan berikutnya mengenali akun.
                 RetrofitClient.saveSession(session!!)
 
                 val prefs = getSharedPreferences(
@@ -106,6 +117,7 @@ class LoginActivity : AppCompatActivity() {
                     MODE_PRIVATE
                 )
 
+                // Mengganti cache akun sebelumnya dengan identitas dan nama metadata dari akun yang baru login.
                 prefs.edit()
                     .clear()
                     .putBoolean("isLogin", true)
@@ -173,6 +185,7 @@ class LoginActivity : AppCompatActivity() {
     // REGISTRASI
     // ==============================
 
+    // Menampilkan formulir registrasi, memvalidasi data, dan mengirim nama serta profil sebagai metadata pendaftaran.
     private fun registerDialog() {
 
         val form = DialogFormPenggunaBinding.inflate(layoutInflater)
@@ -220,6 +233,7 @@ class LoginActivity : AppCompatActivity() {
 
             // Metadata untuk trigger Supabase
 
+            // Menyusun data pendaftaran; metadata nama, telepon, dan alamat disertakan untuk pengisian profil oleh server.
             val data = mapOf<String, Any?>(
                 "email" to email,
                 "password" to password,
@@ -236,6 +250,7 @@ class LoginActivity : AppCompatActivity() {
 
             form.btnSaveDialogPengguna.isEnabled = false
 
+            // Menjalankan pekerjaan asinkron sesuai umur layar agar pemuatan tidak memblokir interaksi pengguna.
             lifecycleScope.launch {
 
                 try {
@@ -248,6 +263,7 @@ class LoginActivity : AppCompatActivity() {
                     response.body()?.close()
                     response.errorBody()?.close()
 
+                    // Menutup registrasi yang berhasil dan mengarahkan pengguna untuk konfirmasi email bila diperlukan.
                     if (response.isSuccessful) {
 
                         dialog.dismiss()
@@ -290,6 +306,7 @@ class LoginActivity : AppCompatActivity() {
     // TOAST
     // ==============================
 
+    // Menampilkan pemberitahuan kepada pengguna melalui Toast.
     private fun message(value: String) {
         Toast.makeText(
             this,

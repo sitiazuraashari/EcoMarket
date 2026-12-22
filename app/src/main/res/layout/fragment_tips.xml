@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Mengatur susunan komponen secara vertikal. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -9,6 +10,7 @@
     tools:context=".TipsFragment">
 
     <!-- Custom Toolbar untuk Tips Belanja dengan warna Cokelat Kayu (#603814) & tombol back -->
+    <!-- Mengatur susunan komponen toolbar tips secara mendatar. -->
     <LinearLayout
         android:id="@+id/toolbarTips"
         android:layout_width="match_parent"
@@ -19,6 +21,7 @@
         android:orientation="horizontal"
         android:paddingHorizontal="16dp">
 
+        <!-- Menampilkan gambar atau ikon Kembali sebagai bagian dari informasi layar. -->
         <ImageView
             android:id="@+id/btnBackTips"
             android:layout_width="38dp"
@@ -30,6 +33,7 @@
             android:padding="8dp"
             android:src="@drawable/ic_arrow_back" />
 
+        <!-- Menampilkan teks Tips Belanja EcoMarket dengan ukuran dan warna yang ditetapkan. -->
         <TextView
             android:id="@+id/txtTipsTitle"
             android:layout_width="wrap_content"
@@ -44,6 +48,7 @@
     </LinearLayout>
 
     <!-- ListView untuk menampilkan daftar tips -->
+    <!-- Menampilkan pilihan tips atau artikel yang dapat dibuka. -->
     <ListView
         android:id="@+id/listViewTips"
         android:layout_width="match_parent"

@@ -1,5 +1,7 @@
 package com.example.azura_project.ui.shopping
 
+// Mengatur layar daftar/detail pesanan, notifikasi dalam aplikasi, serta ulasan dan reputasi penjual.
+
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -20,6 +22,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
+// Menampilkan pesanan pembelian atau penjualan dengan filter status dan pemuatan bertahap.
 class OrderListActivity : CommerceActivity() {
     override val heading = "Pesanan saya"
     private var selling = false
@@ -29,16 +32,19 @@ class OrderListActivity : CommerceActivity() {
     private val orders = mutableListOf<Order>()
     private var more = false
 
+    // Menyiapkan keadaan awal layar, tampilan, dan tindakan pengguna ketika komponen dibuat.
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         selling = savedInstanceState?.getBoolean("selling") ?: false
         selectedStatus = (savedInstanceState?.getInt("status") ?: 0).coerceIn(statuses.indices)
         controls()
     }
+    // Menyimpan pilihan layar ke Bundle agar dapat dipulihkan saat activity atau fragment dibuat ulang.
     override fun onSaveInstanceState(outState: Bundle) {
         outState.putBoolean("selling", selling); outState.putInt("status", selectedStatus)
         super.onSaveInstanceState(outState)
     }
+    // Menyusun pilihan tab atau filter dan memuat ulang data saat pilihan berubah.
     private fun controls() {
         subtitle(if (selling) "Kelola pesanan masuk dan pengiriman barangmu." else "Pantau pembelianmu sampai barang diterima.")
         tabs(listOf("Pembelian", "Penjualan"), if (selling) 1 else 0) {
@@ -58,7 +64,9 @@ class OrderListActivity : CommerceActivity() {
             if (index == selectedStatus) chip.post { screen.filterScroll.scrollTo(chip.left - dp(16), 0) }
         }
     }
+    // Memuat ulang data layar yang sedang ditampilkan.
     override fun reload() { if (!busy) fetch(false) }
+    // Mengambil 30 pesanan sesuai tab/status, menggabungkan halaman tanpa duplikasi, lalu memperbarui kartu.
     private fun fetch(append: Boolean): Unit = task {
         val page = repo.orders(selling, if (append) orders.size else 0, statuses[selectedStatus])
         if (!append) orders.clear()
@@ -66,6 +74,7 @@ class OrderListActivity : CommerceActivity() {
         more = page.size == 30
         render()
     }
+    // Menyusun kartu daftar pesanan, keterangan kosong, dan tombol muat data berikutnya.
     private fun render() {
         screen.content.removeAllViews()
         if (orders.isEmpty()) emptyState(
@@ -100,6 +109,7 @@ class OrderListActivity : CommerceActivity() {
     }
 }
 
+// Memberikan petunjuk tindakan berdasarkan status pesanan dan peran pembeli atau penjual.
 private fun statusHint(status: String, selling: Boolean) = when (status) {
     "menunggu_konfirmasi" -> if (selling) "Terima pesanan untuk mulai menyiapkan barang." else "Menunggu penjual menerima pesananmu."
     "diproses" -> if (selling) "Siapkan barang, lalu konfirmasi pengiriman." else "Penjual sedang menyiapkan barangmu."
@@ -109,13 +119,18 @@ private fun statusHint(status: String, selling: Boolean) = when (status) {
     else -> "Muat ulang untuk melihat perkembangan pesanan."
 }
 
+// Menampilkan informasi pesanan, riwayat status, dan aksi yang sesuai untuk akun aktif.
 class OrderDetailActivity : CommerceActivity() {
     override val heading = "Detail pesanan"
     private val orderId get() = intent.getStringExtra("order_id").orEmpty()
+    // Menyediakan konstanta atau fungsi bersama yang dapat diakses tanpa membuat objek kelas.
     companion object {
+        // Membuka detail pesanan dengan membawa ID pesanan.
         fun intent(context: Context, id: String) = Intent(context, OrderDetailActivity::class.java).putExtra("order_id", id)
     }
+    // Memuat ulang data layar yang sedang ditampilkan.
     override fun reload() = task { loadOrder() }
+    // Mengambil pesanan, riwayat, dan ulasan lalu menampilkan rincian serta tindakan yang tersedia bagi akun aktif.
     private suspend fun loadOrder() {
         val user = repo.userId()
         val order = repo.order(orderId)
@@ -185,6 +200,7 @@ class OrderDetailActivity : CommerceActivity() {
             divider()
             link("Lihat ulasan penjual  ›") { startActivity(SellerReviewsActivity.intent(this@OrderDetailActivity, order.sellerId)) }
         }
+        // Menampilkan tindakan sesuai peran dan status; server tetap memvalidasi perubahan saat tombol dijalankan.
         val actions = order.actions(user)
         if (actions.isNotEmpty() || (review == null && order.canReview(user))) {
             screen.bottomActions.visibility = View.VISIBLE
@@ -198,6 +214,7 @@ class OrderDetailActivity : CommerceActivity() {
             }
         }
     }
+    // Meminta konfirmasi perubahan status, menerima resi opsional, lalu mengirim perubahan ke server.
     private fun statusDialog(target: String) {
         if (busy) return
         val resi = if (target == "dikirim") input("Nomor resi (opsional)", 120) else null
@@ -217,6 +234,7 @@ class OrderDetailActivity : CommerceActivity() {
             loadOrder()
         } }.show()
     }
+    // Menampilkan isian bintang dan komentar, memvalidasi rating, lalu mengirim ulasan ke server.
     private fun reviewDialog() {
         if (busy) return
         var rating = 5
@@ -255,28 +273,37 @@ class OrderDetailActivity : CommerceActivity() {
     }
 }
 
+// Menampilkan kabar pesanan/ulasan dan memperbaruinya berkala ketika layar aktif.
 class NotificationsActivity : CommerceActivity() {
     override val heading = "Notifikasi"
     private var unread = false
     private val notes = mutableListOf<OrderNotification>()
+    // Menyiapkan keadaan awal layar, tampilan, dan tindakan pengguna ketika komponen dibuat.
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         unread = savedInstanceState?.getBoolean("unread") ?: false
         subtitle("Kabar terbaru tentang pesanan dan ulasanmu.")
         controls()
+        // Menjalankan pekerjaan asinkron sesuai umur layar agar pemuatan tidak memblokir interaksi pengguna.
         lifecycleScope.launch {
+            // Menjalankan pembaruan hanya selama layar berada pada keadaan lifecycle yang ditentukan.
             repeatOnLifecycle(Lifecycle.State.STARTED) {
+                // Memeriksa notifikasi setiap 15 detik ketika layar aktif dan daftar masih pada halaman awal.
                 while (isActive) { delay(15000); if (!busy && notes.size <= 30) reload() }
             }
         }
     }
+    // Menyimpan pilihan layar ke Bundle agar dapat dipulihkan saat activity atau fragment dibuat ulang.
     override fun onSaveInstanceState(outState: Bundle) { outState.putBoolean("unread", unread); super.onSaveInstanceState(outState) }
+    // Menyusun pilihan tab atau filter dan memuat ulang data saat pilihan berubah.
     private fun controls() {
         tabs(listOf("Semua", "Belum dibaca"), if (unread) 1 else 0) {
             unread = it == 1; notes.clear(); screen.content.removeAllViews(); controls(); reload()
         }
     }
+    // Memuat ulang data layar yang sedang ditampilkan.
     override fun reload() = fetch(false)
+    // Mengambil notifikasi sesuai filter baca, menggabungkan hasil, dan membuat baris yang membuka pesanan terkait.
     private fun fetch(append: Boolean): Unit = task {
         val page = repo.notifications(unread, if (append) notes.size else 0)
         if (!append && notes == page && screen.content.childCount > 0) return@task
@@ -309,6 +336,7 @@ class NotificationsActivity : CommerceActivity() {
             item.isClickable = true; item.isFocusable = true
             item.setOnClickListener {
                 task {
+                    // Menandai notifikasi dibaca sebelum membuka detail pesanan yang dirujuk.
                     repo.markRead(note.id)
                     startActivity(OrderDetailActivity.intent(this@NotificationsActivity, note.orderId))
                 }
@@ -318,19 +346,26 @@ class NotificationsActivity : CommerceActivity() {
     }
 }
 
+// Menampilkan ringkasan reputasi dan ulasan pembeli untuk penjual terpilih.
 class SellerReviewsActivity : CommerceActivity() {
     override val heading = "Ulasan penjual"
     private val seller get() = intent.getStringExtra("seller_id").orEmpty()
     private val reviews = mutableListOf<BuyerReview>()
+    // Menyediakan konstanta atau fungsi bersama yang dapat diakses tanpa membuat objek kelas.
     companion object {
+        // Membuka layar ulasan dengan membawa ID penjual.
         fun intent(context: Context, id: String) = Intent(context, SellerReviewsActivity::class.java).putExtra("seller_id", id)
     }
+    // Menyiapkan keadaan awal layar, tampilan, dan tindakan pengguna ketika komponen dibuat.
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         subtitle("Penilaian dari pembeli yang sudah menerima barang.")
     }
+    // Memuat ulang data layar yang sedang ditampilkan.
     override fun reload() = fetch(false)
+    // Mengambil reputasi serta ulasan penjual, menampilkan rating rata-rata, dan menyediakan halaman ulasan berikutnya.
     private fun fetch(append: Boolean): Unit = task {
+        // Mengambil agregat rating dari server, terpisah dari halaman daftar komentar pembeli.
         val reputation = repo.reputation(seller)
         val page = repo.reviews(seller, if (append) reviews.size else 0)
         if (!append) reviews.clear()

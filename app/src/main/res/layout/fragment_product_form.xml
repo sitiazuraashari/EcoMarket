@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Membuat isi bagian dapat digulir ketika lebih panjang atau lebar dari layar. -->
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -6,46 +7,55 @@
     android:background="#F7FAF6"
     android:fillViewport="true">
 
+    <!-- Mengatur susunan komponen secara vertikal. -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="24dp">
 
+        <!-- Menampilkan teks Nama Barang dengan ukuran dan warna yang ditetapkan. -->
         <TextView
             style="@style/FormLabel"
             android:text="Nama Barang" />
 
+        <!-- Menerima isian pengguna Masukkan nama barang untuk dibaca dan divalidasi oleh kode Kotlin. -->
         <EditText
             android:id="@+id/editNamaBarang"
             style="@style/FormInput"
             android:hint="Masukkan nama barang"
             android:inputType="textCapSentences" />
 
+        <!-- Menampilkan teks Kategori dengan ukuran dan warna yang ditetapkan. -->
         <TextView
             style="@style/FormLabel"
             android:text="Kategori" />
 
+        <!-- Menerima isian pengguna Contoh: Elektronik, Fashion untuk dibaca dan divalidasi oleh kode Kotlin. -->
         <EditText
             android:id="@+id/editKategori"
             style="@style/FormInput"
             android:hint="Contoh: Elektronik, Fashion"
             android:inputType="textCapWords" />
 
+        <!-- Menampilkan teks Harga (Rp) dengan ukuran dan warna yang ditetapkan. -->
         <TextView
             style="@style/FormLabel"
             android:text="Harga (Rp)" />
 
+        <!-- Menerima isian pengguna Masukkan harga barang untuk dibaca dan divalidasi oleh kode Kotlin. -->
         <EditText
             android:id="@+id/editHarga"
             style="@style/FormInput"
             android:hint="Masukkan harga barang"
             android:inputType="numberDecimal" />
 
+        <!-- Menampilkan teks Foto Produk dengan ukuran dan warna yang ditetapkan. -->
         <TextView
             style="@style/FormLabel"
             android:text="Foto Produk" />
 
+        <!-- Menampilkan gambar atau ikon Preview foto produk sebagai bagian dari informasi layar. -->
         <ImageView
             android:id="@+id/imgPreviewBarang"
             android:layout_width="match_parent"
@@ -56,6 +66,7 @@
             android:src="@drawable/tas"
             android:contentDescription="Preview foto produk" />
 
+        <!-- Menyediakan tombol Pilih Foto dari Galeri; tindakan saat ditekan dihubungkan pada kode Kotlin. -->
         <Button
             android:id="@+id/btnPilihGambar"
             android:layout_width="match_parent"
@@ -66,20 +77,24 @@
             android:textAllCaps="false"
             android:textColor="#FFFFFF" />
 
+        <!-- Menampilkan teks Kondisi Barang dengan ukuran dan warna yang ditetapkan. -->
         <TextView
             style="@style/FormLabel"
             android:text="Kondisi Barang" />
 
+        <!-- Menerima isian pengguna Contoh: Baru / Bekas untuk dibaca dan divalidasi oleh kode Kotlin. -->
         <EditText
             android:id="@+id/editKondisi"
             style="@style/FormInput"
             android:hint="Contoh: Baru / Bekas"
             android:inputType="textCapWords" />
 
+        <!-- Menampilkan teks Deskripsi Barang dengan ukuran dan warna yang ditetapkan. -->
         <TextView
             style="@style/FormLabel"
             android:text="Deskripsi Barang" />
 
+        <!-- Menerima isian pengguna Tuliskan detail barang... untuk dibaca dan divalidasi oleh kode Kotlin. -->
         <EditText
             android:id="@+id/editDeskripsi"
             style="@style/FormInput"
@@ -89,16 +104,19 @@
             android:inputType="textMultiLine"
             android:minLines="3" />
 
+        <!-- Menampilkan teks Status Barang dengan ukuran dan warna yang ditetapkan. -->
         <TextView
             style="@style/FormLabel"
             android:text="Status Barang" />
 
+        <!-- Menerima isian pengguna Contoh: Tersedia untuk dibaca dan divalidasi oleh kode Kotlin. -->
         <EditText
             android:id="@+id/editStatus"
             style="@style/FormInput"
             android:hint="Contoh: Tersedia"
             android:inputType="textCapWords" />
 
+        <!-- Menyediakan tombol Simpan Barang; tindakan saat ditekan dihubungkan pada kode Kotlin. -->
         <Button
             android:id="@+id/btnSimpanBarang"
             android:layout_width="match_parent"

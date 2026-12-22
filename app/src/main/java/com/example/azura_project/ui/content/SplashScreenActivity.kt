@@ -1,5 +1,7 @@
 package com.example.azura_project.ui.content
 
+// Menampilkan pembuka aplikasi lalu menentukan tujuan berdasarkan validitas sesi login.
+
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
@@ -20,6 +22,7 @@ import kotlinx.coroutines.withContext
 
 class SplashScreenActivity : AppCompatActivity() {
 
+    // Menyiapkan keadaan awal layar, tampilan, dan tindakan pengguna ketika komponen dibuat.
     override fun onCreate(savedInstanceState: Bundle?) {
 
         super.onCreate(savedInstanceState)
@@ -28,6 +31,7 @@ class SplashScreenActivity : AppCompatActivity() {
 
         setContentView(R.layout.activity_splash_screen)
 
+        // Menyesuaikan jarak isi layar terhadap bilah sistem agar komponen tidak tertutup.
         ViewCompat.setOnApplyWindowInsetsListener(
             findViewById(R.id.main)
         ) { v, insets ->
@@ -46,8 +50,10 @@ class SplashScreenActivity : AppCompatActivity() {
             insets
         }
 
+        // Menjalankan pekerjaan asinkron sesuai umur layar agar pemuatan tidak memblokir interaksi pengguna.
         lifecycleScope.launch {
 
+            // Memberi waktu dua detik untuk menampilkan pembuka sebelum memeriksa sesi.
             delay(2000)
 
             checkSession()
@@ -58,6 +64,7 @@ class SplashScreenActivity : AppCompatActivity() {
     // CHECK LOGIN SESSION
     // ==============================
 
+    // Memeriksa sesi lalu memilih beranda, login, atau tutorial; penanda login saja tidak dianggap sebagai sesi sah.
     private suspend fun checkSession() {
 
         val prefs = getSharedPreferences(
@@ -72,6 +79,7 @@ class SplashScreenActivity : AppCompatActivity() {
 
         try {
 
+            // Memindahkan operasi berkas atau database ke thread IO agar thread tampilan tetap responsif.
             val session = withContext(Dispatchers.IO) {
 
                 RetrofitClient.init(applicationContext)
@@ -79,6 +87,7 @@ class SplashScreenActivity : AppCompatActivity() {
                 RetrofitClient.getValidSession()
             }
 
+            // Memilih beranda untuk sesi sah, login untuk sesi yang hilang, atau tutorial untuk pengguna baru.
             val targetActivity = when {
 
                 session != null &&
@@ -130,6 +139,7 @@ class SplashScreenActivity : AppCompatActivity() {
     // HANDLE CONNECTION ERROR
     // ==============================
 
+    // Menampilkan pilihan mencoba pemeriksaan sesi lagi atau keluar ketika koneksi bermasalah.
     private fun showConnectionError() {
 
         if (isFinishing || isDestroyed) return
@@ -145,6 +155,7 @@ class SplashScreenActivity : AppCompatActivity() {
 
             .setPositiveButton("Coba Lagi") { _, _ ->
 
+                // Menjalankan pekerjaan asinkron sesuai umur layar agar pemuatan tidak memblokir interaksi pengguna.
                 lifecycleScope.launch {
 
                     checkSession()

@@ -1,5 +1,7 @@
 package com.example.azura_project.data.model
 
+// Memetakan kolom barang dari JSON Supabase ke properti Kotlin untuk katalog dan detail produk.
+
 import com.google.gson.annotations.SerializedName
 
 data class Barang(

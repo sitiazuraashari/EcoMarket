@@ -1,5 +1,7 @@
 package com.example.azura_project.data.api
 
+// Mendefinisikan alamat API percakapan dan pesan yang dipanggil Retrofit ke Supabase.
+
 import com.example.azura_project.data.model.Percakapan
 import com.example.azura_project.data.model.Pesan
 import retrofit2.Response
@@ -10,6 +12,7 @@ interface ChatApiService {
     // MEMBUKA ATAU MEMBUAT PERCAKAPAN
     @Headers("Content-Profile: mobile")
     @POST("rpc/buka_percakapan")
+    // Meminta server membuka atau mendapatkan percakapan untuk barang tertentu.
     suspend fun bukaPercakapan(
         @Header("Authorization") authorization: String,
         @Body data: Map<String, Long>
@@ -18,6 +21,7 @@ interface ChatApiService {
     // DAFTAR PERCAKAPAN PENGGUNA
     @Headers("Accept-Profile: mobile")
     @GET("rpc/daftar_percakapan")
+    // Mengambil daftar percakapan yang dapat diakses oleh akun login.
     suspend fun getPercakapan(
         @Header("Authorization") authorization: String
     ): Response<List<Percakapan>>
@@ -25,6 +29,7 @@ interface ChatApiService {
     // AMBIL PESAN BERDASARKAN PERCAKAPAN
     @Headers("Accept-Profile: mobile")
     @GET("pesan")
+    // Mengambil pesan dalam percakapan yang dipilih.
     suspend fun getPesan(
         @Header("Authorization") authorization: String,
         @Query("percakapan_id") percakapanId: String,
@@ -38,6 +43,7 @@ interface ChatApiService {
         "Prefer: return=representation"
     )
     @POST("pesan")
+    // Mengirim isi pesan untuk percakapan tertentu ke server.
     suspend fun kirimPesan(
         @Header("Authorization") authorization: String,
         @Body data: Map<String, String>
@@ -46,6 +52,7 @@ interface ChatApiService {
     // TANDAI PESAN SUDAH DIBACA
     @Headers("Content-Profile: mobile")
     @POST("rpc/tandai_pesan_dibaca")
+    // Meminta server menandai pesan pada percakapan sebagai telah dibaca.
     suspend fun tandaiDibaca(
         @Header("Authorization") authorization: String,
         @Body data: Map<String, String>

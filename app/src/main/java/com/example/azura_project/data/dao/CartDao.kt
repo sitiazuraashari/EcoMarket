@@ -1,5 +1,7 @@
 package com.example.azura_project.data.dao
 
+// Menyediakan operasi Room untuk membaca, menambah tanpa duplikat, dan menghapus keranjang lokal.
+
 import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
@@ -11,6 +13,7 @@ import com.example.azura_project.data.entity.CartEntity
 abstract class CartDao {
 
     @Query("SELECT * FROM cart_items ORDER BY createdAt DESC")
+    // Membaca semua barang keranjang lokal dengan urutan penambahan terbaru.
     abstract suspend fun getAllCartItems(): List<CartEntity>
 
     // CEK APAKAH BARANG SUDAH ADA DI KERANJANG
@@ -26,6 +29,7 @@ abstract class CartDao {
                 )
         )
     """)
+    // Memeriksa keberadaan produk di keranjang; memakai ID produk atau kecocokan nama untuk data lama.
     abstract suspend fun isInCart(
         productId: Long?,
         productName: String
@@ -34,6 +38,7 @@ abstract class CartDao {
     // INSERT DATA INTERNAL
 
     @Insert
+    // Menyisipkan satu baris keranjang melalui Room dan mengembalikan ID hasil penyimpanan.
     protected abstract suspend fun insertCartItemInternal(
         item: CartEntity
     ): Long
@@ -41,6 +46,7 @@ abstract class CartDao {
     // TAMBAH BARANG TANPA DUPLIKAT
 
     @Transaction
+    // Memeriksa duplikasi lalu menambah produk ke keranjang dalam satu transaksi Room.
     open suspend fun insertCartItem(
         item: CartEntity
     ): Boolean {
@@ -67,6 +73,7 @@ abstract class CartDao {
     // HAPUS SATU BARANG
 
     @Delete
+    // Menghapus barang yang dipilih dari keranjang lokal.
     abstract suspend fun deleteCartItem(
         item: CartEntity
     )
@@ -74,11 +81,13 @@ abstract class CartDao {
     // KOSONGKAN KERANJANG
 
     @Query("DELETE FROM cart_items")
+    // Menghapus seluruh isi keranjang lokal.
     abstract suspend fun clearCart()
 
     // HAPUS BERDASARKAN ID PRODUK
 
     @Query("DELETE FROM cart_items WHERE productId = :productId")
+    // Menghapus baris keranjang yang terhubung dengan ID produk tertentu.
     abstract suspend fun deleteByProductId(
         productId: Long
     )

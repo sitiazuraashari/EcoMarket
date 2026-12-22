@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Mengatur susunan komponen main sesuai posisi dan jarak dalam wadah ini. -->
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -9,6 +10,7 @@
     android:background="#234E1D"
     tools:context=".tutorial.TutorialMessageActivity">
 
+    <!-- Menampung tiga halaman pengenalan aplikasi yang dapat digeser. -->
     <androidx.viewpager2.widget.ViewPager2
         android:id="@+id/tutorialMessageViewPager"
         android:layout_width="match_parent"
@@ -17,6 +19,7 @@
         app:layout_constraintTop_toTopOf="parent" />
 
     <!-- ViewPager Dots Indicator -->
+    <!-- Menampilkan titik penanda halaman tutorial yang sedang aktif. -->
     <com.tbuonomo.viewpagerdotsindicator.DotsIndicator
         android:id="@+id/dot_indicator"
         android:layout_width="wrap_content"
@@ -31,6 +34,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
+    <!-- Mengatur susunan komponen bottom action secara mendatar. -->
     <LinearLayout
         android:id="@+id/layoutBottomAction"
         android:layout_width="match_parent"
@@ -41,6 +45,7 @@
         android:paddingBottom="24dp"
         app:layout_constraintBottom_toBottomOf="parent">
 
+        <!-- Menyediakan tombol Lewati; tindakan saat ditekan dihubungkan pada kode Kotlin. -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSkipTutorial"
             style="@style/Widget.MaterialComponents.Button.TextButton"
@@ -52,11 +57,13 @@
             android:textColor="#E0E0E0"
             android:textSize="14sp" />
 
+        <!-- Menambahkan elemen visual pemisah atau ruang sesuai ukuran dan latarnya. -->
         <View
             android:layout_width="0dp"
             android:layout_height="1dp"
             android:layout_weight="1" />
 
+        <!-- Menyediakan tombol Lanjut; tindakan saat ditekan dihubungkan pada kode Kotlin. -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnNextTutorial"
             android:layout_width="wrap_content"

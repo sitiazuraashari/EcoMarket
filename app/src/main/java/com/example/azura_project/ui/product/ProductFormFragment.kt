@@ -1,5 +1,7 @@
 package com.example.azura_project.ui.product
 
+// Mengatur formulir tambah atau edit barang, validasi isian, pemilihan foto, dan penyimpanan ke Supabase.
+
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -41,6 +43,7 @@ class ProductFormFragment : Fragment() {
     val isEdit: Boolean
         get() = arguments?.getString(ARG_BARANG) != null
 
+    // Menyediakan konstanta atau fungsi bersama yang dapat diakses tanpa membuat objek kelas.
     companion object {
 
         private const val ARG_BARANG = "arg_barang"
@@ -48,6 +51,7 @@ class ProductFormFragment : Fragment() {
 
         private const val MAX_IMAGE_SIZE = 5 * 1024 * 1024
 
+        // Membuat fragment beserta argumen yang diperlukan untuk menampilkan atau mengedit data.
         fun newInstance(
             barang: Barang? = null,
             category: String = ""
@@ -71,6 +75,7 @@ class ProductFormFragment : Fragment() {
     // PILIH FOTO DARI GALERI
     // ==============================
 
+    // Menerima hasil pemilihan foto dan menyimpan URI untuk pratinjau atau unggahan.
     private val imagePicker = registerForActivityResult(
         ActivityResultContracts.OpenDocument()
     ) { uri ->
@@ -97,6 +102,7 @@ class ProductFormFragment : Fragment() {
         }
     }
 
+    // Menyiapkan keadaan awal layar, tampilan, dan tindakan pengguna ketika komponen dibuat.
     override fun onCreate(savedInstanceState: Bundle?) {
 
         super.onCreate(savedInstanceState)
@@ -114,6 +120,7 @@ class ProductFormFragment : Fragment() {
             ?.getString("uploaded_image_url")
     }
 
+    // Membentuk tampilan fragment dari layout XML agar dapat ditampilkan oleh activity.
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -129,6 +136,7 @@ class ProductFormFragment : Fragment() {
         return binding.root
     }
 
+    // Menghubungkan komponen tampilan dengan data dan tindakan setelah view fragment tersedia.
     override fun onViewCreated(
         view: View,
         savedInstanceState: Bundle?
@@ -154,6 +162,7 @@ class ProductFormFragment : Fragment() {
             }
         }
 
+        // Saat ditekan: memvalidasi formulir dan pemilik, mengunggah foto bila dipilih, lalu membuat atau memperbarui barang di Supabase.
         binding.btnSimpanBarang.setOnClickListener {
 
             saveBarang()
@@ -164,6 +173,7 @@ class ProductFormFragment : Fragment() {
     // SETUP FORM
     // ==============================
 
+    // Mengisi formulir dari barang yang diedit atau nilai awal saat menambah barang.
     private fun setupForm() {
 
         val item = barang
@@ -213,6 +223,7 @@ class ProductFormFragment : Fragment() {
     // PREVIEW FOTO
     // ==============================
 
+    // Menampilkan pratinjau foto dengan Glide dan gambar pengganti bila foto tidak tersedia.
     private fun showImage(image: Any?) {
 
         val b = _binding ?: return
@@ -232,10 +243,12 @@ class ProductFormFragment : Fragment() {
     // SIMPAN BARANG
     // ==============================
 
+    // Memvalidasi formulir dan pemilik, mengunggah foto bila dipilih, lalu membuat atau memperbarui barang di Supabase.
     private fun saveBarang() {
 
         val b = _binding ?: return
 
+        // Mengambil isian barang dan mengubah harga dari teks menjadi angka untuk divalidasi.
         val nama =
             b.editNamaBarang.text.toString().trim()
 
@@ -256,6 +269,7 @@ class ProductFormFragment : Fragment() {
 
         // VALIDASI FORM
 
+        // Memeriksa isian wajib dan harga positif sebelum mulai mengunggah atau menyimpan barang.
         if (nama.isBlank()) {
 
             b.editNamaBarang.error =
@@ -302,6 +316,7 @@ class ProductFormFragment : Fragment() {
 
         b.btnSimpanBarang.text = "Menyimpan..."
 
+        // Menjalankan pekerjaan asinkron sesuai umur layar agar pemuatan tidak memblokir interaksi pengguna.
         viewLifecycleOwner.lifecycleScope.launch {
 
             try {
@@ -328,6 +343,7 @@ class ProductFormFragment : Fragment() {
 
                 // VALIDASI PEMILIK BARANG
 
+                // Membatasi perubahan barang hanya untuk akun penjual yang tercatat.
                 if (isEdit && barang?.penjualId != userId) {
 
                     throw IllegalStateException(
@@ -386,6 +402,7 @@ class ProductFormFragment : Fragment() {
 
                 // SIMPAN KE SUPABASE
 
+                // Memilih API pembaruan untuk barang lama atau penyisipan untuk barang baru.
                 val response = if (isEdit) {
 
                     RetrofitClient.instance.updateBarang(
@@ -446,6 +463,7 @@ class ProductFormFragment : Fragment() {
 
             } finally {
 
+                // Memulihkan tombol hanya jika hasil pekerjaan masih ditujukan ke view yang sama.
                 if (_binding === b) {
 
                     b.btnSimpanBarang.isEnabled = true
@@ -469,6 +487,7 @@ class ProductFormFragment : Fragment() {
     // UPLOAD FOTO KE SUPABASE
     // ==============================
 
+    // Memeriksa jenis dan ukuran foto, mengunggahnya ke Storage pada folder akun, lalu mengembalikan URL gambar.
     private suspend fun uploadImage(
         uri: Uri,
         userId: String,
@@ -478,6 +497,7 @@ class ProductFormFragment : Fragment() {
         val resolver = requireContext()
             .applicationContext.contentResolver
 
+        // Memindahkan operasi berkas atau database ke thread IO agar thread tampilan tetap responsif.
         val (mimeType, bytes) = withContext(Dispatchers.IO) {
 
             val mime = resolver.getType(uri)
@@ -485,6 +505,7 @@ class ProductFormFragment : Fragment() {
                     "Jenis file tidak diketahui"
                 )
 
+            // Menolak berkas yang jenis MIME-nya bukan gambar.
             if (!mime.startsWith("image/")) {
 
                 throw IllegalStateException(
@@ -499,6 +520,7 @@ class ProductFormFragment : Fragment() {
 
                     val buffer = ByteArray(8192)
 
+                    // Membaca berkas bertahap dengan batas ukuran agar foto terlalu besar tidak dimuat seluruhnya.
                     while (true) {
 
                         val count = input.read(buffer)
@@ -585,6 +607,7 @@ class ProductFormFragment : Fragment() {
     // DETAIL ERROR SUPABASE
     // ==============================
 
+    // Mengambil kode dan pesan dari respons error Supabase untuk ditampilkan dalam dialog.
     private fun formatApiError(
         title: String,
         statusCode: Int,
@@ -652,6 +675,7 @@ class ProductFormFragment : Fragment() {
     // DIALOG ERROR
     // ==============================
 
+    // Menampilkan dialog error selama tampilan fragment masih tersedia.
     private fun tampilkanError(message: String) {
 
         val ctx = context ?: return
@@ -669,6 +693,7 @@ class ProductFormFragment : Fragment() {
             .show()
     }
 
+    // Menampilkan pesan singkat jika context fragment atau activity masih tersedia.
     private fun pesan(message: String) {
 
         context?.let {
@@ -681,6 +706,7 @@ class ProductFormFragment : Fragment() {
         }
     }
 
+    // Menyimpan pilihan layar ke Bundle agar dapat dipulihkan saat activity atau fragment dibuat ulang.
     override fun onSaveInstanceState(outState: Bundle) {
 
         super.onSaveInstanceState(outState)
@@ -696,6 +722,7 @@ class ProductFormFragment : Fragment() {
         )
     }
 
+    // Melepas referensi view dan pekerjaan terkait agar fragment tidak memakai tampilan yang sudah dihancurkan.
     override fun onDestroyView() {
 
         _binding = null

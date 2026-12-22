@@ -1,5 +1,7 @@
 package com.example.azura_project.ui.main
 
+// Menjadi wadah utama fragment serta mengatur toolbar dan navigasi bagian aplikasi.
+
 import com.example.azura_project.ui.user.LoginActivity
 import com.example.azura_project.ui.shopping.CartActivity
 import com.example.azura_project.ui.shopping.FavoritFragment
@@ -29,6 +31,7 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
 
+    // Menyiapkan keadaan awal layar, tampilan, dan tindakan pengguna ketika komponen dibuat.
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         RetrofitClient.init(this)
@@ -42,6 +45,7 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        // Menyesuaikan jarak isi layar terhadap bilah sistem agar komponen tidak tertutup.
         ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(
@@ -79,7 +83,9 @@ class MainActivity : AppCompatActivity() {
 
         // Setup Live Search & Action Search
         binding.editToolbarSearch.addTextChangedListener(object : TextWatcher {
+            // Callback wajib TextWatcher; tidak melakukan tindakan sebelum teks berubah.
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            // Meneruskan kata pencarian terbaru untuk memperbarui daftar produk.
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
                 val query = s?.toString()?.trim().orEmpty()
                 val currentFragment = supportFragmentManager.findFragmentById(R.id.fragment_container)
@@ -87,6 +93,7 @@ class MainActivity : AppCompatActivity() {
                     currentFragment.filterProducts(query)
                 }
             }
+            // Callback wajib TextWatcher; tidak melakukan tindakan tambahan setelah teks berubah.
             override fun afterTextChanged(s: Editable?) {}
         })
 
@@ -112,6 +119,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         // Setup Bottom Navigation Listener
+        // Menghubungkan pilihan navigasi bawah dengan fragment tujuan.
         binding.bottomNavigation.setOnItemSelectedListener { menuItem ->
             when (menuItem.itemId) {
                 R.id.nav_home -> {
@@ -132,10 +140,12 @@ class MainActivity : AppCompatActivity() {
     }
 
     // Helper untuk menampilkan atau menyembunyikan Main Toolbar
+    // Mengatur apakah toolbar utama ditampilkan pada halaman yang sedang terbuka.
     fun showMainToolbar(show: Boolean) {
         binding.toolbar.visibility = if (show) View.VISIBLE else View.GONE
     }
 
+    // Mengganti fragment dalam wadah utama dan menyesuaikan navigasi layar.
     private fun replaceFragment(fragment: Fragment, addToBackStack: Boolean = false) {
         val transaction = supportFragmentManager.beginTransaction()
             .replace(R.id.fragment_container, fragment)
@@ -145,6 +155,7 @@ class MainActivity : AppCompatActivity() {
         transaction.commit()
     }
 
+    // Meminta konfirmasi sebelum menghapus sesi dan mengarahkan pengguna ke login.
     private fun showLogoutDialog() {
         AlertDialog.Builder(this)
             .setTitle("Logout")

@@ -1,5 +1,7 @@
 package com.example.azura_project.ui.shopping
 
+// Mengisi baris riwayat checkout lokal dengan data penerima, barang, harga, dan waktu.
+
 
 
 import android.view.LayoutInflater
@@ -16,9 +18,11 @@ class HistoryAdapter(
     private val onDeleteClick: (CheckoutEntity) -> Unit
 ) : RecyclerView.Adapter<HistoryAdapter.HistoryViewHolder>() {
 
+    // Menyimpan referensi view satu item agar adapter dapat mengisi ulang tampilannya.
     inner class HistoryViewHolder(val binding: ItemHistoryBinding) :
         RecyclerView.ViewHolder(binding.root)
 
+    // Membuat tampilan satu item daftar dan menyimpan referensinya dalam ViewHolder.
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): HistoryViewHolder {
         val binding = ItemHistoryBinding.inflate(
             LayoutInflater.from(parent.context),
@@ -28,6 +32,7 @@ class HistoryAdapter(
         return HistoryViewHolder(binding)
     }
 
+    // Mengisi tampilan item pada posisi ini dengan data dan menghubungkan tindakan pada item.
     override fun onBindViewHolder(holder: HistoryViewHolder, position: Int) {
         val item = historyList[position]
         with(holder.binding) {
@@ -46,8 +51,10 @@ class HistoryAdapter(
         }
     }
 
+    // Memberi tahu adapter jumlah item yang tersedia untuk ditampilkan.
     override fun getItemCount(): Int = historyList.size
 
+    // Mengganti data adapter dan meminta daftar memperbarui item yang terlihat.
     fun updateData(newList: List<CheckoutEntity>) {
         historyList = newList
         notifyDataSetChanged()

@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Mengatur susunan komponen main secara vertikal. -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -9,6 +10,7 @@
     android:background="#F2F5F0">
 
     <!-- TOOLBAR CHAT -->
+    <!-- Mengatur susunan komponen secara mendatar. -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="72dp"
@@ -18,6 +20,7 @@
         android:paddingHorizontal="16dp"
         android:elevation="4dp">
 
+        <!-- Menampilkan gambar atau ikon Kembali sebagai bagian dari informasi layar. -->
         <ImageView
             android:id="@+id/btnBackChat"
             android:layout_width="38dp"
@@ -29,6 +32,7 @@
             android:clickable="true"
             android:focusable="true" />
 
+        <!-- Menampilkan gambar atau ikon Foto pengguna sebagai bagian dari informasi layar. -->
         <ImageView
             android:layout_width="44dp"
             android:layout_height="44dp"
@@ -37,6 +41,7 @@
             android:scaleType="centerCrop"
             android:contentDescription="Foto pengguna" />
 
+        <!-- Mengatur susunan komponen secara vertikal. -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -44,6 +49,7 @@
             android:layout_marginStart="12dp"
             android:orientation="vertical">
 
+            <!-- Menampilkan nama lawan percakapan. -->
             <TextView
                 android:id="@+id/txtChatName"
                 android:layout_width="match_parent"
@@ -55,6 +61,7 @@
                 android:maxLines="1"
                 android:ellipsize="end" />
 
+            <!-- Menampilkan nama barang yang dibahas dalam chat. -->
             <TextView
                 android:id="@+id/txtChatProduct"
                 android:layout_width="match_parent"
@@ -68,6 +75,7 @@
 
     </LinearLayout>
 
+    <!-- Menampilkan keadaan pemuatan atau kegagalan chat. -->
     <TextView
         android:id="@+id/txtChatStatus"
         android:layout_width="match_parent"
@@ -79,6 +87,7 @@
         android:textSize="12sp" />
 
     <!-- DAFTAR PESAN -->
+    <!-- Menampilkan gelembung pesan melalui ChatAdapter. -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvChat"
         android:layout_width="match_parent"
@@ -88,6 +97,7 @@
         android:clipToPadding="false" />
 
     <!-- INPUT PESAN -->
+    <!-- Mengatur susunan komponen secara mendatar. -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -97,6 +107,7 @@
         android:padding="12dp"
         android:elevation="4dp">
 
+        <!-- Menerima isian pengguna Tulis pesan... untuk dibaca dan divalidasi oleh kode Kotlin. -->
         <EditText
             android:id="@+id/editChatMessage"
             android:layout_width="0dp"
@@ -110,6 +121,7 @@
             android:textSize="14sp"
             android:padding="12dp" />
 
+        <!-- Menyediakan tombol Kirim; tindakan saat ditekan dihubungkan pada kode Kotlin. -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSendMessage"
             android:layout_width="wrap_content"

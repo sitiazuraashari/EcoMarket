@@ -1,5 +1,7 @@
 package com.example.azura_project.ui.shopping
 
+// Menampilkan dan menghapus riwayat checkout lokal lama dari database Room.
+
 
 
 import android.os.Bundle
@@ -24,6 +26,7 @@ class HistoryActivity : AppCompatActivity() {
     private lateinit var binding: ActivityHistoryBinding
     private lateinit var historyAdapter: HistoryAdapter
 
+    // Menyiapkan keadaan awal layar, tampilan, dan tindakan pengguna ketika komponen dibuat.
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -31,6 +34,7 @@ class HistoryActivity : AppCompatActivity() {
         binding = ActivityHistoryBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        // Menyesuaikan jarak isi layar terhadap bilah sistem agar komponen tidak tertutup.
         ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(
@@ -42,6 +46,7 @@ class HistoryActivity : AppCompatActivity() {
             insets
         }
 
+        // Menghubungkan tombol kembali dengan navigasi ke tampilan sebelumnya.
         binding.btnBackHistory.setOnClickListener {
             finish()
         }
@@ -49,11 +54,13 @@ class HistoryActivity : AppCompatActivity() {
         setupRecyclerView()
     }
 
+    // Menyegarkan tampilan atau data yang diperlukan ketika pengguna kembali ke layar ini.
     override fun onResume() {
         super.onResume()
         loadHistoryData()
     }
 
+    // Memasang pengatur susunan dan adapter agar daftar dapat menampilkan data serta menangani aksi item.
     private fun setupRecyclerView() {
         historyAdapter = HistoryAdapter(emptyList()) { checkout ->
             showDeleteConfirmationDialog(checkout)
@@ -65,6 +72,7 @@ class HistoryActivity : AppCompatActivity() {
         }
     }
 
+    // Membaca riwayat checkout lokal dan memperbarui daftar serta tampilan kosong.
     private fun loadHistoryData() {
         lifecycleScope.launch(Dispatchers.IO) {
             val list = AppDatabase.getInstance(applicationContext)
@@ -84,6 +92,7 @@ class HistoryActivity : AppCompatActivity() {
         }
     }
 
+    // Meminta persetujuan pengguna sebelum menghapus catatan riwayat lokal.
     private fun showDeleteConfirmationDialog(checkout: CheckoutEntity) {
         AlertDialog.Builder(this)
             .setTitle("Hapus Riwayat")
@@ -95,6 +104,7 @@ class HistoryActivity : AppCompatActivity() {
             .show()
     }
 
+    // Menghapus catatan riwayat terpilih dari Room lalu memuat ulang daftar.
     private fun deleteHistoryItem(checkout: CheckoutEntity) {
         lifecycleScope.launch(Dispatchers.IO) {
             AppDatabase.getInstance(applicationContext)

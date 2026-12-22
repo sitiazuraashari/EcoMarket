@@ -1,5 +1,7 @@
 package com.example.azura_project.data.model
 
+// Memetakan profil pengguna Supabase, termasuk penghubung profil dengan akun Auth.
+
 import com.google.gson.annotations.SerializedName
 
 data class Pengguna(

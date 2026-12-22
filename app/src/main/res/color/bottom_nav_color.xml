@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Memilih tampilan atau warna resource berdasarkan keadaan komponen. -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Memilih warna ikon atau teks ketika menu navigasi sedang aktif. -->
     <item android:color="#2E7D32" android:state_checked="true" />
+    <!-- Memilih warna ikon atau teks untuk keadaan navigasi lainnya. -->
     <item android:color="#777777" android:state_checked="false" />
 </selector>

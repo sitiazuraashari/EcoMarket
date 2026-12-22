@@ -1,18 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Mendefinisikan pilihan yang tersedia pada menu navigasi aplikasi. -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
+    <!-- Menyediakan pilihan menu Notifikasi dengan ID yang ditangani oleh kode navigasi. -->
     <item android:id="@+id/action_notifications" android:icon="@drawable/ic_notifications"
         android:title="Notifikasi" app:showAsAction="ifRoom" />
+    <!-- Menyediakan pilihan menu Pesan dengan ID yang ditangani oleh kode navigasi. -->
     <item
         android:id="@+id/action_message"
         android:icon="@drawable/ic_message"
         android:title="Pesan"
         app:showAsAction="always" />
+    <!-- Menyediakan pilihan menu Keranjang dengan ID yang ditangani oleh kode navigasi. -->
     <item
         android:id="@+id/action_cart"
         android:icon="@drawable/ic_cart"
         android:title="Keranjang"
         app:showAsAction="always" />
+    <!-- Menyediakan pilihan menu Logout dengan ID yang ditangani oleh kode navigasi. -->
     <item
         android:id="@+id/action_logout"
         android:icon="@drawable/ic_nav_logout"

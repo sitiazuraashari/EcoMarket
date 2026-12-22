@@ -1,5 +1,7 @@
 package com.example.azura_project.data.api
 
+// Mengatur koneksi HTTP Supabase, sesi login, pembaruan token, dan penyimpanan sesi terenkripsi di perangkat.
+
 import android.content.Context
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
@@ -36,6 +38,7 @@ object RetrofitClient {
 
     private var appContext: Context? = null
 
+    // Menggabungkan sesi aktif dan waktu kedaluwarsanya untuk pemeriksaan token.
     private data class SessionState(
         val session: AuthSession,
         val expiresAt: Long
@@ -51,6 +54,7 @@ object RetrofitClient {
     // ==============================
 
     @Synchronized
+    // Memuat konfigurasi dan memulihkan sesi tersimpan hanya jika cocok dengan akun pada preferensi login.
     fun init(context: Context) {
 
         val app = context.applicationContext
@@ -71,11 +75,13 @@ object RetrofitClient {
 
         val isLogin = prefs.getBoolean("isLogin", false)
 
+        // Mengabaikan sesi tersimpan apabila preferensi menunjukkan pengguna sudah logout.
         if (!isLogin) {
             SecureSessionStorage.clear(app)
             return
         }
 
+        // Memulihkan sesi dari berkas terenkripsi, lalu mencocokkannya dengan ID akun pada preferensi.
         val savedSession = SecureSessionStorage.read(app)
 
         val savedUserId = prefs.getString(
@@ -101,6 +107,7 @@ object RetrofitClient {
         }
     }
 
+    // Menyimpan API key pilihan pengguna untuk dipakai pada permintaan Supabase berikutnya.
     fun saveApiKey(context: Context, key: String) {
 
         apiKey = key.trim()
@@ -118,6 +125,7 @@ object RetrofitClient {
     // ==============================
 
     @Synchronized
+    // Menghitung waktu kedaluwarsa lalu menyimpan sesi di memori dan penyimpanan aman.
     fun saveSession(session: AuthSession) {
 
         val now = System.currentTimeMillis() / 1000
@@ -155,6 +163,7 @@ object RetrofitClient {
         }
     }
 
+    // Mengambil sesi yang ada di memori tanpa melakukan pembaruan token.
     fun getSession(): AuthSession? {
         return sessionState?.session
     }
@@ -164,6 +173,7 @@ object RetrofitClient {
     // ==============================
 
     @Synchronized
+    // Menghapus sesi aktif dari memori dan penyimpanan perangkat.
     fun clearSession() {
 
         sessionState = null
@@ -175,6 +185,7 @@ object RetrofitClient {
     }
 
     @Synchronized
+    // Menghapus sesi hanya jika sesi yang gagal masih merupakan sesi aktif.
     private fun clearIfCurrent(current: SessionState) {
 
         if (sessionState === current) {
@@ -183,6 +194,7 @@ object RetrofitClient {
     }
 
     @Synchronized
+    // Menyimpan hasil pembaruan token hanya jika sesi asal belum diganti oleh login atau logout lain.
     private fun saveRefreshedSession(
         current: SessionState,
         updated: AuthSession
@@ -199,6 +211,7 @@ object RetrofitClient {
     // CHECK AND REFRESH SESSION
     // ==============================
 
+    // Memakai token yang masih berlaku atau memperbaruinya dengan refresh token; Mutex mencegah pembaruan serentak.
     suspend fun getValidSession(): AuthSession? =
         sessionMutex.withLock {
 
@@ -219,6 +232,7 @@ object RetrofitClient {
                 }
             }
 
+            // Mengambil refresh token untuk memperbarui access token yang mendekati kedaluwarsa.
             val refreshToken = current.session.refreshToken
 
             if (refreshToken.isNullOrBlank()) {
@@ -256,6 +270,7 @@ object RetrofitClient {
                 }
             }
 
+            // Memeriksa sesi baru dari server sebelum mengganti sesi aktif.
             val updatedSession = response.body()
 
             if (
@@ -285,6 +300,7 @@ object RetrofitClient {
     // STORAGE URL
     // ==============================
 
+    // Menyusun URL publik gambar Storage atau memakai URL lengkap yang sudah diberikan.
     fun getImageUrl(path: String): String {
 
         return "$PROJECT_URL/storage/v1/object/public/barang-images/$path"
@@ -295,6 +311,7 @@ object RetrofitClient {
     // ==============================
 
     private val client = OkHttpClient.Builder()
+        // Melengkapi permintaan HTTP dengan API key dan token sesi sesuai kebutuhan endpoint.
         .addInterceptor { chain ->
 
             val request = chain.request()
@@ -324,6 +341,7 @@ object RetrofitClient {
     // RETROFIT
     // ==============================
 
+    // Membuat Retrofit dengan alamat dasar, klien HTTP, dan konverter JSON Gson.
     private val retrofit: Retrofit by lazy {
 
         Retrofit.Builder()
@@ -335,16 +353,19 @@ object RetrofitClient {
             .build()
     }
 
+    // Membuat implementasi interface API saat pertama diperlukan lalu menggunakannya kembali.
     val instance: ShopApiService by lazy {
 
         retrofit.create(ShopApiService::class.java)
     }
 
+    // Membuat implementasi interface API saat pertama diperlukan lalu menggunakannya kembali.
     val chatInstance: ChatApiService by lazy {
 
         retrofit.create(ChatApiService::class.java)
     }
 
+    // Membuat implementasi interface API saat pertama diperlukan lalu menggunakannya kembali.
     val orderInstance: OrderApiService by lazy {
 
         retrofit.create(OrderApiService::class.java)
@@ -355,6 +376,7 @@ object RetrofitClient {
 // SECURE SESSION STORAGE
 // ==============================
 
+// Mengisolasi operasi simpan/baca sesi menggunakan Android Keystore dan berkas privat.
 private object SecureSessionStorage {
 
     private const val KEY_ALIAS =
@@ -365,6 +387,7 @@ private object SecureSessionStorage {
 
     private val gson = Gson()
 
+    // Menentukan berkas sesi di direktori yang tidak dicadangkan dan membungkusnya dengan AtomicFile.
     private fun sessionFile(context: Context): AtomicFile {
 
         return AtomicFile(
@@ -372,6 +395,7 @@ private object SecureSessionStorage {
         )
     }
 
+    // Mengambil atau membuat kunci AES melalui Android Keystore untuk penyimpanan sesi lokal.
     private fun getKey(): SecretKey {
 
         val keyStore = KeyStore.getInstance(
@@ -413,6 +437,7 @@ private object SecureSessionStorage {
         return generator.generateKey()
     }
 
+    // Mengenkripsi sesi dengan AES-GCM dan menulisnya secara atomik agar kegagalan tulis tidak meninggalkan berkas setengah jadi.
     fun write(
         context: Context,
         session: AuthSession
@@ -455,6 +480,7 @@ private object SecureSessionStorage {
         }
     }
 
+    // Membaca dan mendekripsi sesi tersimpan; mengembalikan kosong bila berkas hilang atau tidak dapat digunakan.
     fun read(context: Context): AuthSession? {
 
         return try {
@@ -510,6 +536,7 @@ private object SecureSessionStorage {
         }
     }
 
+    // Menghapus berkas sesi dan kunci penyimpanan sesi dari perangkat.
     fun clear(context: Context) {
 
         runCatching {

@@ -1,5 +1,7 @@
 package com.example.azura_project.ui.content
 
+// Menampilkan tips dan menghubungkan pilihan artikel ke halaman web dalam aplikasi.
+
 import com.example.azura_project.ui.main.MainActivity
 import com.example.azura_project.R
 
@@ -18,6 +20,7 @@ class TipsFragment : Fragment() {
     private var _binding: FragmentTipsBinding? = null
     private val binding get() = _binding!!
 
+    // Membentuk tampilan fragment dari layout XML agar dapat ditampilkan oleh activity.
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -27,10 +30,12 @@ class TipsFragment : Fragment() {
         return binding.root
     }
 
+    // Menghubungkan komponen tampilan dengan data dan tindakan setelah view fragment tersedia.
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
         // Tombol Back pada Toolbar Tips -> Kembali ke fragment sebelumnya / HomeFragment
+        // Menghubungkan tombol kembali dengan navigasi ke tampilan sebelumnya.
         binding.btnBackTips.setOnClickListener {
             if (parentFragmentManager.backStackEntryCount > 0) {
                 parentFragmentManager.popBackStack()
@@ -84,12 +89,14 @@ class TipsFragment : Fragment() {
         }
     }
 
+    // Menyembunyikan toolbar utama karena halaman tips mempunyai toolbar sendiri.
     override fun onResume() {
         super.onResume()
         // Menyembunyikan Main Toolbar agar hanya Toolbar Tips yang tampil
         (activity as? MainActivity)?.showMainToolbar(false)
     }
 
+    // Melepas referensi view dan pekerjaan terkait agar fragment tidak memakai tampilan yang sudah dihancurkan.
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null

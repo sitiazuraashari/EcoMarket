@@ -1,5 +1,7 @@
 package com.example.azura_project.data.dao
 
+// Menyediakan operasi Room untuk favorit berdasarkan akun pemilik dan kunci produk.
+
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
@@ -17,6 +19,7 @@ abstract class FavoriteDao {
         AND ownerId != ''
         ORDER BY createdAt DESC
     """)
+    // Membaca favorit milik akun yang diminta dengan urutan terbaru.
     abstract suspend fun getAllFavorites(
         ownerId: String
     ): List<FavoriteEntity>
@@ -30,12 +33,14 @@ abstract class FavoriteDao {
             AND productKey = :productKey
         )
     """)
+    // Memeriksa apakah produk sudah menjadi favorit akun tersebut.
     abstract suspend fun isFavorite(
         ownerId: String,
         productKey: String
     ): Boolean
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
+    // Menyimpan favorit baru dan mengabaikan penyisipan yang melanggar kunci unik.
     abstract suspend fun insertFavorite(
         favorite: FavoriteEntity
     ): Long
@@ -47,6 +52,7 @@ abstract class FavoriteDao {
         AND ownerId != ''
         AND id = :favoriteId
     """)
+    // Menghapus favorit berdasarkan ID dan akun pemiliknya.
     abstract suspend fun deleteFavorite(
         ownerId: String,
         favoriteId: Int
@@ -58,6 +64,7 @@ abstract class FavoriteDao {
         AND ownerId != ''
         AND productKey = :productKey
     """)
+    // Menghapus favorit berdasarkan pasangan akun pemilik dan kunci produk.
     abstract suspend fun deleteFavoriteByKey(
         ownerId: String,
         productKey: String
@@ -65,6 +72,7 @@ abstract class FavoriteDao {
 
     // Tambah atau hapus favorit secara atomik
     @Transaction
+    // Menghapus favorit jika sudah ada atau menambahkannya jika belum ada, dalam satu transaksi lokal.
     open suspend fun toggleFavorite(
         favorite: FavoriteEntity
     ): Boolean {

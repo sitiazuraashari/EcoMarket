@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Membuat isi bagian dapat digulir ketika lebih panjang atau lebar dari layar. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -7,6 +8,7 @@
     android:background="#F8FAF7"
     android:fillViewport="true">
 
+    <!-- Mengatur susunan komponen secara vertikal. -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -14,6 +16,7 @@
         android:paddingBottom="36dp">
 
         <!-- Top Header Bar Container (Green `#285C2B`) -->
+        <!-- Mengatur susunan komponen home header secara vertikal. -->
         <LinearLayout
             android:id="@+id/layoutHomeHeader"
             android:layout_width="match_parent"
@@ -25,12 +28,14 @@
             android:paddingBottom="18dp">
 
             <!-- Top Row: Logo, Title & Action Buttons -->
+            <!-- Mengatur susunan komponen secara mendatar. -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
+                <!-- Menampilkan gambar atau ikon EcoMarket Logo sebagai bagian dari informasi layar. -->
                 <ImageView
                     android:id="@+id/imgHomeLogo"
                     android:layout_width="36dp"
@@ -38,6 +43,7 @@
                     android:contentDescription="EcoMarket Logo"
                     android:src="@drawable/logoecomarket_11" />
 
+                <!-- Menampilkan teks EcoMarket dengan ukuran dan warna yang ditetapkan. -->
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -49,6 +55,7 @@
                     android:textSize="20sp" />
 
                 <!-- Message Icon -->
+                <!-- Membuka daftar notifikasi pesanan dan ulasan. -->
                 <ImageView
                     android:id="@+id/btnHeaderNotifications"
                     android:layout_width="38dp" android:layout_height="38dp"
@@ -56,6 +63,7 @@
                     android:clickable="true" android:focusable="true" android:padding="8dp"
                     android:src="@drawable/ic_notifications" android:contentDescription="Notifikasi pesanan"
                     app:tint="@color/white" />
+                <!-- Membuka daftar percakapan. -->
                 <ImageView
                     android:id="@+id/btnHeaderMessage"
                     android:layout_width="38dp"
@@ -69,6 +77,7 @@
                     app:tint="#FFFFFF" />
 
                 <!-- Cart Icon -->
+                <!-- Membuka keranjang belanja. -->
                 <ImageView
                     android:id="@+id/btnHeaderCart"
                     android:layout_width="38dp"
@@ -83,6 +92,7 @@
                     app:tint="#FFFFFF" />
 
                 <!-- Logout Icon -->
+                <!-- Memulai konfirmasi keluar dari akun. -->
                 <ImageView
                     android:id="@+id/btnHeaderLogout"
                     android:layout_width="38dp"
@@ -99,6 +109,7 @@
             </LinearLayout>
 
             <!-- Search Bar in Header -->
+            <!-- Membungkus bagian home search dalam kartu dengan pengaturan latar dan sudut. -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardHomeSearch"
                 android:layout_width="match_parent"
@@ -109,6 +120,7 @@
                 app:cardElevation="2dp"
                 app:strokeWidth="0dp">
 
+                <!-- Mengatur susunan komponen secara mendatar. -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
@@ -116,6 +128,7 @@
                     android:orientation="horizontal"
                     android:paddingHorizontal="14dp">
 
+                    <!-- Menampilkan gambar atau ikon Search Icon sebagai bagian dari informasi layar. -->
                     <ImageView
                         android:layout_width="20dp"
                         android:layout_height="20dp"
@@ -123,6 +136,7 @@
                         android:src="@drawable/ic_search"
                         app:tint="#757575" />
 
+                    <!-- Menerima isian pengguna Cari barang bekas atau daur ulang... untuk dibaca dan divalidasi oleh kode Kotlin. -->
                     <EditText
                         android:id="@+id/editHomeSearch"
                         android:layout_width="match_parent"
@@ -145,6 +159,7 @@
         </LinearLayout>
 
         <!-- User Greeting Card -->
+        <!-- Mengatur susunan komponen secara mendatar. -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -154,6 +169,7 @@
             android:paddingTop="16dp"
             android:paddingBottom="8dp">
 
+            <!-- Menampilkan gambar atau ikon profile sebagai bagian dari informasi layar. -->
             <com.google.android.material.imageview.ShapeableImageView
                 android:id="@+id/imgProfile"
                 android:layout_width="44dp"
@@ -163,12 +179,14 @@
                 app:strokeColor="#285C2B"
                 app:strokeWidth="1.5dp" />
 
+            <!-- Mengatur susunan komponen secara vertikal. -->
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
                 android:orientation="vertical">
 
+                <!-- Menampilkan teks Selamat Datang Kembali 👋 dengan ukuran dan warna yang ditetapkan. -->
                 <TextView
                     android:id="@+id/txtWelcome"
                     android:layout_width="wrap_content"
@@ -178,6 +196,7 @@
                     android:textColor="#666666"
                     android:textSize="12sp" />
 
+                <!-- Menampilkan nama akun aktif; teks XML hanya nilai awal yang diganti setelah profil dibaca. -->
                 <TextView
                     android:id="@+id/txtNama"
                     android:layout_width="wrap_content"
@@ -191,6 +210,7 @@
         </LinearLayout>
 
         <!-- Banner Promo Card -->
+        <!-- Membungkus bagian banner dalam kartu dengan pengaturan latar dan sudut. -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardBanner"
             android:layout_width="match_parent"
@@ -200,10 +220,12 @@
             app:cardCornerRadius="16dp"
             app:cardElevation="3dp">
 
+            <!-- Mengatur susunan komponen sesuai posisi dan jarak dalam wadah ini. -->
             <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent">
 
+                <!-- Menampilkan gambar atau ikon Banner Promo sebagai bagian dari informasi layar. -->
                 <ImageView
                     android:id="@+id/imgBanner"
                     android:layout_width="match_parent"
@@ -212,6 +234,7 @@
                     android:scaleType="centerCrop"
                     android:src="@drawable/banner" />
 
+                <!-- Mengatur susunan komponen secara vertikal. -->
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
@@ -222,6 +245,7 @@
                     android:paddingTop="8dp"
                     android:paddingBottom="8dp">
 
+                    <!-- Menampilkan teks Barang Bekas\nJadi Berkah Baru dengan ukuran dan warna yang ditetapkan. -->
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -232,6 +256,7 @@
                         android:textSize="16sp"
                         android:textStyle="bold" />
 
+                    <!-- Menampilkan teks Daur ulang barang di rumahmu,\nberi kesempatan kedua. dengan ukuran dan warna yang ditetapkan. -->
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -242,6 +267,7 @@
                         android:textColor="#2D5E22"
                         android:textSize="9.5sp" />
 
+                    <!-- Menyediakan tombol Mulai Sekarang →; tindakan saat ditekan dihubungkan pada kode Kotlin. -->
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnBannerMulai"
                         android:layout_width="wrap_content"
@@ -266,6 +292,7 @@
         </com.google.android.material.card.MaterialCardView>
 
         <!-- Tombol Katalog Produk -->
+        <!-- Membungkus bagian catalog dalam kartu dengan pengaturan latar dan sudut. -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardCatalog"
             android:layout_width="match_parent"
@@ -278,6 +305,7 @@
             app:cardCornerRadius="14dp"
             app:cardElevation="3dp">
 
+            <!-- Mengatur susunan komponen secara mendatar. -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
@@ -285,6 +313,7 @@
                 android:orientation="horizontal"
                 android:paddingHorizontal="16dp">
 
+                <!-- Menampilkan gambar atau ikon Catalog Icon sebagai bagian dari informasi layar. -->
                 <ImageView
                     android:layout_width="22dp"
                     android:layout_height="22dp"
@@ -292,6 +321,7 @@
                     android:src="@drawable/ic_nav_home"
                     app:tint="@color/rich_soil" />
 
+                <!-- Menampilkan teks 🛍️ Katalog Produk &amp; Daur Ulang dengan ukuran dan warna yang ditetapkan. -->
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -302,6 +332,7 @@
                     android:textColor="@color/rich_soil"
                     android:textSize="13sp" />
 
+                <!-- Menampilkan teks Buka > dengan ukuran dan warna yang ditetapkan. -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -315,6 +346,7 @@
         </com.google.android.material.card.MaterialCardView>
 
         <!-- Tombol Tips Belanja -->
+        <!-- Membungkus bagian tips dalam kartu dengan pengaturan latar dan sudut. -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/cardTips"
             android:layout_width="match_parent"
@@ -327,6 +359,7 @@
             app:cardCornerRadius="14dp"
             app:cardElevation="3dp">
 
+            <!-- Mengatur susunan komponen secara mendatar. -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
@@ -334,6 +367,7 @@
                 android:orientation="horizontal"
                 android:paddingHorizontal="16dp">
 
+                <!-- Menampilkan gambar atau ikon Tips Icon sebagai bagian dari informasi layar. -->
                 <ImageView
                     android:layout_width="22dp"
                     android:layout_height="22dp"
@@ -341,6 +375,7 @@
                     android:src="@drawable/ic_message"
                     app:tint="@color/white" />
 
+                <!-- Menampilkan teks 💡 Tips Belanja Barang Bekas dengan ukuran dan warna yang ditetapkan. -->
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -351,6 +386,7 @@
                     android:textColor="@color/white"
                     android:textSize="13sp" />
 
+                <!-- Menampilkan teks Buka > dengan ukuran dan warna yang ditetapkan. -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -364,6 +400,7 @@
         </com.google.android.material.card.MaterialCardView>
 
         <!-- Kategori Title -->
+        <!-- Menampilkan teks Kategori dengan ukuran dan warna yang ditetapkan. -->
         <TextView
             android:id="@+id/txtKategori"
             android:layout_width="wrap_content"
@@ -377,6 +414,7 @@
             android:textStyle="bold" />
 
         <!-- Category Menu Grid -->
+        <!-- Membuat isi bagian scroll home categories dapat digulir ketika lebih panjang atau lebar dari layar. -->
         <HorizontalScrollView
             android:id="@+id/scrollHomeCategories"
             android:layout_width="match_parent"
@@ -385,12 +423,14 @@
             android:paddingTop="10dp"
             android:scrollbars="none">
 
+            <!-- Mengatur susunan komponen grid menu secara mendatar. -->
             <LinearLayout
                 android:id="@+id/gridMenu"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal">
 
+                <!-- Menyediakan tombol Semua; tindakan saat ditekan dihubungkan pada kode Kotlin. -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnSemua"
                     android:layout_width="wrap_content"
@@ -404,6 +444,7 @@
                     app:backgroundTint="@color/forest_leaf"
                     app:cornerRadius="21dp" />
 
+                <!-- Menyediakan tombol Fashion; tindakan saat ditekan dihubungkan pada kode Kotlin. -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnFashion"
                     android:layout_width="wrap_content"
@@ -417,6 +458,7 @@
                     app:backgroundTint="@color/blossom_petal"
                     app:cornerRadius="21dp" />
 
+                <!-- Menyediakan tombol Buku; tindakan saat ditekan dihubungkan pada kode Kotlin. -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnBuku"
                     android:layout_width="wrap_content"
@@ -430,6 +472,7 @@
                     app:backgroundTint="@color/golden_sunflower"
                     app:cornerRadius="21dp" />
 
+                <!-- Menyediakan tombol Rumah; tindakan saat ditekan dihubungkan pada kode Kotlin. -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnRumah"
                     android:layout_width="wrap_content"
@@ -443,6 +486,7 @@
                     app:backgroundTint="@color/fresh_meadow"
                     app:cornerRadius="21dp" />
 
+                <!-- Menyediakan tombol Elektronik; tindakan saat ditekan dihubungkan pada kode Kotlin. -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnElektronik"
                     android:layout_width="wrap_content"
@@ -456,6 +500,7 @@
                     app:backgroundTint="@color/category_unselected"
                     app:cornerRadius="21dp" />
 
+                <!-- Menyediakan tombol Daur Ulang; tindakan saat ditekan dihubungkan pada kode Kotlin. -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnDaurUlang"
                     android:layout_width="wrap_content"
@@ -472,6 +517,7 @@
 
         </HorizontalScrollView>
 
+        <!-- Membuka dialog filter kondisi, rentang harga, dan urutan produk. -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnProductFilters"
             style="@style/Widget.EcoMarket.FilterButton"
@@ -480,6 +526,7 @@
             android:textAllCaps="false" />
 
         <!-- Produk Terbaru Title -->
+        <!-- Menampilkan teks Produk Terbaru dengan ukuran dan warna yang ditetapkan. -->
         <TextView
             android:id="@+id/txtProduk"
             android:layout_width="wrap_content"
@@ -493,6 +540,7 @@
             android:textStyle="bold" />
 
         <!-- Loading Indicator -->
+        <!-- Memberi tanda bahwa data atau halaman masih dimuat. -->
         <ProgressBar
             android:id="@+id/progressBarHomeProducts"
             android:layout_width="wrap_content"
@@ -502,6 +550,7 @@
             android:indeterminateTint="#285C2B"
             android:visibility="gone" />
 
+        <!-- Menampilkan keterangan hasil pencarian kosong atau kegagalan memuat produk. -->
         <TextView
             android:id="@+id/txtHomeProductsStatus"
             android:layout_width="match_parent"
@@ -515,6 +564,7 @@
             android:visibility="gone" />
 
         <!-- Dynamic Product List from Supabase Database -->
+        <!-- Menampilkan daftar barang beranda melalui adapter produk. -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvHomeProducts"
             android:layout_width="match_parent"

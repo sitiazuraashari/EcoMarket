@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Mengatur susunan komponen main secara vertikal. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
@@ -9,6 +10,7 @@
     tools:context=".WebActivity">
 
     <!-- Header Toolbar dengan Tombol Back & Warna EcoMarket (#285C2B) -->
+    <!-- Mengatur susunan komponen secara mendatar. -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="64dp"
@@ -18,6 +20,7 @@
         android:orientation="horizontal"
         android:paddingHorizontal="16dp">
 
+        <!-- Menampilkan gambar atau ikon Kembali sebagai bagian dari informasi layar. -->
         <ImageView
             android:id="@+id/btnBackWeb"
             android:layout_width="38dp"
@@ -29,6 +32,7 @@
             android:padding="8dp"
             android:src="@drawable/ic_arrow_back" />
 
+        <!-- Menampilkan teks Artikel EcoMarket dengan ukuran dan warna yang ditetapkan. -->
         <TextView
             android:id="@+id/txtWebTitle"
             android:layout_width="wrap_content"
@@ -42,6 +46,7 @@
 
     </LinearLayout>
 
+    <!-- Memberi tanda bahwa data atau halaman masih dimuat. -->
     <ProgressBar
         android:id="@+id/progressBarWeb"
         style="?android:attr/progressBarStyleHorizontal"
@@ -50,6 +55,7 @@
         android:indeterminate="true"
         android:visibility="visible" />
 
+    <!-- Menampilkan isi artikel web di dalam aplikasi. -->
     <WebView
         android:id="@+id/webView"
         android:layout_width="match_parent"

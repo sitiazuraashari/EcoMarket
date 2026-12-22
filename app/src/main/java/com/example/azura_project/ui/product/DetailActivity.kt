@@ -1,5 +1,7 @@
 package com.example.azura_project.ui.product
 
+// Menampilkan detail dan foto produk serta aksi favorit, keranjang, chat, checkout, dan ulasan penjual.
+
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
@@ -50,6 +52,7 @@ class DetailActivity : AppCompatActivity() {
     private var photoCallback:
             ViewPager2.OnPageChangeCallback? = null
 
+    // Menyediakan konstanta atau fungsi bersama yang dapat diakses tanpa membuat objek kelas.
     companion object {
 
         const val EXTRA_TITLE = "extra_title"
@@ -64,6 +67,7 @@ class DetailActivity : AppCompatActivity() {
         const val EXTRA_SELLER_ID = "extra_seller_id"
     }
 
+    // Menyiapkan keadaan awal layar, tampilan, dan tindakan pengguna ketika komponen dibuat.
     override fun onCreate(savedInstanceState: Bundle?) {
 
         super.onCreate(savedInstanceState)
@@ -80,6 +84,7 @@ class DetailActivity : AppCompatActivity() {
 
         // WINDOW INSETS
 
+        // Menyesuaikan jarak isi layar terhadap bilah sistem agar komponen tidak tertutup.
         ViewCompat.setOnApplyWindowInsetsListener(
             binding.main
         ) { v, insets ->
@@ -100,6 +105,7 @@ class DetailActivity : AppCompatActivity() {
 
         // DATA PRODUK
 
+        // Membaca data barang yang dikirim dari katalog atau favorit untuk mengisi halaman detail.
         val title = intent.getStringExtra(EXTRA_TITLE)
             ?: "Produk EcoMarket"
 
@@ -177,6 +183,7 @@ class DetailActivity : AppCompatActivity() {
             } ?: R.drawable.tas
         )
 
+        // Memperbarui nomor foto aktif dan menyembunyikan indikator jika foto tidak memerlukannya.
         fun updatePhotoLabel(position: Int) {
 
             binding.txtPhotoCount.text =
@@ -200,6 +207,7 @@ class DetailActivity : AppCompatActivity() {
         photoCallback =
             object : ViewPager2.OnPageChangeCallback() {
 
+                // Menyesuaikan indikator atau kontrol dengan halaman yang sedang dipilih.
                 override fun onPageSelected(position: Int) {
 
                     updatePhotoLabel(position)
@@ -231,6 +239,7 @@ class DetailActivity : AppCompatActivity() {
 
         // TOMBOL KEMBALI
 
+        // Menghubungkan tombol kembali dengan navigasi ke tampilan sebelumnya.
         binding.btnBackDetail.setOnClickListener {
 
             finish()
@@ -252,6 +261,7 @@ class DetailActivity : AppCompatActivity() {
                 View.GONE
             }
 
+        // Membuka percakapan produk setelah memastikan barang bukan milik akun sendiri.
         binding.btnChatSeller.setOnClickListener {
 
             if (isOwnProduct()) {
@@ -298,6 +308,7 @@ class DetailActivity : AppCompatActivity() {
 
         binding.btnFavoriteDetail.isEnabled = false
 
+        // Saat ditekan: menambah atau menghapus favorit milik akun aktif di Room lalu memperbarui ikon hati dan pesan hasilnya.
         binding.btnFavoriteDetail.setOnClickListener {
 
             toggleFavorite()
@@ -322,6 +333,7 @@ class DetailActivity : AppCompatActivity() {
 
         binding.btnAddToCart.isEnabled = false
 
+        // Saat ditekan: memeriksa login, kepemilikan, dan duplikasi sebelum menyimpan produk ke keranjang lokal.
         binding.btnAddToCart.setOnClickListener {
 
             addToCart()
@@ -329,6 +341,7 @@ class DetailActivity : AppCompatActivity() {
 
         // DIRECT CHECKOUT
 
+        // Membuka checkout hanya untuk barang dengan ID server yang valid dan bukan milik sendiri.
         binding.btnDirectCheckout.setOnClickListener {
 
             if (barangId <= 0) {
@@ -409,6 +422,7 @@ class DetailActivity : AppCompatActivity() {
 
     // AMBIL ID AKUN AKTIF
 
+    // Mengambil ID akun aktif untuk membatasi operasi favorit sesuai pemiliknya.
     private fun currentFavoriteUserId(): String? =
 
         RetrofitClient.getSession()?.user?.id
@@ -416,6 +430,7 @@ class DetailActivity : AppCompatActivity() {
 
     // WARNA IKON FAVORIT
 
+    // Mengubah warna ikon hati sesuai status favorit produk.
     private fun setFavoriteColor(
         isFavorite: Boolean
     ) {
@@ -435,6 +450,7 @@ class DetailActivity : AppCompatActivity() {
 
     // CEK FAVORIT BERDASARKAN AKUN
 
+    // Membaca status favorit dari Room dan menerapkannya hanya jika akun masih sama.
     private fun refreshFavoriteStatus() {
 
         if (
@@ -454,11 +470,13 @@ class DetailActivity : AppCompatActivity() {
 
         favoriteBusy = true
 
+        // Menjalankan pekerjaan asinkron sesuai umur layar agar pemuatan tidak memblokir interaksi pengguna.
         lifecycleScope.launch {
 
             try {
 
                 val isFavorite =
+                    // Memindahkan operasi berkas atau database ke thread IO agar thread tampilan tetap responsif.
                     withContext(Dispatchers.IO) {
 
                         db.favoriteDao().isFavorite(
@@ -469,6 +487,7 @@ class DetailActivity : AppCompatActivity() {
                         )
                     }
 
+                // Menerapkan hasil pembacaan favorit hanya jika pengguna belum berganti akun.
                 if (currentFavoriteUserId() == ownerId) {
 
                     setFavoriteColor(isFavorite)
@@ -497,6 +516,7 @@ class DetailActivity : AppCompatActivity() {
 
     // TAMBAH DAN HAPUS FAVORIT
 
+    // Menambah atau menghapus favorit milik akun aktif di Room lalu memperbarui ikon hati dan pesan hasilnya.
     private fun toggleFavorite() {
 
         if (
@@ -506,6 +526,7 @@ class DetailActivity : AppCompatActivity() {
             return
         }
 
+        // Memerlukan akun aktif sebelum menyimpan favorit agar data mempunyai pemilik yang jelas.
         val ownerId = currentFavoriteUserId() ?: run {
 
             toast("Silakan login kembali")
@@ -517,10 +538,12 @@ class DetailActivity : AppCompatActivity() {
 
         binding.btnFavoriteDetail.isEnabled = false
 
+        // Menjalankan pekerjaan asinkron sesuai umur layar agar pemuatan tidak memblokir interaksi pengguna.
         lifecycleScope.launch {
 
             try {
 
+                // Memindahkan operasi berkas atau database ke thread IO agar thread tampilan tetap responsif.
                 val added = withContext(Dispatchers.IO) {
 
                     db.favoriteDao().toggleFavorite(
@@ -571,6 +594,7 @@ class DetailActivity : AppCompatActivity() {
 
     // CEK PEMILIK BARANG
 
+    // Memeriksa apakah penjual barang sama dengan akun yang sedang login.
     private fun isOwnProduct(): Boolean {
 
         val currentUserId =
@@ -583,6 +607,7 @@ class DetailActivity : AppCompatActivity() {
 
     // UPDATE TOMBOL KERANJANG
 
+    // Menyesuaikan tampilan dan izin tombol keranjang dengan keadaan produk, akun, serta proses penambahan.
     private fun updateCartButton() {
 
         val currentUserId =
@@ -634,6 +659,7 @@ class DetailActivity : AppCompatActivity() {
 
     // CEK STATUS KERANJANG
 
+    // Memeriksa keberadaan produk di keranjang lokal lalu memperbarui tombolnya.
     private fun refreshCartStatus() {
 
         if (!::cartItem.isInitialized) return
@@ -654,11 +680,13 @@ class DetailActivity : AppCompatActivity() {
 
         updateCartButton()
 
+        // Menjalankan pekerjaan asinkron sesuai umur layar agar pemuatan tidak memblokir interaksi pengguna.
         lifecycleScope.launch {
 
             try {
 
                 cartAlreadyExists =
+                    // Memindahkan operasi berkas atau database ke thread IO agar thread tampilan tetap responsif.
                     withContext(Dispatchers.IO) {
 
                         db.cartDao().isInCart(
@@ -688,6 +716,7 @@ class DetailActivity : AppCompatActivity() {
 
     // TAMBAH KERANJANG ANTI SPAM
 
+    // Memeriksa login, kepemilikan, dan duplikasi sebelum menyimpan produk ke keranjang lokal.
     private fun addToCart() {
 
         if (cartBusy) return
@@ -712,6 +741,7 @@ class DetailActivity : AppCompatActivity() {
             return
         }
 
+        // Menghentikan penambahan jika barang sudah berada dalam keranjang.
         if (cartAlreadyExists) {
 
             toast("Barang ini sudah ada di keranjang")
@@ -725,11 +755,13 @@ class DetailActivity : AppCompatActivity() {
 
         updateCartButton()
 
+        // Menjalankan pekerjaan asinkron sesuai umur layar agar pemuatan tidak memblokir interaksi pengguna.
         lifecycleScope.launch {
 
             try {
 
                 val berhasilDitambahkan =
+                    // Memindahkan operasi berkas atau database ke thread IO agar thread tampilan tetap responsif.
                     withContext(Dispatchers.IO) {
 
                         db.cartDao().insertCartItem(cartItem)
@@ -769,6 +801,7 @@ class DetailActivity : AppCompatActivity() {
 
     // REFRESH SAAT MEMBUKA DETAIL
 
+    // Menyegarkan status favorit, keranjang, dan reputasi penjual ketika detail kembali terlihat.
     override fun onResume() {
 
         super.onResume()
@@ -784,6 +817,7 @@ class DetailActivity : AppCompatActivity() {
         binding.txtDetailRating.text =
             "Memuat reputasi penjual…"
 
+        // Menjalankan pekerjaan asinkron sesuai umur layar agar pemuatan tidak memblokir interaksi pengguna.
         lifecycleScope.launch {
 
             try {
@@ -812,6 +846,7 @@ class DetailActivity : AppCompatActivity() {
         }
     }
 
+    // Menampilkan pemberitahuan singkat melalui Toast.
     private fun toast(message: String) {
 
         Toast.makeText(
@@ -821,6 +856,7 @@ class DetailActivity : AppCompatActivity() {
         ).show()
     }
 
+    // Menyimpan pilihan layar ke Bundle agar dapat dipulihkan saat activity atau fragment dibuat ulang.
     override fun onSaveInstanceState(
         outState: Bundle
     ) {
@@ -833,6 +869,7 @@ class DetailActivity : AppCompatActivity() {
         )
     }
 
+    // Melepas pekerjaan atau komponen terkait ketika activity ditutup.
     override fun onDestroy() {
 
         photoCallback?.let {

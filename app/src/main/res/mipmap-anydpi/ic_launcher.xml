@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Menggabungkan lapisan ikon agar bentuknya dapat menyesuaikan launcher Android. -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Menentukan lapisan belakang ikon aplikasi. -->
     <background android:drawable="@drawable/ic_launcher_background" />
+    <!-- Menentukan lapisan gambar utama ikon aplikasi. -->
     <foreground android:drawable="@drawable/ic_launcher_foreground" />
     <monochrome android:drawable="@drawable/ic_launcher_foreground" />
 </adaptive-icon>

@@ -1,5 +1,7 @@
 package com.example.azura_project
 
+// Menguji pemilihan nama profil dan pemisahan cache agar pergantian akun tidak menampilkan nama akun lain.
+
 import android.content.Context
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -29,16 +31,20 @@ class UserProfileTest {
         afterRequest()
         response
     } as ShopApiService
+    // Membuat repository pengujian dengan API dan sumber sesi yang dapat dikendalikan.
     private fun repository() = UserProfileRepository(prefs, api, { session }, { session })
 
+    // Membersihkan preferensi dan sesi yang digunakan pengujian profil.
     @After fun clean() { prefs.edit().clear().commit() }
 
+    // Memastikan nama registrasi dipakai saat profil belum termuat dan cache berasal dari akun lain.
     @Test fun registrationNameIsUsedWhenProfileHasNotLoadedAndOldAccountIsCached() {
         prefs.edit().putString("auth_user_id", "old-user").putString("nama", "Azura").commit()
         assertEquals("M. Luthfi Alfarizi", repository().cached().name)
         assertEquals("new@example.test", repository().cached().email)
     }
 
+    // Memastikan nama hasil pembaruan tersimpan dan dapat dibaca oleh repository baru.
     @Test fun refreshedProfileUpdatesNameAndSurvivesNewRepository() = runBlocking {
         prefs.edit().putString("auth_user_id", "new-user").commit()
         response = Response.success(listOf(Pengguna(id = 1, nama = "Luthfi terbaru", authUserId = "new-user")))
@@ -46,11 +52,13 @@ class UserProfileTest {
         assertEquals("Luthfi terbaru", repository().cached().name)
     }
 
+    // Memastikan profil kosong tidak menghilangkan nama registrasi dan nama cache kosong diabaikan.
     @Test fun emptyProfileKeepsRegistrationNameAndBlankCacheIsIgnored() = runBlocking {
         prefs.edit().putString("auth_user_id", "new-user").putString("nama", " ").commit()
         assertEquals("M. Luthfi Alfarizi", repository().refresh().name)
     }
 
+    // Memastikan respons profil yang terlambat tidak menimpa nama akun setelah pergantian login.
     @Test fun delayedProfileCannotOverwriteTheNextAccountsName() = runBlocking {
         prefs.edit().putString("auth_user_id", "new-user").commit()
         response = Response.success(listOf(Pengguna(id = 1, nama = "Nama akun pertama", authUserId = "new-user")))
@@ -62,6 +70,7 @@ class UserProfileTest {
         assertNull(prefs.getString("nama", null))
     }
 
+    // Memastikan pengguna yang sudah logout tidak melihat nama cache akun lain.
     @Test fun signedOutUserNeverSeesAnotherAccountsCachedName() {
         prefs.edit().putString("auth_user_id", "new-user").putString("nama", "Nama privat").commit()
         session = null

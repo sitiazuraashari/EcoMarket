@@ -1,5 +1,7 @@
 package com.example.azura_project.data.model
 
+// Memetakan ringkasan percakapan untuk daftar chat pembeli dan penjual.
+
 import com.google.gson.annotations.SerializedName
 
 data class Percakapan(

@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Mengatur susunan komponen main sesuai posisi dan jarak dalam wadah ini. -->
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -9,6 +10,7 @@
     android:background="#FFFFFF"
     tools:context=".ui.product.CatalogActivity">
 
+    <!-- Mengatur susunan komponen toolbar catalog secara mendatar. -->
     <LinearLayout
         android:id="@+id/toolbarCatalogLayout"
         android:layout_width="0dp"
@@ -22,6 +24,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
+        <!-- Menampilkan gambar atau ikon Kembali sebagai bagian dari informasi layar. -->
         <ImageView
             android:id="@+id/btnBackCatalog"
             android:layout_width="38dp"
@@ -33,6 +36,7 @@
             android:padding="8dp"
             android:src="@drawable/ic_arrow_back" />
 
+        <!-- Menampilkan teks Katalog Produk EcoMarket dengan ukuran dan warna yang ditetapkan. -->
         <TextView
             android:id="@+id/txtCatalogTitle"
             android:layout_width="wrap_content"
@@ -46,6 +50,7 @@
 
     </LinearLayout>
 
+    <!-- Menjadi wadah fragment daftar produk pada layar katalog. -->
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/catalog_fragment_container"
         android:layout_width="0dp"

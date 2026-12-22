@@ -1,5 +1,7 @@
 package com.example.azura_project
 
+// Menguji pemulihan checkout tertunda, penolakan produk tanpa ID, dan tampilan sesi kedaluwarsa.
+
 import android.content.Intent
 import androidx.test.core.app.ActivityScenario
 import androidx.test.espresso.Espresso.onView
@@ -20,6 +22,7 @@ import java.util.UUID
 
 @RunWith(AndroidJUnit4::class)
 class OrderRecoveryTest {
+    // Memastikan permintaan tertunda bertahan saat penyimpanan dibuka ulang dan terpisah menurut akun serta produk.
     @Test fun pendingRequestSurvivesNewStoreAndIsIsolatedByAccountAndProduct() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val buyer = "test-${UUID.randomUUID()}"
@@ -35,6 +38,7 @@ class OrderRecoveryTest {
         } finally { store.clear(buyer, 4242L) }
     }
 
+    // Memastikan produk lama tanpa ID server tidak dapat dipesan hanya berdasarkan nama.
     @Test fun legacyProductCannotBeCheckedOutByGuessingItsName() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         ActivityScenario.launch<CheckoutActivity>(Intent(context, CheckoutActivity::class.java).apply {
@@ -45,6 +49,7 @@ class OrderRecoveryTest {
         }
     }
 
+    // Memastikan sesi kedaluwarsa menampilkan kebutuhan login, bukan daftar kosong seolah permintaan berhasil.
     @Test fun ordersWithExpiredSessionShowLoginInsteadOfEmptySuccess() {
         RetrofitClient.clearSession()
         ActivityScenario.launch(OrderListActivity::class.java).use {

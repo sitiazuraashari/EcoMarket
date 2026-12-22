@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Membungkus bagian dalam kartu dengan pengaturan latar dan sudut. -->
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -11,11 +12,13 @@
     app:strokeColor="#EAEAEA"
     app:strokeWidth="1dp">
 
+    <!-- Mengatur susunan komponen sesuai posisi dan jarak dalam wadah ini. -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:padding="12dp">
 
+        <!-- Menampilkan gambar atau ikon Product Image sebagai bagian dari informasi layar. -->
         <ImageView
             android:id="@+id/imgCartProduct"
             android:layout_width="60dp"
@@ -28,6 +31,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
+        <!-- Menampilkan nama barang dalam keranjang. -->
         <TextView
             android:id="@+id/txtCartProductName"
             android:layout_width="0dp"
@@ -42,6 +46,7 @@
             app:layout_constraintTop_toTopOf="parent"
             tools:text="Tas Bekas Kulit" />
 
+        <!-- Menampilkan harga barang dalam keranjang. -->
         <TextView
             android:id="@+id/txtCartPrice"
             android:layout_width="wrap_content"
@@ -54,6 +59,7 @@
             app:layout_constraintTop_toBottomOf="@id/txtCartProductName"
             tools:text="Rp50.000" />
 
+        <!-- Menghapus barang yang dipilih dari keranjang. -->
         <ImageView
             android:id="@+id/btnDeleteCartItem"
             android:layout_width="28dp"

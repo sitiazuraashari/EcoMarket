@@ -1,5 +1,7 @@
 package com.example.azura_project.data.model
 
+// Memetakan isi pesan, pengirim, percakapan, dan waktu pesan dari Supabase.
+
 import com.google.gson.annotations.SerializedName
 
 data class Pesan(

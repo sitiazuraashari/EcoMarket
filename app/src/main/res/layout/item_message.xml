@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Mengatur susunan komponen sesuai posisi dan jarak dalam wadah ini. -->
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -6,6 +7,7 @@
     android:layout_height="wrap_content"
     android:padding="16dp">
 
+    <!-- Menampilkan gambar atau ikon Foto pengirim sebagai bagian dari informasi layar. -->
     <ImageView
         android:id="@+id/avatarImg"
         android:layout_width="50dp"
@@ -15,6 +17,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
+    <!-- Menampilkan nama pengirim atau lawan percakapan pada daftar chat. -->
     <TextView
         android:id="@+id/textSender"
         android:layout_width="wrap_content"
@@ -28,6 +31,7 @@
         app:layout_constraintStart_toEndOf="@+id/avatarImg"
         app:layout_constraintTop_toTopOf="parent" />
 
+    <!-- Menampilkan ringkasan pesan terakhir pada daftar percakapan. -->
     <TextView
         android:id="@+id/textMessage"
         android:layout_width="wrap_content"

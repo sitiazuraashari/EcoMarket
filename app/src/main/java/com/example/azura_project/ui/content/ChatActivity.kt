@@ -1,5 +1,7 @@
 package com.example.azura_project.ui.content
 
+// Mengatur percakapan produk: membuka chat, memuat pesan, mengirim pesan, dan memeriksa akun aktif.
+
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -33,10 +35,12 @@ class ChatActivity : AppCompatActivity() {
 
     private val chatMutex = Mutex()
 
+    // Menyediakan konstanta atau fungsi bersama yang dapat diakses tanpa membuat objek kelas.
     companion object {
         const val EXTRA_BARANG_ID = "extra_barang_id"
         const val EXTRA_PERCAKAPAN_ID = "extra_percakapan_id"
 
+        // Menyusun Intent untuk membuka chat berdasarkan barang yang akan dibicarakan.
         fun forProduct(
             context: Context,
             barangId: Long
@@ -45,6 +49,7 @@ class ChatActivity : AppCompatActivity() {
                 .putExtra(EXTRA_BARANG_ID, barangId)
         }
 
+        // Menyusun Intent untuk membuka percakapan yang sudah ada.
         fun forConversation(
             context: Context,
             percakapanId: String
@@ -54,6 +59,7 @@ class ChatActivity : AppCompatActivity() {
         }
     }
 
+    // Menyiapkan keadaan awal layar, tampilan, dan tindakan pengguna ketika komponen dibuat.
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -72,7 +78,9 @@ class ChatActivity : AppCompatActivity() {
     }
 
     // WINDOW INSETS
+    // Memberi jarak dari bilah sistem dan keyboard agar isi layar tidak tertutup.
     private fun setupWindowInsets() {
+        // Menyesuaikan jarak isi layar terhadap bilah sistem agar komponen tidak tertutup.
         ViewCompat.setOnApplyWindowInsetsListener(
             binding.root
         ) { view, insets ->
@@ -94,23 +102,30 @@ class ChatActivity : AppCompatActivity() {
     }
 
     // NAVIGATION
+    // Menghubungkan tombol kembali dengan navigasi keluar dari layar chat.
     private fun setupNavigation() {
+        // Menghubungkan tombol kembali dengan navigasi ke tampilan sebelumnya.
         binding.btnBackChat.setOnClickListener {
             finish()
         }
     }
 
+    // Menghubungkan tombol dan bagian layar dengan tindakan pengguna.
     private fun setupActions() {
+        // Saat ditekan: memvalidasi teks, mengirim pesan, dan memperbarui daftar setelah pengiriman.
         binding.btnSendMessage.setOnClickListener {
             sendMessage()
         }
     }
 
     // MEMULAI PERCAKAPAN
+    // Memvalidasi sesi, membuka percakapan, dan memulai pemuatan pesan.
     private fun startChat() {
 
+        // Menjalankan pekerjaan asinkron sesuai umur layar agar pemuatan tidak memblokir interaksi pengguna.
         lifecycleScope.launch {
 
+            // Menjalankan pembaruan hanya selama layar berada pada keadaan lifecycle yang ditentukan.
             repeatOnLifecycle(Lifecycle.State.STARTED) {
 
                 while (isActive) {
@@ -142,6 +157,7 @@ class ChatActivity : AppCompatActivity() {
     }
 
     // SETUP IDENTITAS PEMBELI / PENJUAL
+    // Memasang identitas percakapan lalu menyiapkan tampilan dan pemuatan pesannya.
     private suspend fun setupConversation() {
 
         val userId = ChatRepository.getCurrentUserId()
@@ -194,6 +210,7 @@ class ChatActivity : AppCompatActivity() {
     }
 
     // PERIKSA AKUN YANG LOGIN
+    // Memastikan akun yang sedang aktif masih sama dengan pemilik sesi chat.
     private suspend fun checkCurrentUser() {
         val activeUser = ChatRepository.getCurrentUserId()
 
@@ -204,6 +221,7 @@ class ChatActivity : AppCompatActivity() {
     }
 
     // AMBIL PESAN DARI SUPABASE
+    // Memuat ulang pesan percakapan dan memperbarui tampilan serta status baca.
     private suspend fun refreshMessages(
         forceScroll: Boolean = false
     ) {
@@ -255,6 +273,7 @@ class ChatActivity : AppCompatActivity() {
     }
 
     // KIRIM PESAN
+    // Memvalidasi teks, mengirim pesan, dan memperbarui daftar setelah pengiriman.
     private fun sendMessage() {
 
         val id = percakapanId ?: return
@@ -273,6 +292,7 @@ class ChatActivity : AppCompatActivity() {
         binding.btnSendMessage.isEnabled = false
         binding.btnSendMessage.text = "..."
 
+        // Menjalankan pekerjaan asinkron sesuai umur layar agar pemuatan tidak memblokir interaksi pengguna.
         lifecycleScope.launch {
 
             var sent = false
@@ -329,6 +349,7 @@ class ChatActivity : AppCompatActivity() {
         }
     }
 
+    // Membandingkan akun sesi saat ini dengan akun yang membuka percakapan.
     private fun RetrofitClientUserMatches(): Boolean {
         return currentUserId != null &&
                 currentUserId ==
@@ -336,6 +357,7 @@ class ChatActivity : AppCompatActivity() {
                     .getSession()?.user?.id
     }
 
+    // Menampilkan keterangan keadaan atau kegagalan pemuatan chat.
     private fun showStatus(message: String) {
         binding.txtChatStatus.text = message
 
@@ -347,6 +369,7 @@ class ChatActivity : AppCompatActivity() {
             }
     }
 
+    // Menampilkan pemberitahuan singkat melalui Toast.
     private fun toast(message: String) {
         Toast.makeText(
             this,
@@ -355,6 +378,7 @@ class ChatActivity : AppCompatActivity() {
         ).show()
     }
 
+    // Melepas pekerjaan atau komponen terkait ketika activity ditutup.
     override fun onDestroy() {
         binding.rvChat.adapter = null
         super.onDestroy()

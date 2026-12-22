@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Mengatur susunan komponen sesuai posisi dan jarak dalam wadah ini. -->
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -9,6 +10,7 @@
     android:padding="24dp"
     tools:context=".tutorial.Tutorial2Fragment">
 
+    <!-- Menampilkan gambar atau ikon Icon Pesan sebagai bagian dari informasi layar. -->
     <ImageView
         android:id="@+id/imgLogo"
         android:layout_width="120dp"
@@ -22,6 +24,7 @@
         app:layout_constraintTop_toTopOf="parent"
         app:tint="#FFFFFF" />
 
+    <!-- Menampilkan teks Fitur Pesan &amp; Chat! dengan ukuran dan warna yang ditetapkan. -->
     <TextView
         android:id="@+id/tvTitle"
         android:layout_width="0dp"
@@ -37,6 +40,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/imgLogo" />
 
+    <!-- Menampilkan teks Dengan fitur ini, kamu bisa langsung bertanya detail barang dan tawar harga dengan penjual secara mu dengan ukuran dan warna yang ditetapkan. -->
     <TextView
         android:id="@+id/tvDesc"
         android:layout_width="0dp"

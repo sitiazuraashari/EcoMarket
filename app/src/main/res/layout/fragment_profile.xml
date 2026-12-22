@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Membuat isi bagian dapat digulir ketika lebih panjang atau lebar dari layar. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+<!-- Mengatur susunan komponen secara vertikal. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
@@ -10,6 +12,7 @@
     android:orientation="vertical"
     android:padding="24dp">
 
+    <!-- Menampilkan gambar atau ikon Profile Picture sebagai bagian dari informasi layar. -->
     <ImageView
         android:id="@+id/imgProfile"
         android:layout_width="100dp"
@@ -19,6 +22,7 @@
         android:scaleType="centerCrop"
         android:src="@drawable/profile" />
 
+    <!-- Menampilkan nama akun aktif; teks XML hanya nilai awal yang diganti setelah profil dibaca. -->
     <TextView
         android:id="@+id/txtNama"
         android:layout_width="wrap_content"
@@ -30,6 +34,7 @@
         android:textSize="20sp"
         android:textStyle="bold" />
 
+    <!-- Menampilkan email akun yang sedang login. -->
     <TextView
         android:id="@+id/txtEmail"
         android:layout_width="wrap_content"
@@ -40,6 +45,7 @@
         android:textSize="14sp" />
 
     <!-- Card Riwayat Pemesanan -->
+    <!-- Membuka daftar pesanan pengguna. -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/btnRiwayatPemesanan"
         android:layout_width="match_parent"
@@ -53,6 +59,7 @@
         app:strokeColor="#E0E0E0"
         app:strokeWidth="1dp">
 
+        <!-- Mengatur susunan komponen riwayat content secara mendatar. -->
         <LinearLayout
             android:id="@+id/layoutRiwayatContent"
             android:layout_width="match_parent"
@@ -61,6 +68,7 @@
             android:orientation="horizontal"
             android:padding="16dp">
 
+            <!-- Menampilkan gambar atau ikon Riwayat Icon sebagai bagian dari informasi layar. -->
             <ImageView
                 android:layout_width="24dp"
                 android:layout_height="24dp"
@@ -68,6 +76,7 @@
                 android:src="@drawable/ic_history"
                 app:tint="#173B2A" />
 
+            <!-- Menampilkan teks Pesanan saya dengan ukuran dan warna yang ditetapkan. -->
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -78,6 +87,7 @@
                 android:textColor="#173B2A"
                 android:textSize="15sp" />
 
+            <!-- Menampilkan gambar atau ikon Arrow Icon sebagai bagian dari informasi layar. -->
             <ImageView
                 android:layout_width="20dp"
                 android:layout_height="20dp"
@@ -91,39 +101,50 @@
     </com.google.android.material.card.MaterialCardView>
 
     <!-- Card Kelola Pengguna Supabase (Admin) -->
+    <!-- Membuka daftar notifikasi milik akun aktif. -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/btnNotifications" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:layout_marginTop="12dp" android:clickable="true" android:focusable="true"
         android:foreground="?attr/selectableItemBackground" app:cardCornerRadius="14dp"
         app:cardBackgroundColor="@color/white" app:cardElevation="2dp" app:strokeColor="#E0E0E0" app:strokeWidth="1dp">
+        <!-- Mengatur susunan komponen sesuai posisi dan jarak dalam wadah ini. -->
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:gravity="center_vertical" android:padding="16dp">
+            <!-- Menampilkan gambar atau ikon sebagai bagian dari informasi layar. -->
             <ImageView android:layout_width="24dp" android:layout_height="24dp"
                 android:src="@drawable/ic_notifications" app:tint="@color/forest_leaf" android:importantForAccessibility="no" />
+            <!-- Menampilkan teks Notifikasi dengan ukuran dan warna yang ditetapkan. -->
             <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
                 android:layout_marginStart="14dp" android:text="Notifikasi" android:fontFamily="@font/poppins_semibold"
                 android:textSize="15sp" android:textColor="@color/forest_leaf" />
+            <!-- Menampilkan gambar atau ikon sebagai bagian dari informasi layar. -->
             <ImageView android:layout_width="20dp" android:layout_height="20dp" android:rotation="180"
                 android:src="@drawable/ic_arrow_back" app:tint="@color/grey_text" android:importantForAccessibility="no" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
+    <!-- Membuka ulasan dan reputasi akun sebagai penjual. -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/btnMyReputation" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:layout_marginTop="12dp" android:clickable="true" android:focusable="true"
         android:foreground="?attr/selectableItemBackground" app:cardCornerRadius="14dp"
         app:cardBackgroundColor="@color/white" app:cardElevation="2dp" app:strokeColor="#E0E0E0" app:strokeWidth="1dp">
+        <!-- Mengatur susunan komponen sesuai posisi dan jarak dalam wadah ini. -->
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:gravity="center_vertical" android:padding="16dp">
+            <!-- Menampilkan gambar atau ikon sebagai bagian dari informasi layar. -->
             <ImageView android:layout_width="24dp" android:layout_height="24dp"
                 android:src="@drawable/ic_commerce_star" app:tint="@color/forest_leaf" android:importantForAccessibility="no" />
+            <!-- Menampilkan teks Ulasan toko saya dengan ukuran dan warna yang ditetapkan. -->
             <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
                 android:layout_marginStart="14dp" android:text="Ulasan toko saya" android:fontFamily="@font/poppins_semibold"
                 android:textSize="15sp" android:textColor="@color/forest_leaf" />
+            <!-- Menampilkan gambar atau ikon sebagai bagian dari informasi layar. -->
             <ImageView android:layout_width="20dp" android:layout_height="20dp" android:rotation="180"
                 android:src="@drawable/ic_arrow_back" app:tint="@color/grey_text" android:importantForAccessibility="no" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
+    <!-- Membuka informasi profil yang dapat dikelola. -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/btnKelolaPengguna"
         android:layout_width="match_parent"
@@ -137,6 +158,7 @@
         app:strokeColor="#E0E0E0"
         app:strokeWidth="1dp">
 
+        <!-- Mengatur susunan komponen pengguna content secara mendatar. -->
         <LinearLayout
             android:id="@+id/layoutPenggunaContent"
             android:layout_width="match_parent"
@@ -145,6 +167,7 @@
             android:orientation="horizontal"
             android:padding="16dp">
 
+            <!-- Menampilkan gambar atau ikon Pengguna Icon sebagai bagian dari informasi layar. -->
             <ImageView
                 android:layout_width="24dp"
                 android:layout_height="24dp"
@@ -152,6 +175,7 @@
                 android:src="@drawable/ic_person"
                 app:tint="#173B2A" />
 
+            <!-- Menampilkan teks Informasi akun dengan ukuran dan warna yang ditetapkan. -->
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -162,6 +186,7 @@
                 android:textColor="#173B2A"
                 android:textSize="15sp" />
 
+            <!-- Menampilkan gambar atau ikon Arrow Icon sebagai bagian dari informasi layar. -->
             <ImageView
                 android:layout_width="20dp"
                 android:layout_height="20dp"
@@ -174,6 +199,7 @@
 
     </com.google.android.material.card.MaterialCardView>
 
+    <!-- Memulai konfirmasi logout. -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnLogout"
         android:layout_width="match_parent"

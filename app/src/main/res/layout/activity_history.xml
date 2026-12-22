@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Mengatur susunan komponen main sesuai posisi dan jarak dalam wadah ini. -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -9,6 +10,7 @@
     tools:context=".HistoryActivity">
 
     <!-- Header / Toolbar -->
+    <!-- Mengatur susunan komponen history header sesuai posisi dan jarak dalam wadah ini. -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/layoutHistoryHeader"
         android:layout_width="match_parent"
@@ -18,6 +20,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
+        <!-- Menampilkan gambar atau ikon Back sebagai bagian dari informasi layar. -->
         <ImageView
             android:id="@+id/btnBackHistory"
             android:layout_width="44dp"
@@ -32,6 +35,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
+        <!-- Menampilkan teks Riwayat Pemesanan dengan ukuran dan warna yang ditetapkan. -->
         <TextView
             android:id="@+id/txtHistoryHeaderTitle"
             android:layout_width="wrap_content"
@@ -48,6 +52,7 @@
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <!-- RecyclerView List History -->
+    <!-- Menampilkan riwayat checkout lokal lama melalui HistoryAdapter. -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvHistory"
         android:layout_width="0dp"
@@ -61,6 +66,7 @@
         tools:listitem="@layout/item_history" />
 
     <!-- Empty State View -->
+    <!-- Menampilkan keterangan ketika riwayat checkout lokal kosong. -->
     <LinearLayout
         android:id="@+id/layoutEmptyHistory"
         android:layout_width="wrap_content"
@@ -73,6 +79,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/layoutHistoryHeader">
 
+        <!-- Menampilkan gambar atau ikon Empty Cart sebagai bagian dari informasi layar. -->
         <ImageView
             android:layout_width="80dp"
             android:layout_height="80dp"
@@ -80,6 +87,7 @@
             android:src="@drawable/ic_cart"
             app:tint="#CCCCCC" />
 
+        <!-- Menampilkan teks Belum Ada Riwayat Pemesanan dengan ukuran dan warna yang ditetapkan. -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -89,6 +97,7 @@
             android:textColor="#555555"
             android:textSize="16sp" />
 
+        <!-- Menampilkan teks Pesanan yang kamu checkout akan muncul di sini. dengan ukuran dan warna yang ditetapkan. -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

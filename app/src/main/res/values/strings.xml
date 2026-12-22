@@ -1,7 +1,12 @@
+<!-- Mengumpulkan nilai resource yang dapat dipakai ulang oleh layout dan kode Kotlin. -->
 <resources>
+    <!-- Menyediakan teks app_name agar dapat dipakai dari layout atau kode melalui resource. -->
     <string name="app_name">Azura_Project</string>
+    <!-- Menyediakan teks no_matching_products agar dapat dipakai dari layout atau kode melalui resource. -->
     <string name="no_matching_products">Tidak ada produk yang cocok. Coba kategori lain atau ubah pencarian.</string>
+    <!-- Menyediakan teks products_load_failed agar dapat dipakai dari layout atau kode melalui resource. -->
     <string name="products_load_failed">Gagal memuat produk. Coba buka kembali halaman ini.</string>
     <!-- TODO: Remove or change this placeholder text -->
+    <!-- Menyediakan teks hello_blank_fragment agar dapat dipakai dari layout atau kode melalui resource. -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>

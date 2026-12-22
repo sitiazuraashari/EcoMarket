@@ -1,5 +1,7 @@
 package com.example.azura_project.ui.content
 
+// Menampilkan halaman kedua pengenalan aplikasi.
+
 
 
 import android.os.Bundle
@@ -10,6 +12,7 @@ import androidx.fragment.app.Fragment
 import com.example.azura_project.R
 
 class Tutorial2Fragment : Fragment() {
+    // Membentuk tampilan fragment dari layout XML agar dapat ditampilkan oleh activity.
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,

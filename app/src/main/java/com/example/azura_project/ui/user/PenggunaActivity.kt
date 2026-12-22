@@ -1,5 +1,7 @@
 package com.example.azura_project.ui.user
 
+// Mengatur tampilan dan pengelolaan data profil pengguna melalui API Supabase.
+
 
 
 import android.content.Intent
@@ -24,6 +26,7 @@ class PenggunaActivity : AppCompatActivity() {
     private lateinit var binding: ActivityPenggunaBinding
     private var pengguna: Pengguna? = null
 
+    // Menyiapkan keadaan awal layar, tampilan, dan tindakan pengguna ketika komponen dibuat.
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -31,6 +34,7 @@ class PenggunaActivity : AppCompatActivity() {
         binding = ActivityPenggunaBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        // Menyesuaikan jarak isi layar terhadap bilah sistem agar komponen tidak tertutup.
         ViewCompat.setOnApplyWindowInsetsListener(binding.main) { _, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             binding.layoutPenggunaHeader.setPadding(
@@ -45,8 +49,11 @@ class PenggunaActivity : AppCompatActivity() {
 
         RetrofitClient.init(this)
 
+        // Menghubungkan tombol kembali dengan navigasi ke tampilan sebelumnya.
         binding.btnBackPengguna.setOnClickListener { finish() }
+        // Saat ditekan: mengambil profil berdasarkan ID Auth akun aktif lalu mengisi kartu informasi dan cache profil.
         binding.btnRetryPengguna.setOnClickListener { loadData() }
+        // Saat ditekan: menampilkan dialog untuk mengatur API key yang digunakan koneksi aplikasi.
         binding.btnAturApiKeyPengguna.setOnClickListener { keyDialog() }
         binding.btnEditPengguna.setOnClickListener {
             val user = pengguna
@@ -59,12 +66,14 @@ class PenggunaActivity : AppCompatActivity() {
         loadData()
     }
 
+    // Mengambil profil berdasarkan ID Auth akun aktif lalu mengisi kartu informasi dan cache profil.
     private fun loadData() {
         val prefs = getSharedPreferences("user_pref", MODE_PRIVATE)
 
         binding.progressBarPengguna.visibility = View.VISIBLE
         binding.cardInformasiDisplay.visibility = View.GONE
         binding.layoutErrorPengguna.visibility = View.GONE
+        // Menjalankan pekerjaan asinkron sesuai umur layar agar pemuatan tidak memblokir interaksi pengguna.
         lifecycleScope.launch {
             try {
                 val session = RetrofitClient.getValidSession()
@@ -93,6 +102,7 @@ class PenggunaActivity : AppCompatActivity() {
         }
     }
 
+    // Mengisi kartu profil dengan nama, email, telepon, alamat, dan peran pengguna yang diterima.
     private fun tampilData(user: Pengguna) {
         binding.cardInformasiDisplay.visibility = View.VISIBLE
         binding.layoutErrorPengguna.visibility = View.GONE
@@ -106,6 +116,7 @@ class PenggunaActivity : AppCompatActivity() {
         binding.btnDeletePengguna.isEnabled = true
     }
 
+    // Menampilkan data profil dalam dialog edit dan menyimpan perubahan melalui API.
     private fun editDialog(user: Pengguna) {
         val id = user.id ?: run { pesan("ID akun kosong"); return }
         val form = DialogFormPenggunaBinding.inflate(layoutInflater)
@@ -135,6 +146,7 @@ class PenggunaActivity : AppCompatActivity() {
                 "alamat" to form.editPenggunaAlamat.text.toString().trim()
             )
             form.btnSaveDialogPengguna.isEnabled = false
+            // Menjalankan pekerjaan asinkron sesuai umur layar agar pemuatan tidak memblokir interaksi pengguna.
             lifecycleScope.launch {
                 try {
                     val result = RetrofitClient.instance.updatePengguna(
@@ -157,6 +169,7 @@ class PenggunaActivity : AppCompatActivity() {
         dialog.show()
     }
 
+    // Menampilkan konfirmasi sebelum meminta penghapusan pengguna.
     private fun konfirmasiHapus(user: Pengguna) {
         val id = user.id ?: run { pesan("ID akun kosong"); return }
         AlertDialog.Builder(this)
@@ -166,7 +179,9 @@ class PenggunaActivity : AppCompatActivity() {
             .setNegativeButton("Batal", null).show()
     }
 
+    // Menghapus profil, memeriksa hasil penghapusan di server, lalu membersihkan sesi dan membuka login; akun Auth tetap ada.
     private fun hapusData(id: Long) {
+        // Menjalankan pekerjaan asinkron sesuai umur layar agar pemuatan tidak memblokir interaksi pengguna.
         lifecycleScope.launch {
             try {
                 val result = RetrofitClient.instance.deletePengguna(idFilter = "eq.$id")
@@ -194,6 +209,7 @@ class PenggunaActivity : AppCompatActivity() {
         }
     }
 
+    // Menampilkan dialog untuk mengatur API key yang digunakan koneksi aplikasi.
     private fun keyDialog() {
         val input = EditText(this).apply { hint = "Supabase Publishable Key" }
         AlertDialog.Builder(this).setTitle("Atur API Key").setView(input)
@@ -205,6 +221,7 @@ class PenggunaActivity : AppCompatActivity() {
             }.setNegativeButton("Batal", null).show()
     }
 
+    // Menampilkan informasi kegagalan permintaan data pengguna.
     private fun tampilError(message: String) {
         binding.progressBarPengguna.visibility = View.GONE
         binding.cardInformasiDisplay.visibility = View.GONE
@@ -212,5 +229,6 @@ class PenggunaActivity : AppCompatActivity() {
         binding.txtErrorPenggunaMessage.text = message
     }
 
+    // Menampilkan pesan singkat jika context fragment atau activity masih tersedia.
     private fun pesan(msg: String) = Toast.makeText(this, msg, Toast.LENGTH_LONG).show()
 }
