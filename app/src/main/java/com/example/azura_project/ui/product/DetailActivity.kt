@@ -1,38 +1,52 @@
 package com.example.azura_project.ui.product
 
-import com.example.azura_project.ui.shopping.CheckoutActivity
-import com.example.azura_project.R
-
 import android.content.Intent
-import com.example.azura_project.ui.content.ChatActivity
-import com.example.azura_project.data.api.RetrofitClient
 import android.graphics.Color
 import android.os.Bundle
 import android.view.View
-import androidx.viewpager2.widget.ViewPager2
-import com.google.gson.Gson
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
+import androidx.viewpager2.widget.ViewPager2
+import com.example.azura_project.R
 import com.example.azura_project.data.AppDatabase
+import com.example.azura_project.data.api.RetrofitClient
 import com.example.azura_project.data.entity.CartEntity
 import com.example.azura_project.data.entity.FavoriteEntity
+import com.example.azura_project.data.repository.OrderRepository
 import com.example.azura_project.databinding.ActivityDetailBinding
+import com.example.azura_project.ui.content.ChatActivity
+import com.example.azura_project.ui.shopping.CheckoutActivity
+import com.example.azura_project.ui.shopping.SellerReviewsActivity
+import com.google.gson.Gson
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.CancellationException
-import com.example.azura_project.data.repository.OrderRepository
-import com.example.azura_project.ui.shopping.SellerReviewsActivity
 
 class DetailActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityDetailBinding
 
+    private val db by lazy {
+        AppDatabase.getInstance(applicationContext)
+    }
+
+    private lateinit var cartItem: CartEntity
+
+    private var sellerId: String? = null
+
+    private var cartBusy = false
+    private var cartAlreadyExists = false
+
+    private var photoCallback:
+            ViewPager2.OnPageChangeCallback? = null
+
     companion object {
+
         const val EXTRA_TITLE = "extra_title"
         const val EXTRA_PRICE = "extra_price"
         const val EXTRA_IMAGE_RES = "extra_image_res"
@@ -41,173 +55,757 @@ class DetailActivity : AppCompatActivity() {
         const val EXTRA_CONDITION = "extra_condition"
         const val EXTRA_DEFECTS = "extra_defects"
         const val EXTRA_PHOTOS = "extra_photos"
+
         const val EXTRA_BARANG_ID = "extra_barang_id"
         const val EXTRA_SELLER_ID = "extra_seller_id"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+
         super.onCreate(savedInstanceState)
+
         RetrofitClient.init(this)
+
         enableEdgeToEdge()
 
         binding = ActivityDetailBinding.inflate(layoutInflater)
+
         setContentView(binding.root)
 
-        ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+        // WINDOW INSETS
+
+        ViewCompat.setOnApplyWindowInsetsListener(
+            binding.main
+        ) { v, insets ->
+
+            val systemBars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars()
+            )
+
             v.setPadding(
                 systemBars.left,
                 systemBars.top,
                 systemBars.right,
                 systemBars.bottom
             )
+
             insets
         }
 
-        val title = intent.getStringExtra(EXTRA_TITLE) ?: "Produk Azura"
-        val price = intent.getStringExtra(EXTRA_PRICE) ?: "Rp50.000"
-        val imageRes = intent.getIntExtra(EXTRA_IMAGE_RES, 0)
-        val description = intent.getStringExtra(EXTRA_DESC).orEmpty()
-        val condition = intent.getStringExtra(EXTRA_CONDITION).orEmpty()
-        val defects = intent.getStringExtra(EXTRA_DEFECTS).orEmpty()
-        val photos = intent.getStringArrayListExtra(EXTRA_PHOTOS).orEmpty().filter { it.startsWith("https://") }
+        // DATA PRODUK
+
+        val title = intent.getStringExtra(EXTRA_TITLE)
+            ?: "Produk EcoMarket"
+
+        val price = intent.getStringExtra(EXTRA_PRICE)
+            ?: "Rp50.000"
+
+        val imageRes =
+            intent.getIntExtra(EXTRA_IMAGE_RES, 0)
+
+        val description =
+            intent.getStringExtra(EXTRA_DESC).orEmpty()
+
+        val condition =
+            intent.getStringExtra(EXTRA_CONDITION).orEmpty()
+
+        val defects =
+            intent.getStringExtra(EXTRA_DEFECTS).orEmpty()
+
+        val photos =
+            intent.getStringArrayListExtra(EXTRA_PHOTOS)
+                .orEmpty()
+                .filter { it.startsWith("https://") }
+                .distinct()
+
+        val barangId =
+            intent.getLongExtra(EXTRA_BARANG_ID, 0L)
+
+        sellerId =
+            intent.getStringExtra(EXTRA_SELLER_ID)
 
         binding.txtDetailTitle.text = title
-        val barangId = intent.getLongExtra(EXTRA_BARANG_ID, 0)
-        val sellerId = intent.getStringExtra(EXTRA_SELLER_ID)
-        binding.btnChatSeller.visibility = if (barangId > 0 &&
-            (sellerId == null || sellerId != RetrofitClient.getSession()?.user?.id)) View.VISIBLE else View.GONE
-        binding.btnChatSeller.setOnClickListener {
-            startActivity(ChatActivity.forProduct(this, barangId))
-        }
-        binding.btnDirectCheckout.text = "Checkout | $price"
-        binding.txtDetailDesc.text = description.ifBlank { "Deskripsi belum tersedia." }
-        binding.txtCondition.text = "Kondisi: ${condition.ifBlank { "Belum diinformasikan" }}"
-        binding.txtDefects.text = "Catatan cacat: ${defects.ifBlank { "Belum diinformasikan penjual" }}"
-        val rating = intent.getStringExtra(EXTRA_RATING).orEmpty()
-        binding.layoutRating.visibility = if (rating.isBlank()) View.GONE else View.VISIBLE
+
+        binding.btnDirectCheckout.text =
+            "Checkout | $price"
+
+        binding.txtDetailDesc.text =
+            description.ifBlank {
+                "Deskripsi belum tersedia."
+            }
+
+        binding.txtCondition.text =
+            "Kondisi: ${condition.ifBlank {
+                "Belum diinformasikan"
+            }}"
+
+        binding.txtDefects.text =
+            "Catatan cacat: ${defects.ifBlank {
+                "Belum diinformasikan penjual"
+            }}"
+
+        // RATING
+
+        val rating =
+            intent.getStringExtra(EXTRA_RATING).orEmpty()
+
+        binding.layoutRating.visibility =
+
+            if (rating.isBlank()) {
+                View.GONE
+            } else {
+                View.VISIBLE
+            }
+
         binding.txtDetailRating.text = rating
+
         binding.layoutQuantity.visibility = View.GONE
-        binding.photoPager.adapter = ProductPhotoAdapter(photos, imageRes.takeIf { it != 0 } ?: R.drawable.tas)
+
+        // FOTO PRODUK
+
+        binding.photoPager.adapter = ProductPhotoAdapter(
+
+            photos,
+
+            imageRes.takeIf {
+                it != 0
+            } ?: R.drawable.tas
+        )
+
         fun updatePhotoLabel(position: Int) {
-            binding.txtPhotoCount.text = if (photos.isEmpty()) "Foto barang belum tersedia • gambar ilustrasi"
-                else "Foto ${position + 1}/${photos.size}" + if (photos.size > 1) " • Geser untuk melihat sisi lain" else ""
+
+            binding.txtPhotoCount.text =
+
+                if (photos.isEmpty()) {
+
+                    "Foto barang belum tersedia • gambar ilustrasi"
+
+                } else {
+
+                    "Foto ${position + 1}/${photos.size}" +
+
+                            if (photos.size > 1) {
+
+                                " • Geser untuk melihat sisi lain"
+
+                            } else {
+
+                                ""
+                            }
+                }
         }
-        binding.photoPager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
-            override fun onPageSelected(position: Int) = updatePhotoLabel(position)
-        })
-        binding.photoPager.setCurrentItem(savedInstanceState?.getInt("photo_index") ?: 0, false)
-        updatePhotoLabel(binding.photoPager.currentItem)
+
+        photoCallback =
+            object : ViewPager2.OnPageChangeCallback() {
+
+                override fun onPageSelected(position: Int) {
+
+                    updatePhotoLabel(position)
+                }
+            }
+
+        photoCallback?.let {
+
+            binding.photoPager.registerOnPageChangeCallback(it)
+        }
+
+        val savedPosition =
+            savedInstanceState?.getInt("photo_index") ?: 0
+
+        binding.photoPager.setCurrentItem(
+
+            savedPosition.coerceIn(
+                0,
+                photos.lastIndex.coerceAtLeast(0)
+            ),
+
+            false
+        )
+
+        updatePhotoLabel(
+            binding.photoPager.currentItem
+        )
+
+        // TOMBOL KEMBALI
 
         binding.btnBackDetail.setOnClickListener {
+
             finish()
         }
 
-        val db = AppDatabase.getInstance(applicationContext)
+        // ==============================
+        // CHAT PENJUAL
+        // ==============================
 
-        // Check favorite status in Room Database
-        lifecycleScope.launch(Dispatchers.IO) {
-            val isFav = db.favoriteDao().isFavorite(title)
-            withContext(Dispatchers.Main) {
-                if (isFav) {
-                    binding.btnFavoriteDetail.setColorFilter(Color.parseColor("#E53935"))
-                } else {
-                    binding.btnFavoriteDetail.setColorFilter(Color.parseColor("#B0BEC5"))
-                }
+        binding.btnChatSeller.visibility =
+
+            if (barangId > 0 &&
+                (sellerId == null || !isOwnProduct())
+            ) {
+
+                View.VISIBLE
+
+            } else {
+
+                View.GONE
             }
-        }
 
-        // Toggle Favorite Button
-        binding.btnFavoriteDetail.setOnClickListener {
-            lifecycleScope.launch(Dispatchers.IO) {
-                val isFav = db.favoriteDao().isFavorite(title)
-                if (isFav) {
-                    db.favoriteDao().deleteFavoriteByName(title)
-                    withContext(Dispatchers.Main) {
-                        binding.btnFavoriteDetail.setColorFilter(Color.parseColor("#B0BEC5"))
-                        Toast.makeText(this@DetailActivity, "'$title' dihapus dari Favorit", Toast.LENGTH_SHORT).show()
-                    }
-                } else {
-                    val fav = FavoriteEntity(
-                        productName = title,
-                        price = price,
-                        imageRes = if (imageRes != 0) imageRes else R.drawable.tas,
-                        description = description, condition = condition, defects = defects,
-                        photoUrlsJson = Gson().toJson(photos),
-                        productId = barangId.takeIf { it > 0 }, sellerId = sellerId
-                    )
-                    db.favoriteDao().insertFavorite(fav)
-                    withContext(Dispatchers.Main) {
-                        binding.btnFavoriteDetail.setColorFilter(Color.parseColor("#E53935"))
-                        Toast.makeText(this@DetailActivity, "'$title' disimpan ke Favorit ❤️", Toast.LENGTH_SHORT).show()
-                    }
-                }
+        binding.btnChatSeller.setOnClickListener {
+
+            if (isOwnProduct()) {
+
+                toast("Kamu tidak bisa chat dengan akun sendiri")
+
+                return@setOnClickListener
             }
-        }
 
-        // Tombol Add to Cart (Memasukkan ke Keranjang Toolbar)
-        binding.btnAddToCart.setOnClickListener {
-            val cartItem = CartEntity(
-                productName = title,
-                price = price,
-                imageRes = imageRes,
-                productId = barangId.takeIf { it > 0 }
+            startActivity(
+                ChatActivity.forProduct(
+                    this,
+                    barangId
+                )
             )
+        }
 
-            lifecycleScope.launch(Dispatchers.IO) {
-                AppDatabase.getInstance(applicationContext).cartDao().insertCartItem(cartItem)
-                withContext(Dispatchers.Main) {
-                    Toast.makeText(
-                        this@DetailActivity,
-                        "'$title' berhasil ditambahkan ke Keranjang!",
-                        Toast.LENGTH_SHORT
-                    ).show()
+        // ==============================
+        // DATA FAVORIT
+        // ==============================
+
+        binding.btnFavoriteDetail.isEnabled = false
+
+        lifecycleScope.launch {
+
+            try {
+
+                val isFav = withContext(Dispatchers.IO) {
+
+                    db.favoriteDao().isFavorite(title)
+                }
+
+                binding.btnFavoriteDetail.setColorFilter(
+
+                    Color.parseColor(
+
+                        if (isFav) {
+                            "#E53935"
+                        } else {
+                            "#B0BEC5"
+                        }
+                    )
+                )
+
+            } catch (e: CancellationException) {
+
+                throw e
+
+            } catch (e: Exception) {
+
+                toast("Gagal memuat status favorit")
+
+            } finally {
+
+                binding.btnFavoriteDetail.isEnabled = true
+            }
+        }
+
+        // ==============================
+        // TOMBOL FAVORIT
+        // ==============================
+
+        binding.btnFavoriteDetail.setOnClickListener {
+
+            binding.btnFavoriteDetail.isEnabled = false
+
+            lifecycleScope.launch {
+
+                try {
+
+                    val isAdded = withContext(Dispatchers.IO) {
+
+                        val dao = db.favoriteDao()
+
+                        val isFav = dao.isFavorite(title)
+
+                        if (isFav) {
+
+                            dao.deleteFavoriteByName(title)
+
+                            false
+
+                        } else {
+
+                            val fav = FavoriteEntity(
+
+                                productName = title,
+
+                                price = price,
+
+                                imageRes = if (imageRes != 0) {
+                                    imageRes
+                                } else {
+                                    R.drawable.tas
+                                },
+
+                                description = description,
+
+                                condition = condition,
+
+                                defects = defects,
+
+                                photoUrlsJson = Gson().toJson(photos),
+
+                                productId = barangId.takeIf {
+                                    it > 0
+                                },
+
+                                sellerId = sellerId
+                            )
+
+                            dao.insertFavorite(fav)
+
+                            true
+                        }
+                    }
+
+                    binding.btnFavoriteDetail.setColorFilter(
+
+                        Color.parseColor(
+
+                            if (isAdded) {
+
+                                "#E53935"
+
+                            } else {
+
+                                "#B0BEC5"
+                            }
+                        )
+                    )
+
+                    toast(
+
+                        if (isAdded) {
+
+                            "'$title' disimpan ke Favorit ❤️"
+
+                        } else {
+
+                            "'$title' dihapus dari Favorit"
+                        }
+                    )
+
+                } catch (e: CancellationException) {
+
+                    throw e
+
+                } catch (e: Exception) {
+
+                    toast("Gagal memperbarui favorit")
+
+                } finally {
+
+                    binding.btnFavoriteDetail.isEnabled = true
                 }
             }
         }
 
-        // Tombol Direct Checkout (Langsung ke Form Checkout)
-        binding.btnDirectCheckout.setOnClickListener {
-            val intent = Intent(this, CheckoutActivity::class.java).apply {
-                putExtra(CheckoutActivity.EXTRA_PRODUCT_ID, barangId)
-                putExtra(CheckoutActivity.EXTRA_PRODUCT_NAME, title)
-                putExtra(CheckoutActivity.EXTRA_PRODUCT_PRICE, price)
+        // ==============================
+        // DATA KERANJANG
+        // ==============================
+
+        cartItem = CartEntity(
+
+            productName = title,
+
+            price = price,
+
+            quantity = 1,
+
+            imageRes = imageRes,
+
+            productId = barangId.takeIf {
+                it > 0
             }
-            startActivity(intent)
+        )
+
+        binding.btnAddToCart.isEnabled = false
+
+        binding.btnAddToCart.setOnClickListener {
+
+            addToCart()
         }
+
+        // ==============================
+        // DIRECT CHECKOUT
+        // ==============================
+
+        binding.btnDirectCheckout.setOnClickListener {
+
+            if (barangId <= 0) {
+
+                toast("Buka ulang barang dari katalog")
+
+                return@setOnClickListener
+            }
+
+            if (isOwnProduct()) {
+
+                toast("Kamu tidak dapat membeli barang sendiri")
+
+                return@setOnClickListener
+            }
+
+            val checkoutIntent = Intent(
+
+                this,
+
+                CheckoutActivity::class.java
+
+            ).apply {
+
+                putExtra(
+                    CheckoutActivity.EXTRA_PRODUCT_ID,
+                    barangId
+                )
+
+                putExtra(
+                    CheckoutActivity.EXTRA_PRODUCT_NAME,
+                    title
+                )
+
+                putExtra(
+                    CheckoutActivity.EXTRA_PRODUCT_PRICE,
+                    price
+                )
+            }
+
+            startActivity(checkoutIntent)
+        }
+
         if (barangId <= 0) {
+
             binding.btnDirectCheckout.isEnabled = false
-            binding.btnDirectCheckout.text = "Buka ulang barang dari katalog"
-        } else if (sellerId != null && sellerId == RetrofitClient.getSession()?.user?.id) {
+
+            binding.btnDirectCheckout.text =
+                "Buka ulang barang dari katalog"
+
+        } else if (isOwnProduct()) {
+
             binding.btnDirectCheckout.isEnabled = false
-            binding.btnDirectCheckout.text = "Ini barang milikmu"
+
+            binding.btnDirectCheckout.text =
+                "Ini barang milikmu"
         }
-        if (!sellerId.isNullOrBlank()) {
+
+        // ==============================
+        // ULASAN PENJUAL
+        // ==============================
+
+        val seller = sellerId
+
+        if (!seller.isNullOrBlank()) {
+
             binding.layoutRating.visibility = View.VISIBLE
-            binding.layoutRating.minimumHeight = (48 * resources.displayMetrics.density).toInt()
+
+            binding.layoutRating.minimumHeight =
+
+                (48 * resources.displayMetrics.density).toInt()
+
             binding.layoutRating.setOnClickListener {
-                startActivity(SellerReviewsActivity.intent(this, sellerId))
+
+                startActivity(
+
+                    SellerReviewsActivity.intent(
+                        this,
+                        seller
+                    )
+                )
             }
         }
     }
+
+    // ==============================
+    // CEK PEMILIK BARANG
+    // ==============================
+
+    private fun isOwnProduct(): Boolean {
+
+        val currentUserId =
+            RetrofitClient.getSession()?.user?.id
+
+        return !currentUserId.isNullOrBlank() &&
+                !sellerId.isNullOrBlank() &&
+                currentUserId == sellerId
+    }
+
+    // ==============================
+    // UPDATE TOMBOL KERANJANG
+    // ==============================
+
+    private fun updateCartButton() {
+
+        val currentUserId =
+            RetrofitClient.getSession()?.user?.id
+
+        when {
+
+            currentUserId.isNullOrBlank() -> {
+
+                binding.btnAddToCart.text = "Login kembali"
+
+                binding.btnAddToCart.isEnabled = false
+            }
+
+            isOwnProduct() -> {
+
+                binding.btnAddToCart.text = "Barang milikmu"
+
+                binding.btnAddToCart.isEnabled = false
+            }
+
+            cartBusy -> {
+
+                binding.btnAddToCart.text = "Mohon tunggu..."
+
+                binding.btnAddToCart.isEnabled = false
+            }
+
+            cartAlreadyExists -> {
+
+                binding.btnAddToCart.text = "Sudah di Keranjang"
+
+                binding.btnAddToCart.isEnabled = false
+            }
+
+            else -> {
+
+                binding.btnAddToCart.text = "+ Keranjang"
+
+                binding.btnAddToCart.isEnabled = true
+            }
+        }
+    }
+
+    // ==============================
+    // CEK STATUS KERANJANG
+    // ==============================
+
+    private fun refreshCartStatus() {
+
+        if (!::cartItem.isInitialized) return
+
+        if (cartBusy) return
+
+        if (isOwnProduct() ||
+            RetrofitClient.getSession()?.user?.id.isNullOrBlank()
+        ) {
+
+            updateCartButton()
+
+            return
+        }
+
+        cartBusy = true
+
+        updateCartButton()
+
+        lifecycleScope.launch {
+
+            try {
+
+                cartAlreadyExists = withContext(Dispatchers.IO) {
+
+                    db.cartDao().isInCart(
+
+                        productId = cartItem.productId,
+
+                        productName = cartItem.productName
+                    )
+                }
+
+            } catch (e: CancellationException) {
+
+                throw e
+
+            } catch (e: Exception) {
+
+                toast("Gagal memeriksa keranjang")
+
+            } finally {
+
+                cartBusy = false
+
+                updateCartButton()
+            }
+        }
+    }
+
+    // ==============================
+    // TAMBAH KERANJANG ANTI SPAM
+    // ==============================
+
+    private fun addToCart() {
+
+        if (cartBusy) return
+
+        if (RetrofitClient.getSession()?.user?.id.isNullOrBlank()) {
+
+            toast("Silakan login kembali")
+
+            updateCartButton()
+
+            return
+        }
+
+        if (isOwnProduct()) {
+
+            toast("Tidak bisa menambahkan barang milik sendiri")
+
+            updateCartButton()
+
+            return
+        }
+
+        if (cartAlreadyExists) {
+
+            toast("Barang ini sudah ada di keranjang")
+
+            updateCartButton()
+
+            return
+        }
+
+        // NONAKTIFKAN TOMBOL
+
+        cartBusy = true
+
+        updateCartButton()
+
+        lifecycleScope.launch {
+
+            try {
+
+                val berhasilDitambahkan =
+                    withContext(Dispatchers.IO) {
+
+                        db.cartDao().insertCartItem(cartItem)
+                    }
+
+                cartAlreadyExists = true
+
+                if (berhasilDitambahkan) {
+
+                    toast(
+                        "'${cartItem.productName}' berhasil ditambahkan ke Keranjang!"
+                    )
+
+                } else {
+
+                    toast(
+                        "Barang ini sudah ada di keranjang"
+                    )
+                }
+
+            } catch (e: CancellationException) {
+
+                throw e
+
+            } catch (e: Exception) {
+
+                toast(
+                    "Gagal menambahkan barang: ${e.localizedMessage}"
+                )
+
+            } finally {
+
+                cartBusy = false
+
+                updateCartButton()
+            }
+        }
+    }
+
+    // ==============================
+    // REFRESH DATA
+    // ==============================
 
     override fun onResume() {
+
         super.onResume()
-        val seller = intent.getStringExtra(EXTRA_SELLER_ID)?.takeIf { it.isNotBlank() } ?: return
-        binding.txtDetailRating.text = "Memuat reputasi penjual…"
+
+        // CEK ULANG KERANJANG
+
+        refreshCartStatus()
+
+        // REPUTASI PENJUAL
+
+        val seller =
+            sellerId?.takeIf {
+                it.isNotBlank()
+            } ?: return
+
+        binding.txtDetailRating.text =
+            "Memuat reputasi penjual…"
+
         lifecycleScope.launch {
+
             try {
-                val reputation = OrderRepository.instance.reputation(seller)
+
+                val reputation =
+                    OrderRepository.instance.reputation(seller)
+
                 binding.txtDetailRating.text = reputation?.let {
+
                     "Penjual ${it.average.toPlainString()}/5 • ${it.count} ulasan ›"
+
                 } ?: "Penjual belum memiliki ulasan ›"
-            } catch (e: CancellationException) { throw e }
-            catch (_: Exception) { binding.txtDetailRating.text = "Lihat ulasan penjual ›" }
+
+            } catch (e: CancellationException) {
+
+                throw e
+
+            } catch (_: Exception) {
+
+                binding.txtDetailRating.text =
+                    "Lihat ulasan penjual ›"
+            }
         }
     }
 
-    override fun onSaveInstanceState(outState: Bundle) {
+    private fun toast(message: String) {
+
+        Toast.makeText(
+
+            this,
+
+            message,
+
+            Toast.LENGTH_SHORT
+
+        ).show()
+    }
+
+    override fun onSaveInstanceState(
+        outState: Bundle
+    ) {
+
         super.onSaveInstanceState(outState)
-        outState.putInt("photo_index", binding.photoPager.currentItem)
+
+        outState.putInt(
+            "photo_index",
+            binding.photoPager.currentItem
+        )
+    }
+
+    override fun onDestroy() {
+
+        photoCallback?.let {
+
+            binding.photoPager.unregisterOnPageChangeCallback(it)
+        }
+
+        binding.photoPager.adapter = null
+
+        super.onDestroy()
     }
 }
