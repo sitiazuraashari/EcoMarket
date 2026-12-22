@@ -20,6 +20,9 @@ class DatabaseUpgradeTest {
     @Test
     fun upgradeFromVersion4RestoresCheckoutColumnsAndPreservesExistingData() = verifyUpgrade(4)
 
+    @Test
+    fun upgradeFromVersion5PreservesDataAndAddsProductReferences() = verifyUpgrade(5)
+
     private fun verifyUpgrade(fromVersion: Int) = runBlocking {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val name = "upgrade-feature-test-$fromVersion.db"
@@ -34,13 +37,15 @@ class DatabaseUpgradeTest {
             old.execSQL("INSERT INTO favorites VALUES (1, 'Buku uji', 'Rp25.000', 0, 123)")
             old.execSQL("INSERT INTO checkouts VALUES (1, 'Pembeli uji', '0800000000', 'Alamat uji', 'Buku uji', 'Rp25.000', 123)")
             old.execSQL("INSERT INTO cart_items VALUES (1, 'Keranjang lama', 'Rp10.000', 2, 0, 123)")
-            if (fromVersion == 4) {
+            if (fromVersion >= 4) {
                 // Reproduce the schema of the previously built APK, including its now-removed fields.
                 old.execSQL("ALTER TABLE favorites ADD COLUMN description TEXT NOT NULL DEFAULT ''")
                 old.execSQL("ALTER TABLE favorites ADD COLUMN condition TEXT NOT NULL DEFAULT ''")
                 old.execSQL("ALTER TABLE favorites ADD COLUMN defects TEXT NOT NULL DEFAULT ''")
                 old.execSQL("ALTER TABLE favorites ADD COLUMN photoUrlsJson TEXT NOT NULL DEFAULT '[]'")
                 old.execSQL("UPDATE favorites SET condition = 'Bekas Baik', defects = 'Goresan kecil'")
+            }
+            if (fromVersion == 4) {
                 old.execSQL("ALTER TABLE checkouts ADD COLUMN trackingToken TEXT NOT NULL DEFAULT ''")
                 old.execSQL("ALTER TABLE checkouts ADD COLUMN orderStatus TEXT NOT NULL DEFAULT ''")
                 old.execSQL("ALTER TABLE checkouts ADD COLUMN synced INTEGER NOT NULL DEFAULT 0")
@@ -49,12 +54,12 @@ class DatabaseUpgradeTest {
             old.version = fromVersion
         }
         val db = Room.databaseBuilder(context, AppDatabase::class.java, name)
-            .addMigrations(AppDatabase.MIGRATION_3_5, AppDatabase.MIGRATION_4_5).build()
+            .addMigrations(AppDatabase.MIGRATION_3_5, AppDatabase.MIGRATION_4_5, AppDatabase.MIGRATION_5_6).build()
         try {
             val favorite = db.favoriteDao().getAllFavorites().single()
             assertEquals("Buku uji", favorite.productName)
             assertEquals("[]", favorite.photoUrlsJson)
-            if (fromVersion == 4) {
+            if (fromVersion >= 4) {
                 assertEquals("Bekas Baik", favorite.condition)
                 assertEquals("Goresan kecil", favorite.defects)
             }
@@ -66,6 +71,9 @@ class DatabaseUpgradeTest {
             db.checkoutDao().insertCheckout(order.copy(id = 0, productName = "Pesanan baru"))
             assertEquals(2, db.checkoutDao().getAllCheckouts().size)
             assertEquals("Keranjang lama", db.cartDao().getAllCartItems().single().productName)
+            assertNull(db.cartDao().getAllCartItems().single().productId)
+            assertNull(favorite.productId)
+            assertNull(favorite.sellerId)
             db.favoriteDao().deleteFavorite(favorite)
             assertFalse(db.favoriteDao().isFavorite(favorite.productName))
             db.favoriteDao().insertFavorite(favorite)
@@ -73,6 +81,11 @@ class DatabaseUpgradeTest {
             db.cartDao().insertCartItem(CartEntity(productName = favorite.productName, price = favorite.price))
             assertEquals("Rp25.000", db.cartDao().getAllCartItems().first { it.productName == favorite.productName }.price)
             assertTrue(db.favoriteDao().isFavorite(favorite.productName))
+            db.cartDao().insertCartItem(CartEntity(productName = "Barang server", price = "Rp30.000", productId = 99L))
+            assertEquals(99L, db.cartDao().getAllCartItems().first { it.productName == "Barang server" }.productId)
+            db.cartDao().deleteByProductId(99L)
+            assertTrue(db.cartDao().getAllCartItems().none { it.productId == 99L })
+            assertTrue(db.cartDao().getAllCartItems().any { it.productName == "Keranjang lama" })
         } finally {
             db.close()
             context.deleteDatabase(name)

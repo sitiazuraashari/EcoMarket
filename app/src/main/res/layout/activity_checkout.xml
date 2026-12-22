@@ -198,6 +198,15 @@
             app:layout_constraintTop_toBottomOf="@id/lblAddress" />
 
         <!-- Submit Button -->
+        <TextView
+            android:id="@+id/txtCheckoutStatus"
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:fontFamily="@font/poppins_regular"
+            android:textSize="13sp" android:textColor="@color/rich_soil"
+            android:accessibilityLiveRegion="polite"
+            app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/editAddress" />
+
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSubmitOrder"
             android:layout_width="match_parent"
@@ -210,8 +219,14 @@
             android:textSize="15sp"
             app:backgroundTint="#234E1D"
             app:cornerRadius="28dp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/editAddress" />
+            app:layout_constraintTop_toBottomOf="@id/txtCheckoutStatus" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnOrderHistory" style="@style/Widget.EcoMarket.FilterButton"
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:text="Pesanan saya" android:layout_marginTop="8dp"
+            app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btnSubmitOrder" app:layout_constraintBottom_toBottomOf="parent" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

@@ -8,8 +8,10 @@
         <EditText android:id="@+id/editMaxPrice" style="@style/FormInput"
             android:hint="Maksimum — tanpa batas jika kosong" android:inputType="numberDecimal" />
         <TextView style="@style/FormLabel" android:text="Kondisi barang" android:labelFor="@id/spinnerCondition" />
-        <Spinner android:id="@+id/spinnerCondition" android:layout_width="match_parent" android:layout_height="48dp" />
+        <Spinner android:id="@+id/spinnerCondition" android:layout_width="match_parent" android:layout_height="48dp"
+            android:spinnerMode="dropdown" android:popupBackground="@color/white" />
         <TextView style="@style/FormLabel" android:text="Urutkan" android:labelFor="@id/spinnerOrder" />
-        <Spinner android:id="@+id/spinnerOrder" android:layout_width="match_parent" android:layout_height="48dp" />
+        <Spinner android:id="@+id/spinnerOrder" android:layout_width="match_parent" android:layout_height="48dp"
+            android:spinnerMode="dropdown" android:popupBackground="@color/white" />
     </LinearLayout>
 </ScrollView>

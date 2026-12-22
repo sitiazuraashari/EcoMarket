@@ -11,5 +11,6 @@ data class CartEntity(
     val price: String,
     val quantity: Int = 1,
     val imageRes: Int = 0,
-    val createdAt: Long = System.currentTimeMillis()
+    val createdAt: Long = System.currentTimeMillis(),
+    val productId: Long? = null
 )

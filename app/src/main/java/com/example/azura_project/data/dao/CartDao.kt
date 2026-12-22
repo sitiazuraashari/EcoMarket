@@ -19,4 +19,7 @@ interface CartDao {
 
     @Query("DELETE FROM cart_items")
     suspend fun clearCart()
+
+    @Query("DELETE FROM cart_items WHERE productId = :productId")
+    suspend fun deleteByProductId(productId: Long)
 }

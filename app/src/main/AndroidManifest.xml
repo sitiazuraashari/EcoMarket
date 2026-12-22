@@ -42,6 +42,7 @@
         <activity
             android:name=".ui.shopping.CheckoutActivity"
             android:exported="false"
+            android:theme="@style/Theme.EcoMarket.Commerce"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".ui.shopping.CartActivity"
@@ -49,6 +50,11 @@
         <activity
             android:name=".ui.shopping.HistoryActivity"
             android:exported="false" />
+        <activity android:name=".ui.shopping.OrderListActivity" android:exported="false" android:theme="@style/Theme.EcoMarket.Commerce" />
+        <activity android:name=".ui.shopping.OrderDetailActivity" android:exported="false" android:theme="@style/Theme.EcoMarket.Commerce"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.shopping.NotificationsActivity" android:exported="false" android:theme="@style/Theme.EcoMarket.Commerce" />
+        <activity android:name=".ui.shopping.SellerReviewsActivity" android:exported="false" android:theme="@style/Theme.EcoMarket.Commerce" />
         <activity
             android:name=".ui.user.PenggunaActivity"
             android:exported="false" />

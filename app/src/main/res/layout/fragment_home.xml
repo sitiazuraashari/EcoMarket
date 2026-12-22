@@ -50,6 +50,13 @@
 
                 <!-- Message Icon -->
                 <ImageView
+                    android:id="@+id/btnHeaderNotifications"
+                    android:layout_width="38dp" android:layout_height="38dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true" android:focusable="true" android:padding="8dp"
+                    android:src="@drawable/ic_notifications" android:contentDescription="Notifikasi pesanan"
+                    app:tint="@color/white" />
+                <ImageView
                     android:id="@+id/btnHeaderMessage"
                     android:layout_width="38dp"
                     android:layout_height="38dp"
@@ -467,7 +474,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnProductFilters"
-            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            style="@style/Widget.EcoMarket.FilterButton"
             android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginHorizontal="20dp" android:text="Filter dan urutkan"
             android:textAllCaps="false" />

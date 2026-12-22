@@ -18,5 +18,7 @@ data class FavoriteEntity(
     val description: String = "",
     val condition: String = "",
     val defects: String = "",
-    val photoUrlsJson: String = "[]"
+    val photoUrlsJson: String = "[]",
+    val productId: Long? = null,
+    val sellerId: String? = null
 )

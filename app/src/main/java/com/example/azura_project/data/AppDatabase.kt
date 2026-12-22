@@ -15,7 +15,7 @@ import com.example.azura_project.data.entity.FavoriteEntity
 
 @Database(
     entities = [CheckoutEntity::class, CartEntity::class, FavoriteEntity::class],
-    version = 5,
+    version = 6,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -25,6 +25,13 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun favoriteDao(): FavoriteDao
 
     companion object {
+        val MIGRATION_5_6 = object : Migration(5, 6) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE cart_items ADD COLUMN productId INTEGER")
+                db.execSQL("ALTER TABLE favorites ADD COLUMN productId INTEGER")
+                db.execSQL("ALTER TABLE favorites ADD COLUMN sellerId TEXT")
+            }
+        }
         val MIGRATION_3_5 = object : Migration(3, 5) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL("ALTER TABLE favorites ADD COLUMN description TEXT NOT NULL DEFAULT ''")
@@ -62,7 +69,7 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "azura_app_database"
                 )
-                .addMigrations(MIGRATION_3_5, MIGRATION_4_5)
+                .addMigrations(MIGRATION_3_5, MIGRATION_4_5, MIGRATION_5_6)
                 .build().also { INSTANCE = it }
             }
     }

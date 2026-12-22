@@ -158,4 +158,8 @@ object RetrofitClient {
     val chatInstance: ChatApiService by lazy {
         retrofit.create(ChatApiService::class.java)
     }
+
+    val orderInstance: OrderApiService by lazy {
+        retrofit.create(OrderApiService::class.java)
+    }
 }

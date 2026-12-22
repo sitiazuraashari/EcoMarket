@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="#F8FAF7">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:padding="12dp" android:gravity="center_vertical">
+        <ImageButton android:id="@+id/btnBack" android:layout_width="48dp" android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless" android:padding="12dp"
+            android:src="@drawable/ic_arrow_back" android:contentDescription="Kembali" app:tint="@color/forest_leaf" />
+        <TextView android:id="@+id/screenTitle" android:layout_width="0dp" android:layout_weight="1"
+            android:layout_height="wrap_content" android:fontFamily="@font/poppins_bold"
+            android:textSize="20sp" android:textColor="@color/forest_leaf" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnRefresh"
+            style="@style/Widget.EcoMarket.FilterButton" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="Muat ulang" android:textSize="12sp" />
+    </LinearLayout>
+    <LinearLayout android:id="@+id/screenActions" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:orientation="horizontal" android:paddingHorizontal="16dp" />
+    <ProgressBar android:id="@+id/progress" android:layout_width="32dp" android:layout_height="32dp"
+        android:layout_gravity="center" android:indeterminateTint="@color/forest_leaf" android:visibility="gone" />
+    <TextView android:id="@+id/statusMessage" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:padding="16dp" android:textColor="@color/rich_soil" android:fontFamily="@font/poppins_regular"
+        android:accessibilityLiveRegion="polite" android:visibility="gone" />
+    <com.google.android.material.button.MaterialButton android:id="@+id/btnLogin"
+        android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center"
+        android:text="Login kembali" android:visibility="gone" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:fillViewport="true" android:clipToPadding="false">
+        <LinearLayout android:id="@+id/content" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp" android:paddingBottom="32dp" />
+    </ScrollView>
+</LinearLayout>
