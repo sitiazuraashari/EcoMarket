@@ -89,9 +89,11 @@ class OrderFeaturesTest {
     @Test fun listQueriesScopeUserRoleUnreadAndPagination() {
         withApi { api, requests -> runBlocking {
             val repo = repository(api)
-            repo.orders(false, 30); repo.orders(true); repo.notifications(true)
+            repo.orders(false, 30, "dikirim"); repo.orders(true); repo.notifications(true)
             assertTrue(requests[0].query!!.contains("pembeli_id=eq.buyer"))
             assertTrue(requests[0].query!!.contains("offset=30"))
+            assertTrue(requests[0].query!!.contains("status=eq.dikirim"))
+            assertFalse(requests[1].query!!.contains("status="))
             assertFalse(requests[0].query!!.contains("penjual_id"))
             assertTrue(requests[1].query!!.contains("penjual_id=eq.buyer"))
             assertTrue(requests[2].query!!.contains("penerima_id=eq.buyer"))

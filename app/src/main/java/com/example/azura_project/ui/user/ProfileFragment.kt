@@ -8,10 +8,15 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
+import com.example.azura_project.data.repository.UserProfileRepository
+import com.example.azura_project.ui.shopping.OrderListActivity
+import com.example.azura_project.ui.shopping.NotificationsActivity
+import com.example.azura_project.ui.shopping.SellerReviewsActivity
 import com.example.azura_project.data.api.RetrofitClient
 import com.example.azura_project.databinding.FragmentProfileBinding
 import com.example.azura_project.ui.main.MainActivity
-import com.example.azura_project.ui.shopping.HistoryActivity
 
 class ProfileFragment : Fragment() {
 
@@ -43,8 +48,6 @@ class ProfileFragment : Fragment() {
 
         RetrofitClient.init(requireContext())
 
-        loadProfile()
-
         setupActions()
     }
 
@@ -53,28 +56,16 @@ class ProfileFragment : Fragment() {
     // ==============================
 
     private fun loadProfile() {
-
-        val sharedPref = requireContext()
-            .getSharedPreferences(
-                "user_pref",
-                Context.MODE_PRIVATE
-            )
-
-        val userEmail = sharedPref.getString(
-            "email",
-            null
-        ) ?: RetrofitClient.getSession()?.user?.email ?: "-"
-
-        val userName = sharedPref.getString(
-            "nama",
-            null
-        ) ?: "Pengguna EcoMarket"
-
-        _binding?.let { b ->
-
-            b.txtEmail.text = userEmail
-
-            b.txtNama.text = userName
+        val profiles = UserProfileRepository(requireContext())
+        val cached = profiles.cached()
+        binding.txtNama.text = cached.name
+        binding.txtEmail.text = cached.email
+        viewLifecycleOwner.lifecycleScope.launch {
+            val updated = profiles.refresh()
+            _binding?.let {
+                it.txtNama.text = updated.name
+                it.txtEmail.text = updated.email
+            }
         }
     }
 
@@ -90,7 +81,7 @@ class ProfileFragment : Fragment() {
 
             val intent = Intent(
                 requireContext(),
-                HistoryActivity::class.java
+                OrderListActivity::class.java
             )
 
             startActivity(intent)
@@ -101,6 +92,15 @@ class ProfileFragment : Fragment() {
 
         binding.layoutRiwayatContent
             .setOnClickListener(openHistory)
+
+        binding.btnNotifications.setOnClickListener {
+            startActivity(Intent(requireContext(), NotificationsActivity::class.java))
+        }
+        binding.btnMyReputation.setOnClickListener {
+            val userId = RetrofitClient.getSession()?.user?.id
+            if (userId != null) startActivity(SellerReviewsActivity.intent(requireContext(), userId))
+            else startActivity(Intent(requireContext(), LoginActivity::class.java))
+        }
 
         // KELOLA INFORMASI PENGGUNA
 

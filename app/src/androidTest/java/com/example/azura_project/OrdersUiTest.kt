@@ -53,7 +53,7 @@ class OrdersUiTest {
                         COROUTINE_SUSPENDED
                     } else Response.success("order-ui")
                 }
-                "orders" -> Response.success(listOf(order))
+                "orders" -> Response.success(if (args[7] == null || args[7] == "eq.$state") listOf(order) else emptyList())
                 "events" -> Response.success(listOf(OrderEvent("event", state, "2026-12-22T01:00:00Z")))
                 "reviews" -> Response.success(listOfNotNull(review))
                 "reputation" -> Response.success(if (review == null) emptyList() else listOf(SellerReputation("seller", BigDecimal("5.00"), 1)))
@@ -111,9 +111,9 @@ class OrdersUiTest {
         ActivityScenario.launch<OrderDetailActivity>(OrderDetailActivity.intent(context, "order-ui")).use {
             onView(withText("Tas uji")).check(matches(isDisplayed()))
             capture("order-detail.png")
-            onView(withText("Terima pesanan")).perform(scrollTo(), click())
+            onView(withText("Terima pesanan")).perform(click())
             onView(withText("Konfirmasi")).perform(click())
-            onView(withText("Kirim pesanan")).perform(scrollTo(), click())
+            onView(withText("Kirim pesanan")).perform(click())
             onView(withText("Konfirmasi")).perform(click())
             assertEquals("dikirim", state)
         }
@@ -122,14 +122,15 @@ class OrdersUiTest {
     @Test fun completedPurchaseCanBeReviewedAndReputationShowsRealRating() {
         state = "selesai"
         ActivityScenario.launch<OrderDetailActivity>(OrderDetailActivity.intent(context, "order-ui")).use {
-            onView(withText("Beri ulasan")).perform(scrollTo(), click())
+            onView(withText("Beri ulasan")).perform(click())
+            capture("review-dialog.png")
             onView(withHint("Ceritakan pengalamanmu (opsional)")).perform(replaceText("Barang sesuai deskripsi"), closeSoftKeyboard())
             onView(withText("Kirim ulasan")).perform(click())
-            onView(withText("Ulasan pembeli • 5/5")).check(matches(isDisplayed()))
+            onView(withText("Ulasan pembeli")).perform(scrollTo()).check(matches(isDisplayed()))
             assertEquals("Barang sesuai deskripsi", review?.comment)
         }
         ActivityScenario.launch<SellerReviewsActivity>(SellerReviewsActivity.intent(context, "seller")).use {
-            onView(withText("5.00 / 5")).check(matches(isDisplayed()))
+            onView(withText("5.0")).check(matches(isDisplayed()))
             onView(withText("Barang sesuai deskripsi")).check(matches(isDisplayed()))
             capture("seller-reputation.png")
         }
@@ -137,13 +138,29 @@ class OrdersUiTest {
 
     @Test fun unreadNotificationOpensItsOrderAndMarksItRead() {
         ActivityScenario.launch(NotificationsActivity::class.java).use {
-            onView(withText("Baru • Pesanan baru")).check(matches(isDisplayed()))
+            onView(withText("Pesanan baru")).check(matches(isDisplayed()))
             capture("order-notifications.png")
-            onView(withText("Buka pesanan")).perform(click())
+            onView(withText("Pesanan baru")).perform(click())
             onView(withId(R.id.screenTitle)).check(matches(withText("Detail pesanan")))
             assertTrue(read)
             androidx.test.espresso.Espresso.pressBack()
             onView(withText("Pesanan baru")).check(matches(isDisplayed()))
+        }
+    }
+
+    @Test fun orderStatusFilterSurvivesRecreationAndShowsEmptyState() {
+        ActivityScenario.launch(OrderListActivity::class.java).use { scenario ->
+            onView(withText("Tas uji")).check(matches(isDisplayed()))
+            capture("order-list.png")
+            onView(withText("Dikirim")).perform(scrollTo(), click())
+            onView(withText("Belum ada pesanan di sini")).check(matches(isDisplayed()))
+            scenario.recreate()
+            onView(withText("Dikirim")).check(matches(isSelected()))
+            onView(withText("Belum ada pesanan di sini")).check(matches(isDisplayed()))
+            onView(withText("Semua")).perform(scrollTo(), click())
+            onView(withText("Tas uji")).check(matches(isDisplayed()))
+            onView(withText("Lihat detail")).perform(scrollTo(), click())
+            onView(withId(R.id.screenTitle)).check(matches(withText("Detail pesanan")))
         }
     }
 }

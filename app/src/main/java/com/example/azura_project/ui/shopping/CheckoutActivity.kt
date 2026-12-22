@@ -77,7 +77,7 @@ class CheckoutActivity : AppCompatActivity() {
             busy -> "Mohon tunggu…"
             pending != null -> "Coba kirim lagi"
             product == null -> "Muat ulang barang"
-            else -> "Konfirmasi pesanan"
+            else -> "Buat pesanan"
         }
     }
     private fun loadProduct() {
@@ -98,7 +98,7 @@ class CheckoutActivity : AppCompatActivity() {
                     binding.editAddress.setText(it.address)
                 }
                 if (pending != null) {
-                    status("Pengiriman sebelumnya belum terkonfirmasi. Coba kirim lagi untuk memeriksa pesanan yang sama, atau buka Pesanan saya.")
+                    status("Pesananmu belum terkonfirmasi. Ketuk Coba kirim lagi atau cek Pesanan saya.")
                     binding.txtSummaryProductPrice.text = intent.getStringExtra(EXTRA_PRODUCT_PRICE).orEmpty()
                 } else {
                     val item = repo.product(productId)
@@ -106,7 +106,7 @@ class CheckoutActivity : AppCompatActivity() {
                     product = item
                     binding.txtSummaryProductTitle.text = item.name ?: "Barang"
                     binding.txtSummaryProductPrice.text = item.price?.rupiah()
-                    status("Satu barang per pesanan. Harga akhir mengikuti harga barang saat pesanan dibuat. Belum termasuk pembayaran dan ongkir.")
+                    status("Harga belum termasuk ongkir. Pembayaran belum tersedia di aplikasi. Pesanan akan diteruskan ke penjual untuk dikonfirmasi.")
                 }
             } catch (e: CancellationException) { throw e }
             catch (e: Exception) { showError(e) }
@@ -150,7 +150,7 @@ class CheckoutActivity : AppCompatActivity() {
         }
     }
     private fun showError(e: Exception) {
-        status(if (e is IOException) "Koneksi terputus. Coba lagi; permintaan yang sama akan digunakan agar pesanan tidak ganda."
+        status(if (e is IOException) "Koneksi terputus. Coba kirim lagi untuk memeriksa pesananmu. Pesanan tidak akan dibuat dua kali."
             else e.message ?: "Pesanan belum dapat dikonfirmasi. Coba lagi.")
         if (e is OrderLoginRequired) {
             Toast.makeText(this, "Silakan login kembali, lalu buka barang ini untuk melanjutkan.", Toast.LENGTH_LONG).show()

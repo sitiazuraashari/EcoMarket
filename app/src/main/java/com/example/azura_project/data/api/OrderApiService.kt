@@ -9,7 +9,8 @@ interface OrderApiService {
     suspend fun orders(@Header("Authorization") auth: String,
         @Query("pembeli_id") buyer: String? = null, @Query("penjual_id") seller: String? = null,
         @Query("id") id: String? = null, @Query("order") order: String = "created_at.desc,id.desc",
-        @Query("limit") limit: Int = 30, @Query("offset") offset: Int = 0): Response<List<Order>>
+        @Query("limit") limit: Int = 30, @Query("offset") offset: Int = 0,
+        @Query("status") status: String? = null): Response<List<Order>>
 
     @GET("barang") @Headers("Accept-Profile: mobile")
     suspend fun product(@Header("Authorization") auth: String, @Query("id") id: String,

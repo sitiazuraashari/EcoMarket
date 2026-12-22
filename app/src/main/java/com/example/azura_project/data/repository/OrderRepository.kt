@@ -56,8 +56,9 @@ class OrderRepository(
         return result
     }
     private fun <T> Response<T>.required(): T = body() ?: error("Respons pesanan kosong. Coba muat ulang.")
-    suspend fun orders(selling: Boolean, offset: Int = 0) = call { token, user ->
-        api.orders(token, buyer = if (selling) null else "eq.$user", seller = if (selling) "eq.$user" else null, offset = offset)
+    suspend fun orders(selling: Boolean, offset: Int = 0, status: String? = null) = call { token, user ->
+        api.orders(token, buyer = if (selling) null else "eq.$user", seller = if (selling) "eq.$user" else null,
+            offset = offset, status = status?.let { "eq.$it" })
     }.required()
     suspend fun order(id: String) = call { t, _ -> api.orders(t, id = "eq.$id", limit = 1) }.required()
         .firstOrNull() ?: error("Pesanan tidak ditemukan atau tidak dapat diakses.")

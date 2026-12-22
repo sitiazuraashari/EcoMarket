@@ -26,8 +26,8 @@ fun showProductFilters(inflater: LayoutInflater, current: ProductFilters, condit
     b.spinnerOrder.setSelection(current.order.ordinal)
     val dialog = builder.setTitle("Filter dan urutkan")
         .setView(b.root).setNegativeButton("Batal", null)
-        .setNeutralButton("Reset") { _, _ -> apply(ProductFilters()) }
         .setPositiveButton("Terapkan", null).create()
+    b.btnResetFilters.setOnClickListener { apply(ProductFilters()); dialog.dismiss() }
     dialog.setOnShowListener {
         dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
             val minText = b.editMinPrice.text.toString().trim()

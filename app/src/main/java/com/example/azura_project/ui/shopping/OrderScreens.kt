@@ -1,184 +1,112 @@
 package com.example.azura_project.ui.shopping
 
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
-import android.content.res.ColorStateList
-import android.graphics.Color
-import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
-import android.text.InputFilter
-import android.text.InputType
+import android.view.Gravity
 import android.view.View
-import android.widget.EditText
 import android.widget.LinearLayout
-import android.widget.TextView
+import android.widget.RatingBar
 import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
-import androidx.core.content.res.ResourcesCompat
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.azura_project.R
-import com.example.azura_project.data.api.RetrofitClient
 import com.example.azura_project.data.model.*
-import com.example.azura_project.data.repository.OrderLoginRequired
-import com.example.azura_project.data.repository.OrderRepository
-import com.example.azura_project.databinding.ActivityCommerceBinding
-import com.example.azura_project.ui.user.LoginActivity
-import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
-import java.io.IOException
-
-abstract class CommerceActivity : AppCompatActivity() {
-    protected lateinit var screen: ActivityCommerceBinding
-    protected val repo get() = OrderRepository.instance
-    protected var busy = false
-    private var displayedUser: String? = null
-    protected abstract val heading: String
-    protected abstract fun reload()
-    override fun onCreate(savedInstanceState: Bundle?) {
-        setTheme(R.style.Theme_EcoMarket_Commerce)
-        super.onCreate(savedInstanceState)
-        RetrofitClient.init(this)
-        enableEdgeToEdge()
-        screen = ActivityCommerceBinding.inflate(layoutInflater)
-        setContentView(screen.root)
-        screen.screenTitle.text = heading
-        screen.btnBack.setOnClickListener { finish() }
-        screen.btnRefresh.setOnClickListener { reload() }
-        screen.btnLogin.setOnClickListener { startActivity(Intent(this, LoginActivity::class.java)); finish() }
-        ViewCompat.setOnApplyWindowInsetsListener(screen.main) { view, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime())
-            view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
-            insets
-        }
-    }
-    override fun onResume() {
-        super.onResume()
-        if (displayedUser != RetrofitClient.getSession()?.user?.id) screen.content.removeAllViews()
-        displayedUser = RetrofitClient.getSession()?.user?.id
-        reload()
-    }
-    protected fun task(work: suspend () -> Unit) {
-        if (busy) return
-        busy = true
-        screen.progress.visibility = View.VISIBLE
-        screen.btnRefresh.isEnabled = false
-        screen.statusMessage.visibility = View.GONE
-        screen.btnLogin.visibility = View.GONE
-        lifecycleScope.launch {
-            try { work() }
-            catch (e: CancellationException) { throw e }
-            catch (e: Exception) {
-                val error = if (e is IOException) "Koneksi terputus. Tekan Muat ulang untuk mencoba lagi." else e.message ?: "Data belum dapat dimuat."
-                message(error)
-                Toast.makeText(this@CommerceActivity, error, Toast.LENGTH_LONG).show()
-                if (e is OrderLoginRequired) {
-                    screen.content.removeAllViews()
-                    screen.btnLogin.visibility = View.VISIBLE
-                }
-            } finally {
-                busy = false
-                screen.progress.visibility = View.GONE
-                screen.btnRefresh.isEnabled = true
-            }
-        }
-    }
-    protected fun message(value: String) { screen.statusMessage.text = value; screen.statusMessage.visibility = View.VISIBLE }
-    protected fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
-    protected fun LinearLayout.line(value: String, bold: Boolean = false): TextView = TextView(this@CommerceActivity).also {
-        it.text = value
-        it.textSize = if (bold) 17f else 14f
-        it.setTextColor(ContextCompat.getColor(this@CommerceActivity, if (bold) R.color.forest_leaf else R.color.rich_soil))
-        it.typeface = ResourcesCompat.getFont(this@CommerceActivity, if (bold) R.font.poppins_semibold else R.font.poppins_regular)
-        it.setPadding(0, dp(4), 0, dp(6))
-        addView(it, LinearLayout.LayoutParams(-1, -2))
-    }
-    protected fun LinearLayout.button(label: String, secondary: Boolean = false, action: () -> Unit): MaterialButton =
-        MaterialButton(this@CommerceActivity).also {
-            it.text = label; it.isAllCaps = false; it.cornerRadius = dp(20)
-            it.typeface = ResourcesCompat.getFont(this@CommerceActivity, R.font.poppins_semibold)
-            it.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(this@CommerceActivity,
-                if (secondary) R.color.category_unselected else R.color.forest_leaf))
-            it.setTextColor(ContextCompat.getColor(this@CommerceActivity, if (secondary) R.color.forest_leaf else R.color.white))
-            it.setOnClickListener { action() }
-            addView(it, LinearLayout.LayoutParams(-1, -2))
-        }
-    protected fun card(build: LinearLayout.() -> Unit) {
-        val container = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL; setPadding(dp(16), dp(12), dp(16), dp(12))
-            background = GradientDrawable().apply {
-                setColor(Color.WHITE); cornerRadius = dp(16).toFloat(); setStroke(dp(1), Color.parseColor("#E0E8DF"))
-            }
-        }
-        screen.content.addView(container, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(12) })
-        container.build()
-    }
-    protected fun tabs(labels: List<String>, selected: Int, choose: (Int) -> Unit) {
-        screen.screenActions.removeAllViews()
-        labels.forEachIndexed { index, title ->
-            val button = screen.screenActions.button(title, secondary = index != selected) { if (!busy) choose(index) }
-            button.layoutParams = LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = dp(4) }
-        }
-    }
-    protected fun input(hint: String, max: Int, multiline: Boolean = false): EditText = EditText(this).apply {
-        this.hint = hint; filters = arrayOf(InputFilter.LengthFilter(max))
-        inputType = InputType.TYPE_CLASS_TEXT or if (multiline) InputType.TYPE_TEXT_FLAG_MULTI_LINE else 0
-        minLines = if (multiline) 3 else 1
-        setPadding(dp(16), dp(12), dp(16), dp(12))
-    }
-}
 
 class OrderListActivity : CommerceActivity() {
     override val heading = "Pesanan saya"
     private var selling = false
+    private var selectedStatus = 0
+    private val statuses = listOf(null, "menunggu_konfirmasi", "diproses", "dikirim", "selesai", "dibatalkan")
+    private val labels = listOf("Semua", "Menunggu", "Diproses", "Dikirim", "Selesai", "Dibatalkan")
     private val orders = mutableListOf<Order>()
     private var more = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         selling = savedInstanceState?.getBoolean("selling") ?: false
+        selectedStatus = (savedInstanceState?.getInt("status") ?: 0).coerceIn(statuses.indices)
+        controls()
     }
-    override fun onSaveInstanceState(outState: Bundle) { outState.putBoolean("selling", selling); super.onSaveInstanceState(outState) }
-    override fun reload() {
-        if (busy) return
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putBoolean("selling", selling); outState.putInt("status", selectedStatus)
+        super.onSaveInstanceState(outState)
+    }
+    private fun controls() {
+        subtitle(if (selling) "Kelola pesanan masuk dan pengiriman barangmu." else "Pantau pembelianmu sampai barang diterima.")
         tabs(listOf("Pembelian", "Penjualan"), if (selling) 1 else 0) {
-            selling = it == 1; orders.clear(); reload()
+            selling = it == 1
+            orders.clear(); screen.content.removeAllViews(); controls(); fetch(false)
         }
-        if (orders.isEmpty()) {
-            screen.content.removeAllViews()
-            screen.content.button("Riwayat lama di perangkat", true) { startActivity(Intent(this, HistoryActivity::class.java)) }
+        screen.filterScroll.visibility = View.VISIBLE
+        screen.statusFilters.removeAllViews()
+        labels.forEachIndexed { index, label ->
+            val chip = screen.statusFilters.button(label, secondary = index != selectedStatus, compact = true) {
+                selectedStatus = index
+                orders.clear(); screen.content.removeAllViews(); controls(); fetch(false)
+            }
+            chip.isSelected = index == selectedStatus
+            chip.strokeColor = android.content.res.ColorStateList.valueOf(color(R.color.commerce_line))
+            chip.layoutParams = LinearLayout.LayoutParams(-2, -2).apply { marginEnd = dp(8) }
+            if (index == selectedStatus) chip.post { screen.filterScroll.scrollTo(chip.left - dp(16), 0) }
         }
-        fetch(false)
     }
+    override fun reload() { if (!busy) fetch(false) }
     private fun fetch(append: Boolean): Unit = task {
-        val page = repo.orders(selling, if (append) orders.size else 0)
+        val page = repo.orders(selling, if (append) orders.size else 0, statuses[selectedStatus])
         if (!append) orders.clear()
         orders.addAll(page.filter { item -> orders.none { it.id == item.id } })
         more = page.size == 30
         render()
     }
     private fun render() {
-        tabs(listOf("Pembelian", "Penjualan"), if (selling) 1 else 0) {
-            selling = it == 1; orders.clear(); reload()
-        }
         screen.content.removeAllViews()
-        if (orders.isEmpty()) screen.content.line(if (selling) "Belum ada pesanan masuk." else "Belum ada pesanan. Pilih barang dari katalog untuk mulai belanja.")
-        orders.forEach { order -> card {
-            line(statusLabel(order.status)); line(order.productName, true)
-            line(order.price.rupiah()); line(orderTime(order.createdAt))
-            button("Lihat pesanan") { startActivity(OrderDetailActivity.intent(this@OrderListActivity, order.id)) }
-        } }
+        if (orders.isEmpty()) emptyState(
+            if (selectedStatus == 0) { if (selling) "Belum ada pesanan masuk" else "Belum ada pembelian" }
+            else "Belum ada pesanan di sini",
+            if (selectedStatus != 0) "Pesanan dengan status ini akan muncul di sini. Cek tab Semua untuk melihat pesanan lainnya."
+            else if (selling) "Saat barangmu dipesan, kamu bisa menerima dan mengatur pengirimannya di sini."
+            else "Pesanan dari barang yang kamu beli akan muncul di sini.",
+            R.drawable.ic_order_package
+        )
+        orders.forEach { order ->
+            card {
+                row {
+                    addView(text(if (selling) "Pesanan masuk" else "Pembelian", 12f, true), LinearLayout.LayoutParams(0, -2, 1f))
+                    badge(order.status)
+                }
+                gap(16)
+                productSummary(order)
+                gap(12)
+                line(statusHint(order.status, selling), size = 12f, tint = R.color.commerce_muted)
+                row {
+                    addView(text(orderTime(order.createdAt), 10f, tint = R.color.commerce_muted),
+                        LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = dp(8) })
+                    button("Lihat detail", secondary = true, compact = true) {
+                        startActivity(OrderDetailActivity.intent(this@OrderListActivity, order.id))
+                    }
+                }
+            }
+        }
         if (more) screen.content.button("Muat pesanan lainnya", true) { fetch(true) }
-        screen.content.button("Riwayat lama di perangkat", true) { startActivity(Intent(this, HistoryActivity::class.java)) }
+        screen.content.link("Lihat riwayat pembelian lama  ›") { startActivity(Intent(this, HistoryActivity::class.java)) }
     }
+}
+
+private fun statusHint(status: String, selling: Boolean) = when (status) {
+    "menunggu_konfirmasi" -> if (selling) "Terima pesanan untuk mulai menyiapkan barang." else "Menunggu penjual menerima pesananmu."
+    "diproses" -> if (selling) "Siapkan barang, lalu konfirmasi pengiriman." else "Penjual sedang menyiapkan barangmu."
+    "dikirim" -> if (selling) "Menunggu pembeli mengonfirmasi barang diterima." else "Barang sudah dikirim. Konfirmasi setelah kamu menerimanya."
+    "selesai" -> if (selling) "Pembeli sudah menerima barang. Terima kasih!" else "Barang sudah diterima. Bagikan pengalamanmu lewat ulasan."
+    "dibatalkan" -> "Pesanan ini telah dibatalkan."
+    else -> "Muat ulang untuk melihat perkembangan pesanan."
 }
 
 class OrderDetailActivity : CommerceActivity() {
@@ -193,39 +121,97 @@ class OrderDetailActivity : CommerceActivity() {
         val order = repo.order(orderId)
         val events = repo.events(orderId)
         val review = repo.orderReview(orderId)
+        val selling = order.sellerId == user
         screen.content.removeAllViews()
-        card {
-            line(statusLabel(order.status), true); line(order.productName, true)
-            line(order.price.rupiah()); line("1 barang • ${if (order.buyerId == user) "Pembelian" else "Penjualan"}")
-            line("Dibuat ${orderTime(order.createdAt)}")
-            line("Nomor pesanan: ${order.id}").setTextIsSelectable(true)
-            order.resi?.takeIf { it.isNotBlank() }?.let { line("Resi: $it").setTextIsSelectable(true) }
+        screen.bottomActions.removeAllViews()
+        screen.bottomActions.visibility = View.GONE
+        card(R.color.commerce_soft) {
+            row {
+                icon(R.drawable.ic_order_package)
+                column {
+                    line(statusLabel(order.status), true, 18f, R.color.forest_leaf)
+                    line(statusHint(order.status, selling), size = 12f, tint = R.color.commerce_muted)
+                }
+            }
         }
-        card { line("Penerima", true); line(order.recipient); line(order.phone); line(order.address) }
         card {
-            line("Perjalanan pesanan", true)
-            events.forEach { line("${statusLabel(it.status)}\n${orderTime(it.createdAt)}") }
+            line(if (selling) "Barang yang dipesan" else "Barang pesananmu", true, 14f)
+            gap(8)
+            productSummary(order)
+        }
+        card {
+            line("Alamat pengiriman", true, 15f)
+            gap(4)
+            line(order.recipient, true)
+            line(order.phone, size = 13f, tint = R.color.commerce_muted)
+            line(order.address, size = 13f, tint = R.color.commerce_muted)
+            if (!order.resi.isNullOrBlank()) {
+                divider()
+                line("Nomor resi", size = 12f, tint = R.color.commerce_muted)
+                line(order.resi, true).setTextIsSelectable(true)
+            } else if (order.status == "dikirim") {
+                gap(8); line("Penjual belum menambahkan nomor resi.", size = 12f, tint = R.color.commerce_muted)
+            }
+        }
+        card {
+            line("Perjalanan pesanan", true, 15f)
+            gap(8)
+            if (events.isEmpty()) line("Riwayat status belum tersedia.", tint = R.color.commerce_muted)
+            events.asReversed().forEachIndexed { index, event ->
+                row {
+                    val marker = text(if (index == 0) "●" else "○", 18f, tint = if (index == 0) R.color.forest_leaf else R.color.commerce_muted)
+                    addView(marker, LinearLayout.LayoutParams(dp(28), -2))
+                    column {
+                        line(statusLabel(event.status), index == 0, 13f)
+                        line(orderTime(event.createdAt), size = 11f, tint = R.color.commerce_muted)
+                    }
+                }
+                if (index != events.lastIndex) gap(8)
+            }
         }
         if (review != null) card {
-            line("Ulasan pembeli • ${review.rating}/5", true)
-            line(review.comment.ifBlank { "Tanpa komentar" })
-        } else if (order.canReview(user)) screen.content.button("Beri ulasan") { reviewDialog() }
-        order.actions(user).forEach { target ->
-            screen.content.button(actionLabel(target), target == "dibatalkan") { statusDialog(target) }
+            line("Ulasan pembeli", true, 15f)
+            stars(review.rating.toFloat())
+            line(review.comment.ifBlank { "Pembeli memberikan penilaian tanpa komentar." }, size = 13f)
         }
-        screen.content.button("Lihat reputasi penjual", true) { startActivity(SellerReviewsActivity.intent(this, order.sellerId)) }
+        card {
+            line("Informasi pesanan", true, 15f)
+            line(orderTime(order.createdAt), size = 12f, tint = R.color.commerce_muted)
+            link("Salin nomor pesanan  #${order.id.take(8).uppercase()}") {
+                (getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager)
+                    .setPrimaryClip(ClipData.newPlainText("Nomor pesanan", order.id))
+                Toast.makeText(this@OrderDetailActivity, "Nomor pesanan disalin", Toast.LENGTH_SHORT).show()
+            }
+            divider()
+            link("Lihat ulasan penjual  ›") { startActivity(SellerReviewsActivity.intent(this@OrderDetailActivity, order.sellerId)) }
+        }
+        val actions = order.actions(user)
+        if (actions.isNotEmpty() || (review == null && order.canReview(user))) {
+            screen.bottomActions.visibility = View.VISIBLE
+            if (review == null && order.canReview(user)) screen.bottomActions.button("Beri ulasan") { reviewDialog() }
+            actions.filter { it != "dibatalkan" }.forEach { target ->
+                screen.bottomActions.button(actionLabel(target)) { statusDialog(target) }
+            }
+            if ("dibatalkan" in actions) {
+                if (actions.size == 1) screen.bottomActions.button("Batalkan pesanan", true) { statusDialog("dibatalkan") }
+                else screen.bottomActions.link("Batalkan pesanan") { statusDialog("dibatalkan") }.gravity = Gravity.CENTER
+            }
+        }
     }
     private fun statusDialog(target: String) {
         if (busy) return
         val resi = if (target == "dikirim") input("Nomor resi (opsional)", 120) else null
         val builder = MaterialAlertDialogBuilder(this).setTitle(actionLabel(target))
             .setMessage(when (target) {
-                "selesai" -> "Pastikan barang sudah kamu terima. Setelah selesai, kamu bisa memberi ulasan."
-                "dibatalkan" -> "Batalkan pesanan ini? Pembatalan tidak bisa dibatalkan kembali."
-                "dikirim" -> "Konfirmasi barang sudah diserahkan untuk dikirim."
-                else -> "Terima pesanan ini dan mulai menyiapkan barang?"
+                "selesai" -> "Barang sudah kamu terima dan sesuai pesanan? Setelah dikonfirmasi, kamu bisa memberi ulasan."
+                "dibatalkan" -> "Pesanan yang dibatalkan tidak bisa dilanjutkan. Yakin ingin membatalkan?"
+                "dikirim" -> "Pastikan barang sudah diserahkan ke kurir. Tambahkan nomor resi agar pembeli bisa mengecek pengiriman."
+                else -> "Pesanan akan masuk ke status Diproses. Siapkan barang sebelum mengonfirmasi pengiriman."
             }).setNegativeButton("Kembali", null)
-        if (resi != null) builder.setView(resi)
+        if (resi != null) {
+            val form = LinearLayout(this).apply { setPadding(dp(24), dp(8), dp(24), dp(8)); addView(resi, LinearLayout.LayoutParams(-1, -2)) }
+            builder.setView(form)
+        }
         builder.setPositiveButton("Konfirmasi") { _, _ -> task {
             repo.changeStatus(orderId, target, resi?.text?.toString()?.trim())
             loadOrder()
@@ -234,25 +220,34 @@ class OrderDetailActivity : CommerceActivity() {
     private fun reviewDialog() {
         if (busy) return
         var rating = 5
-        val form = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(16), 0, dp(16), 0) }
-        val label = form.line("Rating: 5 dari 5", true)
-        val stars = android.widget.RatingBar(this).apply {
+        val form = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(24), dp(8), dp(24), dp(8)) }
+        form.line("Bagaimana pengalaman belanjamu?", tint = R.color.commerce_muted)
+        val label = form.line("Sangat puas", true)
+        val stars = RatingBar(this).apply {
             numStars = 5; stepSize = 1f; this.rating = 5f
+            progressTintList = android.content.res.ColorStateList.valueOf(color(R.color.golden_sunflower))
+            contentDescription = "Pilih penilaian dari 1 sampai 5 bintang"
             setOnRatingBarChangeListener { _, value, _ ->
-                rating = value.toInt(); label.text = "Rating: $rating dari 5"
+                rating = value.toInt()
+                label.text = listOf("Pilih penilaian", "Sangat kecewa", "Kurang puas", "Cukup puas", "Puas", "Sangat puas")[rating.coerceIn(0, 5)]
             }
         }
         form.addView(stars, LinearLayout.LayoutParams(-2, -2))
+        form.gap(16)
         val comment = input("Ceritakan pengalamanmu (opsional)", 2000, true)
-        form.addView(comment)
-        val dialog = MaterialAlertDialogBuilder(this).setTitle("Ulasan pembelian")
+        form.addView(comment, LinearLayout.LayoutParams(-1, -2))
+        val dialog = MaterialAlertDialogBuilder(this).setTitle("Beri ulasan")
             .setView(form).setNegativeButton("Kembali", null).setPositiveButton("Kirim ulasan", null).create()
         dialog.setOnShowListener {
             dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener {
                 if (rating !in 1..5) { label.text = "Pilih minimal 1 bintang"; return@setOnClickListener }
+                val submit = dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_POSITIVE)
                 task {
-                    repo.review(orderId, rating, comment.text.toString().trim())
-                    dialog.dismiss(); loadOrder()
+                    submit.isEnabled = false
+                    try { repo.review(orderId, rating, comment.text.toString().trim()); dialog.dismiss(); loadOrder() }
+                    catch (e: kotlinx.coroutines.CancellationException) { throw e }
+                    catch (e: Exception) { label.text = "Ulasan belum terkirim. Coba lagi."; throw e }
+                    finally { submit.isEnabled = true }
                 }
             }
         }
@@ -267,6 +262,8 @@ class NotificationsActivity : CommerceActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         unread = savedInstanceState?.getBoolean("unread") ?: false
+        subtitle("Kabar terbaru tentang pesanan dan ulasanmu.")
+        controls()
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 while (isActive) { delay(15000); if (!busy && notes.size <= 30) reload() }
@@ -274,33 +271,63 @@ class NotificationsActivity : CommerceActivity() {
         }
     }
     override fun onSaveInstanceState(outState: Bundle) { outState.putBoolean("unread", unread); super.onSaveInstanceState(outState) }
+    private fun controls() {
+        tabs(listOf("Semua", "Belum dibaca"), if (unread) 1 else 0) {
+            unread = it == 1; notes.clear(); screen.content.removeAllViews(); controls(); reload()
+        }
+    }
     override fun reload() = fetch(false)
     private fun fetch(append: Boolean): Unit = task {
         val page = repo.notifications(unread, if (append) notes.size else 0)
-        tabs(listOf("Semua", "Belum dibaca"), if (unread) 1 else 0) { unread = it == 1; reload() }
         if (!append && notes == page && screen.content.childCount > 0) return@task
         if (!append) notes.clear()
         notes.addAll(page.filter { item -> notes.none { it.id == item.id } })
         screen.content.removeAllViews()
-        if (notes.isEmpty()) screen.content.line(if (unread) "Semua notifikasi sudah dibaca." else "Belum ada notifikasi pesanan atau ulasan.")
-        notes.forEach { note -> card {
-            line(if (note.readAt == null) "Baru • ${note.title}" else note.title, true)
-            line(note.message); line(orderTime(note.createdAt))
-            button("Buka pesanan", note.readAt != null) { task {
-                repo.markRead(note.id)
-                startActivity(OrderDetailActivity.intent(this@NotificationsActivity, note.orderId))
-            } }
-        } }
+        if (notes.isEmpty()) emptyState(
+            if (unread) "Semua sudah dibaca" else "Belum ada kabar terbaru",
+            if (unread) "Kamu sudah mengikuti semua kabar terbaru. Notifikasi sebelumnya ada di tab Semua."
+            else "Perubahan status pesanan dan ulasan pembeli akan muncul di sini.",
+            R.drawable.ic_notifications
+        )
+        notes.forEach { note ->
+            val item = card(if (note.readAt == null) R.color.commerce_soft else R.color.white) {
+                row {
+                    icon(R.drawable.ic_notifications, 44)
+                    column {
+                        row {
+                            addView(text(note.title, 14f, true), LinearLayout.LayoutParams(0, -2, 1f))
+                            if (note.readAt == null) addView(text("●", 12f, tint = R.color.forest_leaf).apply { contentDescription = "Belum dibaca" })
+                        }
+                        gap(6)
+                        line(note.message, size = 12f, tint = R.color.commerce_muted)
+                        gap(6)
+                        line(orderTime(note.createdAt), size = 10f, tint = R.color.commerce_muted)
+                        line("Lihat pesanan  ›", true, 12f, R.color.forest_leaf)
+                    }
+                }
+            }
+            item.isClickable = true; item.isFocusable = true
+            item.setOnClickListener {
+                task {
+                    repo.markRead(note.id)
+                    startActivity(OrderDetailActivity.intent(this@NotificationsActivity, note.orderId))
+                }
+            }
+        }
         if (page.size == 30) screen.content.button("Muat notifikasi lainnya", true) { fetch(true) }
     }
 }
 
 class SellerReviewsActivity : CommerceActivity() {
-    override val heading = "Reputasi penjual"
+    override val heading = "Ulasan penjual"
     private val seller get() = intent.getStringExtra("seller_id").orEmpty()
     private val reviews = mutableListOf<BuyerReview>()
     companion object {
         fun intent(context: Context, id: String) = Intent(context, SellerReviewsActivity::class.java).putExtra("seller_id", id)
+    }
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        subtitle("Penilaian dari pembeli yang sudah menerima barang.")
     }
     override fun reload() = fetch(false)
     private fun fetch(append: Boolean): Unit = task {
@@ -309,14 +336,36 @@ class SellerReviewsActivity : CommerceActivity() {
         if (!append) reviews.clear()
         reviews.addAll(page.filter { item -> reviews.none { it.id == item.id } })
         screen.content.removeAllViews()
-        card {
-            line(reputation?.let { "${it.average.toPlainString()} / 5" } ?: "Belum ada ulasan", true)
-            line("${reputation?.count ?: 0} ulasan dari pembelian selesai")
+        if (reputation == null || reputation.count == 0L) {
+            emptyState("Belum ada ulasan", "Penilaian penjual akan muncul setelah pembeli menyelesaikan pesanan dan memberikan ulasan.", R.drawable.ic_commerce_star)
+        } else {
+            card(R.color.commerce_soft) {
+                line("Penilaian pembeli", true, 14f)
+                gap(8)
+                row {
+                    addView(text(reputation.average.setScale(1, java.math.RoundingMode.HALF_UP).toPlainString(), 40f, true, R.color.forest_leaf),
+                        LinearLayout.LayoutParams(-2, -2).apply { marginEnd = dp(16) })
+                    column {
+                        line("dari 5 bintang", size = 12f, tint = R.color.commerce_muted)
+                        stars(reputation.average.toFloat())
+                        line("${reputation.count} ulasan pembeli", true, 12f)
+                    }
+                }
+            }
+            screen.content.line("Ulasan terbaru", true, 16f)
+            screen.content.gap(4)
+            reviews.forEach { review -> card {
+                row {
+                    icon(R.drawable.ic_person, 44)
+                    column {
+                        line("Pembeli terverifikasi", true, 13f)
+                        line(orderTime(review.createdAt), size = 11f, tint = R.color.commerce_muted)
+                    }
+                }
+                gap(8); stars(review.rating.toFloat())
+                line(review.comment.ifBlank { "Pembeli memberikan penilaian tanpa komentar." }, size = 13f)
+            } }
         }
-        reviews.forEach { review -> card {
-            line("${review.rating}/5 • Pembeli terverifikasi", true)
-            line(review.comment.ifBlank { "Tanpa komentar" }); line(orderTime(review.createdAt))
-        } }
         if (page.size == 30) screen.content.button("Muat ulasan lainnya", true) { fetch(true) }
     }
 }

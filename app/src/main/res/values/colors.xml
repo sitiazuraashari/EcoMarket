@@ -21,4 +21,11 @@
     <color name="copper_brown">#C08A5E</color>
     <color name="grey_text">#757575</color>
     <color name="grey_input_hint">#8E8E93</color>
+    <color name="commerce_background">#F8FAF7</color>
+    <color name="commerce_ink">#253B29</color>
+    <color name="commerce_muted">#667366</color>
+    <color name="commerce_line">#E4EBE1</color>
+    <color name="commerce_soft">#EFF5EB</color>
+    <color name="commerce_pending">#795617</color>
+    <color name="commerce_pending_background">#FFF4D9</color>
 </resources>

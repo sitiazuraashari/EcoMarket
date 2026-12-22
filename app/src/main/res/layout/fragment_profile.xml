@@ -25,7 +25,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:fontFamily="@font/poppins_bold"
-        android:text="Azura"
+        android:text="Pengguna EcoMarket"
         android:textColor="#333333"
         android:textSize="20sp"
         android:textStyle="bold" />
@@ -35,7 +35,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:fontFamily="@font/poppins_regular"
-        android:text="azura@ecomarket.com"
+        android:text=""
         android:textColor="#888888"
         android:textSize="14sp" />
 
@@ -91,14 +91,38 @@
     </com.google.android.material.card.MaterialCardView>
 
     <!-- Card Kelola Pengguna Supabase (Admin) -->
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnNotifications" style="@style/Widget.EcoMarket.FilterButton"
-        android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="12dp" android:text="Notifikasi pesanan" />
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnMyReputation" style="@style/Widget.EcoMarket.FilterButton"
-        android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:text="Reputasi saya sebagai penjual" />
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/btnNotifications" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="12dp" android:clickable="true" android:focusable="true"
+        android:foreground="?attr/selectableItemBackground" app:cardCornerRadius="14dp"
+        app:cardBackgroundColor="@color/white" app:cardElevation="2dp" app:strokeColor="#E0E0E0" app:strokeWidth="1dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical" android:padding="16dp">
+            <ImageView android:layout_width="24dp" android:layout_height="24dp"
+                android:src="@drawable/ic_notifications" app:tint="@color/forest_leaf" android:importantForAccessibility="no" />
+            <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:layout_marginStart="14dp" android:text="Notifikasi" android:fontFamily="@font/poppins_semibold"
+                android:textSize="15sp" android:textColor="@color/forest_leaf" />
+            <ImageView android:layout_width="20dp" android:layout_height="20dp" android:rotation="180"
+                android:src="@drawable/ic_arrow_back" app:tint="@color/grey_text" android:importantForAccessibility="no" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/btnMyReputation" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="12dp" android:clickable="true" android:focusable="true"
+        android:foreground="?attr/selectableItemBackground" app:cardCornerRadius="14dp"
+        app:cardBackgroundColor="@color/white" app:cardElevation="2dp" app:strokeColor="#E0E0E0" app:strokeWidth="1dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical" android:padding="16dp">
+            <ImageView android:layout_width="24dp" android:layout_height="24dp"
+                android:src="@drawable/ic_commerce_star" app:tint="@color/forest_leaf" android:importantForAccessibility="no" />
+            <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:layout_marginStart="14dp" android:text="Ulasan toko saya" android:fontFamily="@font/poppins_semibold"
+                android:textSize="15sp" android:textColor="@color/forest_leaf" />
+            <ImageView android:layout_width="20dp" android:layout_height="20dp" android:rotation="180"
+                android:src="@drawable/ic_arrow_back" app:tint="@color/grey_text" android:importantForAccessibility="no" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/btnKelolaPengguna"
@@ -134,7 +158,7 @@
                 android:layout_marginStart="14dp"
                 android:layout_weight="1"
                 android:fontFamily="@font/poppins_semibold"
-                android:text="Kelola Pengguna (Supabase)"
+                android:text="Informasi akun"
                 android:textColor="#173B2A"
                 android:textSize="15sp" />
 

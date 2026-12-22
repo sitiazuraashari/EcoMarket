@@ -254,6 +254,12 @@ class HomeFragment : Fragment() {
     override fun onResume() {
         super.onResume()
         (activity as? MainActivity)?.showMainToolbar(false)
+        val profile = com.example.azura_project.data.repository.UserProfileRepository(requireContext())
+        binding.txtNama.text = profile.cached().name
+        viewLifecycleOwner.lifecycleScope.launch {
+            val updated = profile.refresh()
+            _binding?.txtNama?.text = updated.name
+        }
         loadProductsFromSupabase()
     }
 

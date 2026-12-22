@@ -111,6 +111,7 @@ class LoginActivity : AppCompatActivity() {
                     .putBoolean("isLogin", true)
                     .putString("email", session.user?.email ?: email)
                     .putString("auth_user_id", session.user?.id)
+                    .putString("nama", session.user?.metadata?.displayName())
                     .apply()
 
                 // Ambil profil pengguna
@@ -125,13 +126,9 @@ class LoginActivity : AppCompatActivity() {
 
                     if (profile.isSuccessful) {
 
-                        profile.body()?.firstOrNull()?.let {
+                        profile.body()?.firstOrNull { it.authUserId == session.user?.id }?.let {
 
-                            prefs.edit()
-                                .putLong("pengguna_id", it.id ?: 0)
-                                .putString("nama", it.nama)
-                                .putString("role", it.role)
-                                .apply()
+                            com.example.azura_project.data.repository.UserProfileRepository(this@LoginActivity).save(it)
                         }
 
                     } else {

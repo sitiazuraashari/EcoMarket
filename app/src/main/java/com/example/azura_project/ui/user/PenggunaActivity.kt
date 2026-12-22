@@ -79,6 +79,7 @@ class PenggunaActivity : AppCompatActivity() {
                         pengguna?.id?.let { validId -> prefs.edit().putLong("pengguna_id", validId).apply() }
                         pengguna?.email?.let { validEmail -> prefs.edit().putString("email", validEmail).apply() }
                         tampilData(pengguna!!)
+                        com.example.azura_project.data.repository.UserProfileRepository(this@PenggunaActivity).save(pengguna!!)
                     } else {
                         tampilError("Belum ada data akun terdaftar.")
                     }
@@ -139,8 +140,9 @@ class PenggunaActivity : AppCompatActivity() {
                     val result = RetrofitClient.instance.updatePengguna(
                         idFilter = "eq.$id", pengguna = data)
                     if (result.isSuccessful && !result.body().isNullOrEmpty()) {
-                        getSharedPreferences("user_pref", MODE_PRIVATE).edit()
-                            .putString("email", email).apply()
+                        result.body()?.firstOrNull { it.authUserId == user.authUserId }?.let {
+                            com.example.azura_project.data.repository.UserProfileRepository(this@PenggunaActivity).save(it)
+                        }
                         pesan("Profil berhasil diubah")
                         dialog.dismiss()
                         loadData()

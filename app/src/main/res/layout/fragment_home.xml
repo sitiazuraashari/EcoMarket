@@ -183,7 +183,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/poppins_bold"
-                    android:text="Azura"
+                    android:text="Pengguna EcoMarket"
                     android:textColor="#173B2A"
                     android:textSize="16sp"
                     android:textStyle="bold" />

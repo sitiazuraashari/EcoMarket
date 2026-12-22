@@ -23,5 +23,17 @@ data class AuthUser(
 
     val id: String? = null,
 
-    val email: String? = null
+    val email: String? = null,
+
+    @SerializedName("user_metadata")
+    val metadata: AuthUserMetadata? = null
 )
+
+data class AuthUserMetadata(
+    val nama: String? = null,
+    @SerializedName("full_name") val fullName: String? = null,
+    val name: String? = null
+) {
+    fun displayName(): String? = listOf(nama, fullName, name)
+        .firstOrNull { !it.isNullOrBlank() }?.trim()
+}
